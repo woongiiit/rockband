@@ -10,10 +10,12 @@
   <link rel="stylesheet" href="sheets.css">
 </head>
 <body>
-<main id="game">
+<main id="game" data-tier="0">
   <section id="scene" aria-label="밴드">
-    <img alt="" id="backdrop" src="art/room.png">
+    <img alt="" id="backdrop" src="art/oneroom.png">
+    <div id="stageFx" aria-hidden="true"></div>
     <button id="jam" data-act="jam" aria-label="밴드를 눌러 연습하기">
+      <span id="props" aria-hidden="true"></span>
       <span id="lineup"></span>
       <span id="sparks"></span>
     </button>
@@ -28,8 +30,11 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 19h14"/></svg>
       </button>
     </header>
+    <button id="storyBar" data-act="story" aria-label="밴드 성장 일기 보기">
+      <b id="storyTag">Ch.1</b><span id="storyText">월세 35, 잔고 0원… 중고 기타 한 대로 시작!</span>
+    </button>
     <div class="caption"><i class="equalizer"><i></i><i></i><i></i><i></i><i></i></i>
-      <strong id="location">지하 합주실</strong><span id="tempo">120 BPM · v0.2.1</span>
+      <strong id="location">월세 35만 원 원룸</strong><span id="tempo">120 BPM · v0.3.0</span>
     </div>
   </section>
   <section id="console">

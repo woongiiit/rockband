@@ -15,8 +15,38 @@
   let muted = saved.muted === true;
   let last = performance.now(), lastSave = last, pausedAt = null;
   let live = null, panel = '', result = null, toastTimer, storageError = false;
-  let currentLevel = 0, currentScene = '', currentGoal = '';
+  let currentLevel = 0, currentScene = '', currentGoal = '', currentProps = '', currentTier = -1;
   let backgrounded = false;
+
+  const homeNames = [
+    '월세 35만 원 원룸',
+    '자취방 구석',
+    '계란판 지하 합주실',
+    '인디 밴드 합주실',
+    '전용 밴드 스튜디오',
+    '월드 투어 백스테이지'
+  ];
+  const chapters = [
+    { tag: 'Ch.1', title: '텅 빈 원룸, 낡은 기타 한 대', line: '월세 35, 잔고 0원… 컵라면 옆 중고 기타로 록스타 도전!', unlocked: () => true },
+    { tag: 'Ch.2', title: '대학가 골목의 첫 60G', line: '취객이 "잘한다!"며 던져준 60G! 오늘 저녁은 삼각김밥 두 개!', unlocked: () => s.shows[0] > 0 || s.gear.some(Boolean) },
+    { tag: 'Ch.3', title: '원룸 탈출 · 계란판 합주실', line: '전공 째고 온 유나와 합주실 월세 반띵! 방에 장비가 늘기 시작했다.', unlocked: () => s.members >= 2 || s.shows[1] > 0 },
+    { tag: 'Ch.4', title: '윗집 항의 탈출 · 트리오 결성', line: '드러머 태오 합류! 이제 동네가 아니라 콘서트홀을 울린다.', unlocked: () => s.members >= 3 || s.shows[2] > 0 },
+    { tag: 'Ch.5', title: '노래방 100점 보컬 · 록 페스티벌', line: '보컬 루비 합류! 잔디밭이 우리 떼창으로 뒤덮였다!', unlocked: () => s.members >= 4 || s.shows[3] > 0 },
+    { tag: 'Ch.6', title: '월드 락 페스티벌 헤드라이너', line: '키보드 시온까지 5인조 완성! 컵라면 원룸에서 세계 최대 락페까지!', unlocked: () => s.members >= 5 || s.shows[4] > 0 }
+  ];
+  function visualTier() {
+    if (s.members >= 5 || s.shows[4] > 0) return 5;
+    if (s.members >= 4 || s.shows[3] > 0) return 4;
+    if (s.members >= 3 || s.shows[2] > 0) return 3;
+    if (s.members >= 2 || s.shows[1] > 0) return 2;
+    if (s.gear.some(Boolean) || s.shows[0] > 0) return 1;
+    return 0;
+  }
+  function currentChapter() {
+    let cur = chapters[0];
+    for (const c of chapters) if (c.unlocked()) cur = c;
+    return cur;
+  }
 
   function toast(message, duration=1800) {
     clearTimeout(toastTimer);
@@ -66,22 +96,55 @@
   ];
   function setScene() {
     const stage = live ? live.i : panel === 'result' ? result.i : -1;
-    const key = `${stage}-${s.members}`;
-    if (key === currentScene) return;
-    currentScene = key;
-    $('backdrop').src = png(stage < 0 ? 'room' : venues[stage]);
-    $('location').textContent = stage < 0 ? '지하 합주실' : R.venues[stage].name;
-    $('jam').setAttribute('aria-label', live ? '밴드를 눌러 응원하기' : '밴드를 눌러 연습하기');
-    $('lineup').innerHTML = positions[s.members-1].map(([x,y,h,z],i) =>
-      `<span class="player" style="left:${x}%;bottom:${100-y}%;height:${h}%;max-width:${h*1.08}%;z-index:${z}"><img src="${png(players[i])}" alt="${R.members[i].role} ${R.members[i].name}"></span>`
-    ).join('');
+    const tier = visualTier();
+    $('game').dataset.tier = String(tier);
+    if (currentTier >= 0 && tier > currentTier && !pausedAt) {
+      const upgrades = ['', '첫 걸음! 방 분위기가 조금 따뜻해졌어요.', '원룸 탈출! 계란판 지하 합주실 입성!', '밴드 스케일 업! 콘서트홀이 보인다!', '록 페스티벌 모드 ON! 무대 조명이 켜졌어요!', '월드 락 페스티벌 피날레 모드 ON!'];
+      if (upgrades[tier]) toast(upgrades[tier], 2600);
+    }
+    currentTier = tier;
+
+    const ch = currentChapter();
+    if ($('storyTag')) $('storyTag').textContent = ch.tag;
+    if ($('storyText')) $('storyText').textContent = ch.line;
+    if ($('storyBar')) $('storyBar').hidden = !!live;
+
+    const key = `${stage}-${s.members}-${tier}`;
+    if (key !== currentScene) {
+      currentScene = key;
+      const homeBg = tier <= 1 ? 'oneroom' : 'room';
+      $('backdrop').src = png(stage < 0 ? homeBg : venues[stage]);
+      $('location').textContent = stage < 0 ? homeNames[tier] : R.venues[stage].name;
+      $('jam').setAttribute('aria-label', live ? '밴드를 눌러 응원하기' : '밴드를 눌러 연습하기');
+      $('lineup').innerHTML = positions[s.members-1].map(([x,y,h,z],i) =>
+        `<span class="player" style="left:${x}%;bottom:${100-y}%;height:${h}%;max-width:${h*1.08}%;z-index:${z}"><img src="${png(players[i])}" alt="${R.members[i].role} ${R.members[i].name}"></span>`
+      ).join('');
+    }
+
+    const propKey = stage < 0 ? s.gear.join(',') : 'live';
+    if (propKey !== currentProps && $('props')) {
+      currentProps = propKey;
+      if (stage >= 0) {
+        $('props').innerHTML = '';
+      } else {
+        const list = [];
+        if (s.gear[1] > 0) list.push(['amp', 15, 25, 22, 1, s.gear[1]]);
+        if (s.gear[1] >= 3) list.push(['amp', 85, 25, 22, 1, s.gear[1]]);
+        if (s.gear[0] > 0) list.push(['guitar', 12, 11, 17, 3, s.gear[0]]);
+        if (s.gear[2] > 0) list.push(['pedal', 50, 7, 11, 5, s.gear[2]]);
+        if (s.gear[3] > 0) list.push(['mic', 88, 12, 15, 3, s.gear[3]]);
+        $('props').innerHTML = list.map(([art,x,y,h,z,lv]) =>
+          `<span class="prop" data-lv="${lv}" style="left:${x}%;bottom:${y}%;height:${h}%;z-index:${z}"><img src="${png(art)}" alt=""></span>`
+        ).join('');
+      }
+    }
   }
   function goal() {
     const ready = R.missions(s).find(m => m.ready);
     const next = s.shows.findIndex(n => n === 0);
     const hire = R.members[s.members];
     if (ready) return ['missions','mission','미션 완료', ready.title, `+${fmt(ready.gold)}G 받기`,true];
-    if (next === -1) return ['stages','stadium','투어 완주','스타디움 앙코르','다시 공연',true];
+    if (next === -1) return ['stages','stadium','월드 투어 완주','월드 락 페스티벌 앙코르','다시 공연',true];
     if (hire && s.gold >= hire.cost && next >= s.members)
       return ['band',players[s.members],'새 멤버',`${hire.role} ${hire.name}`,`${fmt(hire.cost)}G 영입`,true];
     if (s.members === 2 && !s.gear.some(Boolean) && s.gold >= R.cost(s,0))
@@ -171,7 +234,7 @@
         const joined = i<s.members, next = i===s.members;
         return `<div class="row ${joined?'done':next?'active':''}">
           <img alt="" src="${png(players[i])}">
-          <div><strong>${m.name} <span>${m.role}</span></strong><small>${m.desc}</small></div>
+          <div><strong>${m.name} <span>${m.role}</span></strong><small>${m.desc}<br><em>${m.bio}</em></small></div>
           ${joined?status(i?'합류 완료':'리더',true):next?buy('hire',i,'영입',m.cost):status(`${R.members[i-1].name} 합류 후<br>${fmt(m.cost)}G`)}
           </div>`;
       }).join('');
@@ -209,24 +272,38 @@
         ${m.claimed?status('수령 완료',true):`<button class="buy" data-act="claim" data-i="${m.id}" ${m.ready?'':'disabled'}>${m.ready?'받기':'진행 중'}</button>`}
         </div>`).join('');
   }
+  function storySheet() {
+    const tier = visualTier();
+    return `<p>월세 35만 원 원룸에서 월드 락 페스티벌까지 · 현재 ${homeNames[tier]}</p>` +
+      chapters.map(c => {
+        const open = c.unlocked();
+        return `<div class="row ${open?'done':''}">
+          <div><strong>${c.tag} · ${open ? c.title : '???'}</strong>
+          <small>${open ? c.line : '밴드를 더 키우면 다음 이야기가 열립니다.'}</small></div>
+          ${status(open ? '달성' : '잠김', open)}
+        </div>`;
+      }).join('');
+  }
   function resultSheet() {
     const {i,tips,first,gold} = result;
     const lastStage = i === R.venues.length-1;
     const m = R.missions(s).find(m => m.ready);
     const member = R.members[s.members];
     const hireNext = member?.cost <= s.gold;
+    const storyLine = first && R.venues[i].story ? `<p class="story-note">${R.venues[i].story}</p>` : '';
     return `<div class="receipt">
-      <h3>${lastStage && first?'첫 스타디움 투어 완주!':R.venues[i].name+' 공연 성공!'}</h3>
-      <p>${lastStage && first?'다섯 명의 소리가 스타디움을 가득 채웠어요.':`출연료 ${fmt(R.reward(s,i))}G · 응원 ${tips}회로 +${tips*2}%`}</p>
+      <h3>${lastStage && first?'월드 락 페스티벌 정복!':R.venues[i].name+' 공연 성공!'}</h3>
+      ${storyLine}
+      <p>${lastStage && first?'컵라면 먹던 원룸에서 세계 최대 무대까지 완주했어요!':`출연료 ${fmt(R.reward(s,i))}G · 응원 ${tips}회로 +${tips*2}%`}</p>
       <div class="totals"><b><img src="${png('coin')}" alt="골드">+${fmt(gold)}G</b><b><img src="${png('heart')}" alt="팬">+${fmt(R.venues[i].fans)}명</b></div>
       </div>`+
-      (m?action('missions',`미션 보상 받으러 가기  +${fmt(m.gold)}G`):hireNext?action('band',`${member.role} ${member.name} 만나기`):action('close','합주실로 돌아가기'))+
+      (m?action('missions',`미션 보상 받으러 가기  +${fmt(m.gold)}G`):hireNext?action('band',`${member.role} ${member.name} 만나기`):action('close',`${homeNames[visualTier()]}로 돌아가기`))+
       action('play','같은 무대에서 다시 공연',true,i);
   }
   function fillSheet(keep=false) {
     const scroll = keep ? $('body').scrollTop : 0;
-    $('heading').textContent = {stages:'공연장 선택',band:'멤버 영입',gear:'장비 상점',missions:'미션',result:'공연 결과'}[panel];
-    $('body').innerHTML = {stages:stageSheet,band:bandSheet,gear:gearSheet,missions:missionSheet,result:resultSheet}[panel]();
+    $('heading').textContent = {stages:'공연장 선택',band:'멤버 영입',gear:'장비 상점',missions:'미션',result:'공연 결과',story:'밴드 성장 일기'}[panel];
+    $('body').innerHTML = {stages:stageSheet,band:bandSheet,gear:gearSheet,missions:missionSheet,result:resultSheet,story:storySheet}[panel]();
     $('body').scrollTop = scroll;
   }
   function openSheet(name) {
@@ -315,7 +392,7 @@
     } else if (act === 'close') closeSheet();
     else if (act === 'play') start(i);
     else if (['hire','buy','claim'].includes(act)) transact(act,i);
-    else if (['gear','band','missions','stages'].includes(act)) {
+    else if (['gear','band','missions','stages','story'].includes(act)) {
       audio.hit('tap');
       openSheet(act);
     }

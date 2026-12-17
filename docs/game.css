@@ -97,3 +97,67 @@ nav button.dot:after {content:"";position:absolute;top:-.1rem;right:calc(50% - 2
 #crowd i.lit {background:#ff5e94;box-shadow:inset 0 .25rem #ff9ab7,0 0 1rem #ff498644}
 #live p {font-size:1.45rem;text-align:center;color:var(--soft)}
 #live .big {margin-bottom:1.5rem}
+
+/* Room gear props, story bar, and 6-tier progressive UI evolution (0: broke oneroom -> 5: world rock festival) */
+#props,#stageFx {position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#props {z-index:1}
+.prop {position:absolute;display:block;transform:translateX(-50%);aspect-ratio:1;animation:propIn .28s ease-out}
+.prop::before {content:"";position:absolute;bottom:-4%;left:12%;width:76%;height:14%;border-radius:50%;background:#120b1ab3}
+.prop img {position:relative;width:100%;height:100%;object-position:center bottom;filter:drop-shadow(0 .22rem .06rem #100918aa)}
+.prop[data-lv="3"] img,.prop[data-lv="4"] img {filter:drop-shadow(0 0 .45rem #ffcf4699) drop-shadow(0 .22rem .06rem #100918aa)}
+.prop[data-lv="5"] img {filter:drop-shadow(0 0 .75rem #ff5988cc) drop-shadow(0 0 .45rem #ffcf46bb)}
+@keyframes propIn {from{transform:translateX(-50%) scale(.6);opacity:0}to{transform:translateX(-50%) scale(1);opacity:1}}
+
+#storyBar {position:absolute;z-index:3;top:5.95rem;left:1.5rem;right:1.5rem;display:flex;align-items:center;gap:.65rem;padding:.45rem .95rem .45rem .55rem;border-radius:.95rem;background:#100c1dc9;border:1.5px solid #594b6e;color:#f3ecff;font-size:1.2rem;font-weight:700;text-align:left;box-shadow:0 .18rem .6rem #09061270}
+#storyBar:active {transform:translateY(.12rem)}
+#storyTag {flex:none;background:var(--gold);color:#241432;font-size:1.08rem;padding:.14rem .55rem;border-radius:.55rem;letter-spacing:0}
+#storyText {flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* Tier 0: Broke college student empty oneroom — intentionally flat, muted, 1-person indie vibe */
+#game[data-tier="0"] {background:#262629}
+#game[data-tier="0"] #scene::after {background:linear-gradient(#1b1b1e88,transparent 24%,transparent 76%,#1b1b1eb8)}
+#game[data-tier="0"] h1 {color:#e5e2d9;transform:none;-webkit-text-stroke:.22rem #202024;text-shadow:none;letter-spacing:-.04em}
+#game[data-tier="0"] h1 span {color:#c7c3b8}
+#game[data-tier="0"] h1 img {filter:saturate(.25);transform:none}
+#game[data-tier="0"] .counter,#game[data-tier="0"] #sound,#game[data-tier="0"] #patchBtn {background:#232327e0;border-color:#53535b;box-shadow:none}
+#game[data-tier="0"] #gold {color:#e4dcc3}
+#game[data-tier="0"] #storyBar {background:#222226d9;border-color:#52525a;box-shadow:none;color:#dedad0}
+#game[data-tier="0"] #storyTag {background:#8e8a7f;color:#1d1d20}
+#game[data-tier="0"] .equalizer i {background:#9a968c;animation:none;height:30%;opacity:.45}
+#game[data-tier="0"] #console {background:#2a2a2e;border-top-color:#4b4b52;box-shadow:none}
+#game[data-tier="0"] #level {background:#878379;color:#1b1b1e;box-shadow:none}
+#game[data-tier="0"] #auto {color:#b8c7be}
+#game[data-tier="0"] .track {background:#1c1c1f;box-shadow:none;border:1px solid #45454c}
+#game[data-tier="0"] .track i {background:#8aa69a}
+#game[data-tier="0"] #goal {background:#333338;border-color:#4f4f57;box-shadow:0 .16rem #19191c}
+#game[data-tier="0"] #goal small {color:#c8c2b2}
+#game[data-tier="0"] .big {background:#d6ceb5;color:#27241e;border-color:#262420;box-shadow:0 .22rem #171614;text-shadow:none}
+#game[data-tier="0"] .big b {background:#3a352922;color:#3d382c}
+#game[data-tier="0"] nav {background:#222226;border-top-color:#43434a}
+#game[data-tier="0"] nav img {filter:saturate(.55) drop-shadow(0 .15rem .04rem #121215)}
+
+/* Tier 1: First gear / busking — warm desk-lamp tint wakes up */
+#game[data-tier="1"] #console {background:linear-gradient(#342e32,#231f24 68%);border-top-color:#6b5c55}
+#game[data-tier="1"] h1 {color:#f2d27a;transform:skewX(-4deg) rotate(-1deg)}
+#game[data-tier="1"] .equalizer i {animation-duration:.82s;background:#e8c56b}
+#game[data-tier="1"] .big {background:linear-gradient(#efd277,#d6a847);box-shadow:inset 0 .2rem #fff2b8,inset 0 -.3rem #b57b28,0 .28rem #141016}
+#game[data-tier="1"] #level {background:#e2bd5d;box-shadow:0 .16rem #8d5e22}
+
+/* Tier 3: Concert hall — richer violet & glowing accents */
+#game[data-tier="3"] #console {background:linear-gradient(#372452,#1d1436 66%);border-top-color:#8858b0}
+#game[data-tier="3"] #storyBar {border-color:#8a63b3}
+
+/* Tier 4-5: Rock Festival & World Rock Festival — vivid neon & sweeping spotlights */
+#game[data-tier="4"] #console {background:linear-gradient(#442159,#1f1238 66%);border-top-color:#ff5988}
+#game[data-tier="5"] #console {background:linear-gradient(#4c1f5e,#1c1138 64%);border-top-color:var(--gold);box-shadow:0 -.35rem 1.4rem #ffcf4655}
+#game[data-tier="5"] h1 {text-shadow:0 .35rem #110b20,0 0 1.2rem #ffcf46aa}
+#game[data-tier="5"] #level {background:linear-gradient(120deg,#ffe46b,#ff7ca8);color:#210c2b;box-shadow:0 .22rem #8a2352,0 0 .9rem #ffcf4677}
+#game[data-tier="5"] .equalizer i {background:linear-gradient(#ffcf46,#ff5988);animation-duration:.38s}
+#game[data-tier="4"] #stageFx::before,#game[data-tier="5"] #stageFx::before,
+#game[data-tier="5"] #stageFx::after {
+  content:"";position:absolute;top:-15%;width:42%;height:130%;opacity:.24;transform-origin:top center;pointer-events:none;
+  background:linear-gradient(180deg,#ff5988cc,transparent 78%);animation:sweep 4.6s ease-in-out infinite alternate;
+}
+#game[data-tier="4"] #stageFx::before,#game[data-tier="5"] #stageFx::before {left:6%}
+#game[data-tier="5"] #stageFx::after {right:6%;background:linear-gradient(180deg,#6cf0c7cc,transparent 78%);animation-delay:-2.3s;opacity:.28}
+@keyframes sweep {0%{transform:rotate(-16deg)}100%{transform:rotate(16deg)}}

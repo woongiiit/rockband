@@ -3,11 +3,11 @@
   'use strict';
   const MAX_GEAR = 5, SHOW_SECONDS = 8, TIP_CAP = 12, OFFLINE_CAP = 4 * 3600;
   const members = [
-    { name: '진', role: '기타', cost: 0, auto: 1, tap: 4, power: 0 },
-    { name: '유나', role: '베이스', cost: 100, auto: 1, tap: 1, power: 15 },
-    { name: '태오', role: '드럼', cost: 720, auto: 2, tap: 1, power: 30 },
-    { name: '루비', role: '보컬', cost: 4800, auto: 1, tap: 2, power: 45 },
-    { name: '시온', role: '키보드', cost: 30000, auto: 2, tap: 2, power: 70 }
+    { name: '진', role: '기타', cost: 0, auto: 1, tap: 4, power: 0, bio: '보증금 500에 월세 35, 잔고 0원. 낡은 기타 한 대로 록스타 도전!' },
+    { name: '유나', role: '베이스', cost: 100, auto: 1, tap: 1, power: 15, bio: '전공 수업 째고 합류! 드디어 합주실 월세 반띵할 동료가 생겼다.' },
+    { name: '태오', role: '드럼', cost: 720, auto: 2, tap: 1, power: 30, bio: '윗집 항의에 쫓겨난 드러머. "여기선 맘껏 쳐도 되죠?!"' },
+    { name: '루비', role: '보컬', cost: 4800, auto: 1, tap: 2, power: 45, bio: '코인노래방 100점 장인. 마이크 잡으면 눈빛이 바뀐다.' },
+    { name: '시온', role: '키보드', cost: 30000, auto: 2, tap: 2, power: 70, bio: '선글라스 절대 안 벗는 천재. "세계 무대? 일단 가자."' }
   ];
   for (const m of members) {
     m.desc = '자동 +' + m.auto + ' · 터치 +' + m.tap + (m.power ? ' · 실력 +' + m.power : '');
@@ -19,11 +19,11 @@
     { name: '마이크', desc: '공연 골드 +10%', base: 120 }
   ];
   const venues = [
-    { name: '골목 버스킹', power: 20, members: 1, gold: 60, fans: 5 },
-    { name: '지하 라이브 클럽', power: 75, members: 2, gold: 180, fans: 25 },
-    { name: '콘서트홀', power: 215, members: 3, gold: 620, fans: 120 },
-    { name: '록 페스티벌', power: 445, members: 4, gold: 2300, fans: 750 },
-    { name: '스타디움', power: 790, members: 5, gold: 8800, fans: 5000 }
+    { name: '대학가 골목 버스킹', power: 20, members: 1, gold: 60, fans: 5, story: '지나가던 취객이 "잘한다!"며 60G를 던져줬다. 오늘 저녁은 삼각김밥 두 개!' },
+    { name: '지하 라이브 클럽', power: 75, members: 2, gold: 180, fans: 25, story: '관객 12명이지만 떼창은 120명급! 드디어 우리 밴드 이름이 불리기 시작했다.' },
+    { name: '콘서트홀', power: 215, members: 3, gold: 620, fans: 120, story: '드럼 소리에 객석이 들썩! 컵라면 시절을 아는 친구들이 객석에서 울고 있다.' },
+    { name: '국내 록 페스티벌', power: 445, members: 4, gold: 2300, fans: 750, story: '노을 진 잔디밭이 우리 노래로 뒤덮였다! 이제 해외 페스티벌 초청장까지 날아온다.' },
+    { name: '월드 락 페스티벌', power: 790, members: 5, gold: 8800, fans: 5000, story: '월세 35만 원 원룸에서 시작해 세계 최대 락 페스티벌 헤드라이너로 우뚝 섰다!' }
   ];
 
   function integer(v, max = Number.MAX_SAFE_INTEGER) {
@@ -93,7 +93,7 @@
       ['페스티벌 첫 공연', s.shows[3], 1, 2000],
       ['밴드 레벨 40 달성', level, 40, 3000],
       ['5인조 완성', s.members, 5, 5000],
-      ['스타디움 입성', s.shows[4], 1, 12000]
+      ['월드 락 페스티벌 입성', s.shows[4], 1, 12000]
     ];
     return list.map(([title, value, target, gold], id) => {
       const claimed = s.claimed.includes(id);
