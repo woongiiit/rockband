@@ -234,6 +234,14 @@
       }
     }
     if (members >= 5) {
+      // Second guitar (Seohyun): bright upper-octave harmony & answer riff.
+      if (beat === 2 || beat === 8 || beat === 12) {
+        const idx = beat === 2 ? 0 : beat === 8 ? 1 : 2;
+        play('guitar', t + .006, .34, .11, lead[idx] - 52, amp, .11);
+      }
+    }
+    if (members >= 6) {
+      // Keyboard (Taewon): lush synth/piano chords and high shimmer.
       if (beat === 0 || beat === 6 || beat === 10) {
         for (const pitch of notes.slice(2)) play('piano', t, .48, .092, pitch - 64, keys, .14);
       }

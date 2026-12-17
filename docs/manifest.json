@@ -1,120 +1,140 @@
 {
-  "version": "0.3.1",
+  "version": "0.4.0",
   "minNativeVersionCode": 3,
-  "notes": "모바일 상단 헤더(골드 박스·우측 업데이트 버튼) 잘림 수정",
-  "builtAt": "2026-12-17T07:06:02.418Z",
+  "notes": "힘 뺀 1인개발 일상툰 콘셉 아트 전면 적용 + 6인조 풀밴드(나·수민·유진·봄·서현·태원)!",
+  "builtAt": "2026-12-17T07:51:06.446Z",
   "files": {
     "art/amp.png": {
-      "sha256": "05acee54c542663e069d187fe6d5c3bcaebc31128bce3eadfb7f6a98711dece5",
-      "size": 178390
+      "sha256": "c348588934123a1aaeef531b5951c6b7eb6efe97c5e04262f8f8a852b4a3d8c9",
+      "size": 82004
+    },
+    "art/bass.png": {
+      "sha256": "9072cdaa0c02dbc1c3c23bcc9c162d900d5c8387151fd9eb25bdd6a75dbb3332",
+      "size": 51027
+    },
+    "art/bom.png": {
+      "sha256": "fdffc17d792b69e709b567e4100064280a0bc4b92f3e870ee03a6176b04fb8c3",
+      "size": 119166
     },
     "art/club.png": {
-      "sha256": "f5bba7ad284d61b8ce8ba4e398733118580b617b50f1cc42c45ac1bb088f7387",
-      "size": 772694
+      "sha256": "8941e059f96aab26199cd47e2059ad19dd681f394e77166bdaa92d2139ed58b9",
+      "size": 616478
     },
     "art/coin.png": {
-      "sha256": "f9f487ec0ed6c2202a5759143147a0378e58b44b6a957fbdb27acc42919cb880",
-      "size": 105578
+      "sha256": "f7baca02b6aa17338b4930ea6297ffd3715050693b34b4672126487df21db400",
+      "size": 89809
+    },
+    "art/drums.png": {
+      "sha256": "2c0d97043b66b8f65ef2d427a49e082fa3269b075dce63fc8163b3b58ad6ae6e",
+      "size": 87568
     },
     "art/festival.png": {
-      "sha256": "f77c63e8998677ce63e3da26eb434bafe90c55aecfdb99d164d37e6b69afd4c3",
-      "size": 846999
+      "sha256": "eec12a1cddc01970e14ee1e714332a1c8a42072b61e9fb82727f3bc974684d63",
+      "size": 689016
     },
     "art/guitar.png": {
-      "sha256": "daaf9ceb4f7e55598842b0bce59581d547c60556e679f4f3790eba4e0bfc7046",
-      "size": 56720
+      "sha256": "a1d3094733496181c59c009ff90834936cba88cac1426224b071bb317b0a79b2",
+      "size": 55570
+    },
+    "art/guitar2.png": {
+      "sha256": "7758a299e5d53aba93b20a94dd90cd34e4814c4c5e279c0ba7aa30a20ef24b4f",
+      "size": 57202
     },
     "art/hall.png": {
-      "sha256": "5e579ac525592b8a22f8855d8baf1840a3c9245a2a352a44f4d82401aaad35e3",
-      "size": 802423
+      "sha256": "73c58955607447c0f0c59ed7e9f20e02389de8264c6d3ac67fc2dddc08808138",
+      "size": 595290
     },
     "art/heart.png": {
-      "sha256": "14673d15126ca8d81828a8093d164acd378875f1fbf9ade11b5dc8f17682adca",
-      "size": 55656
+      "sha256": "b0642c979b98f734e10a57e442d11b48de251a62323d3936eb17e89944abe1d9",
+      "size": 36929
     },
-    "art/jin.png": {
-      "sha256": "8ad2c63da07bf0eddf3f4f1c82f130485ac613502fbdfa383a04aab8cedf5c39",
-      "size": 154107
+    "art/keyboard.png": {
+      "sha256": "f265f333f0909bbcfe1569756e74b03195dc36c297c2dce5fd319f7cf1a3d3f5",
+      "size": 59701
     },
     "art/mic.png": {
-      "sha256": "ea977292ec0d89d735bb046e513945721a4f2787e0428cb2cd802d2e202ceb39",
-      "size": 56120
+      "sha256": "5ca5f2d3444536228165d4cbc3b175551d917ede84d5d94aee92910f2d68aaaa",
+      "size": 35981
     },
     "art/mission.png": {
-      "sha256": "c35e915ee8386cadc23977c8f478f54e13ca4382462cf4f48994d5c56e8d2076",
-      "size": 78537
+      "sha256": "cd4f5bc1cba9ba9c15bf6e38598b8d33b6ea02e4b22e761d953340ad653c94ca",
+      "size": 70512
+    },
+    "art/na.png": {
+      "sha256": "7afe327552c4c6e86d05cd1171c655204cf6ea33f7ae798ab9a2023ece829775",
+      "size": 106225
     },
     "art/oneroom.png": {
-      "sha256": "6517995f48355038601915ac2b307f42af256cc37300e20d7817aa8781e53651",
-      "size": 678077
+      "sha256": "ddf6d185066f5917a26eadeb72a52881f9fdd11ed5cc505d07b9c2ac400986e5",
+      "size": 549695
     },
     "art/pedal.png": {
-      "sha256": "93ec7663bc1843a6430750a6ffc028802aaafdc4cbcfab990ed6ec4d57c81321",
-      "size": 92035
+      "sha256": "334b783e5b8d24e1d5e244d5c562f26e9acb118c84ddbfd161e923c515c96756",
+      "size": 78576
     },
     "art/phones.png": {
       "sha256": "53f7768ecbde0255ecd34b299f3b95f07b0aa2a6e26383bc01132eb6cb3ef7a6",
       "size": 73765
     },
     "art/pick.png": {
-      "sha256": "60d55d4ef08eafce86e23700a2fa3bd5c86e4f62277c277db9070a8191d66c28",
-      "size": 69715
+      "sha256": "1d42bf0817715d7f7a1b101b0a981745b85934a02578f271924ff0cc61faefa0",
+      "size": 52216
     },
     "art/room.png": {
-      "sha256": "2e2b21d4f351306afede9ed52c079a86427cfdf01ab55626cad3595f322a0f50",
-      "size": 1541935
+      "sha256": "a315c2dd06b3dbabb44bbab7c6dcbd268f5491eae50e6a9e49f2bad240c16da3",
+      "size": 886607
     },
-    "art/ruby.png": {
-      "sha256": "66176c8b2250db16971f023d68582a6018d0adcbf36b3ad97c40f9229dea904a",
-      "size": 175105
-    },
-    "art/sion.png": {
-      "sha256": "6d315283cf8db958faa2b42023cba600673a3aa46ac052f1767532fd8fa00244",
-      "size": 148745
+    "art/seohyun.png": {
+      "sha256": "c3c586e0ccbbce39aa9bb03cf240f4bf37e7ad0ae5e789062b5c7af7fa8b6cfb",
+      "size": 138431
     },
     "art/stadium.png": {
-      "sha256": "b798f9d06c9151b53ddf9edf24c087a50e921d4b2b97fc506a932eb92b917b23",
-      "size": 1427910
+      "sha256": "013906bf4108994a627a34d6f2f20280c387d36740fb90a3bc26049ee1e42ca2",
+      "size": 1078105
     },
     "art/street.png": {
-      "sha256": "ad8f6b06c76c76f58285a56125b25c294bf4887c802fd401363f7b7b8bf5b0fc",
-      "size": 839536
+      "sha256": "1e0e51b7706745837dc3a5267854d879154663d38e0439564d6fc69748c132e5",
+      "size": 706114
     },
-    "art/taeo.png": {
-      "sha256": "07c9167e61739f8741dce323d9d591117cec2d5d1d5bcc1658201ec7a17465c6",
-      "size": 214166
+    "art/sumin.png": {
+      "sha256": "19ab0f03f1936f5764179dc74762cbba0530e126c0e5d3d41bfaee84da0037bf",
+      "size": 123812
+    },
+    "art/taewon.png": {
+      "sha256": "dee0f731b56f7764b42d18cfdb6d6204161925fe05257551672363b731fe6324",
+      "size": 122685
     },
     "art/ticket.png": {
-      "sha256": "fc999f6c3a84a473b660fda8ab5b5b79551cac2d443a4addffbf9cf6cb6a74e9",
-      "size": 62428
+      "sha256": "abaac39d0d9aa99f660754571b04b2188ebb6999e78611dac6ff47a3fa1a08f9",
+      "size": 49822
     },
-    "art/yuna.png": {
-      "sha256": "f09bcd671df932ca92b8977ec99c48d5f8f4840f19a957fad408fc9c8e4fa6fe",
-      "size": 150683
+    "art/yujin.png": {
+      "sha256": "8cac4d967f9918d5e261682f708b7abd8b9030f0550ceaf6ab733d8aa3d6f39e",
+      "size": 190211
     },
     "game.css": {
       "sha256": "87c484113c1c99c3130b7a877b8c283af8bd9d969c328fd61000bcee681ca8f9",
       "size": 14379
     },
     "game.js": {
-      "sha256": "b56a2191110f95f0fcc8f3c936db9efedbfa449bdc544df4d171a65062272a7d",
-      "size": 20976
+      "sha256": "6221be27785888c5850d6bfc9ce3ef6e89e4580e651de4586e7d3e2453a8057d",
+      "size": 21128
     },
     "index.html": {
-      "sha256": "339d9dd61b24ae6c86b3c50b62b59b5948e21e5ab6b5a9d4a1af97cbd7989da0",
-      "size": 4613
+      "sha256": "eebacd7f1c8bfe488fe4bdcea20726ee55bb5a71211b07ccde91c6b1687c8fda",
+      "size": 4612
     },
     "music.js": {
-      "sha256": "bab456521dc6cd80a54bc085fac5ec5262d106410fed1fa49cfa2cd72dbd4ca4",
-      "size": 13444
+      "sha256": "b7dc780a3755242b012a0b4d331f428d0dad29d976a5664fe61ff0a6bea9119e",
+      "size": 13809
     },
     "patch.js": {
       "sha256": "434dc78a502dc7223bfc829c98c89594e2f9516dd4a95a792b6bf3cac8211198",
       "size": 9882
     },
     "rules.js": {
-      "sha256": "436536d08f59c79b1ce80e1ca03df8c08d95cb7e17602605b036a4307330f526",
-      "size": 6941
+      "sha256": "fe748a2b987f62c95f5bc651927b2966a3973746e256fc1d246e7e8d4a3d77cf",
+      "size": 7168
     },
     "sheets.css": {
       "sha256": "fbe470cf2b483bff0b6c7a228a135d41d542e1b4e37a79bedb955470d7cb9513",

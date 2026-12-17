@@ -5,7 +5,7 @@
   const png = name => `art/${name}.png`;
   const fmt = n => n.toLocaleString('ko-KR');
   const short = n => n < 100000 ? fmt(n) : n < 1e8 ? `${Math.floor(n / 1000) / 10}만` : `${Math.floor(n / 1e7) / 10}억`;
-  const players = ['jin','yuna','taeo','ruby','sion'];
+  const players = ['na','sumin','yujin','bom','seohyun','taewon'];
   const venues = ['street','club','hall','festival','stadium'];
   const items = ['guitar','amp','pedal','mic'];
   const storage = 'one-more-v1';
@@ -29,13 +29,13 @@
   const chapters = [
     { tag: 'Ch.1', title: '텅 빈 원룸, 낡은 기타 한 대', line: '월세 35, 잔고 0원… 컵라면 옆 중고 기타로 록스타 도전!', unlocked: () => true },
     { tag: 'Ch.2', title: '대학가 골목의 첫 60G', line: '취객이 "잘한다!"며 던져준 60G! 오늘 저녁은 삼각김밥 두 개!', unlocked: () => s.shows[0] > 0 || s.gear.some(Boolean) },
-    { tag: 'Ch.3', title: '원룸 탈출 · 계란판 합주실', line: '전공 째고 온 유나와 합주실 월세 반띵! 방에 장비가 늘기 시작했다.', unlocked: () => s.members >= 2 || s.shows[1] > 0 },
-    { tag: 'Ch.4', title: '윗집 항의 탈출 · 트리오 결성', line: '드러머 태오 합류! 이제 동네가 아니라 콘서트홀을 울린다.', unlocked: () => s.members >= 3 || s.shows[2] > 0 },
-    { tag: 'Ch.5', title: '노래방 100점 보컬 · 록 페스티벌', line: '보컬 루비 합류! 잔디밭이 우리 떼창으로 뒤덮였다!', unlocked: () => s.members >= 4 || s.shows[3] > 0 },
-    { tag: 'Ch.6', title: '월드 락 페스티벌 헤드라이너', line: '키보드 시온까지 5인조 완성! 컵라면 원룸에서 세계 최대 락페까지!', unlocked: () => s.members >= 5 || s.shows[4] > 0 }
+    { tag: 'Ch.3', title: '원룸 탈출 · 계란판 합주실', line: '전공 째고 온 수민이와 합주실 월세 반띵! 방에 장비가 늘기 시작했다.', unlocked: () => s.members >= 2 || s.shows[1] > 0 },
+    { tag: 'Ch.4', title: '윗집 항의 탈출 · 드럼 유진 합류', line: '드러머 유진 합류! 이제 동네가 아니라 콘서트홀을 울린다.', unlocked: () => s.members >= 3 || s.shows[2] > 0 },
+    { tag: 'Ch.5', title: '보컬 봄 · 세컨기타 서현 합류', line: '봄의 떼창과 서현의 트윈 기타까지! 록 페스티벌이 우리 무대다!', unlocked: () => s.members >= 4 || s.shows[3] > 0 },
+    { tag: 'Ch.6', title: '6인조 완성 · 월드 락 페스티벌', line: '건반 태원까지 6인조 완성! 컵라면 원룸에서 세계 최대 락페까지!', unlocked: () => s.members >= 6 || s.shows[4] > 0 }
   ];
   function visualTier() {
-    if (s.members >= 5 || s.shows[4] > 0) return 5;
+    if (s.members >= 6 || s.shows[4] > 0) return 5;
     if (s.members >= 4 || s.shows[3] > 0) return 4;
     if (s.members >= 3 || s.shows[2] > 0) return 3;
     if (s.members >= 2 || s.shows[1] > 0) return 2;
@@ -86,13 +86,14 @@
     el.addEventListener('animationend', () => el.remove(), {once:true});
   }
 
-  // Center X, foot line, height and depth for each part of the lineup.
+  // Center X, foot line, height and depth for each part of the lineup (1 to 6 members).
   const positions = [
-    [[50,80,49,1]],
+    [[50,80,48,1]],
     [[30,80,44,2],[71,78,43,1]],
     [[24,82,40,2],[76,82,40,2],[50,62,36,1]],
     [[19,79,34,3],[81,79,34,2],[50,58,32,1],[50,85,37,4]],
-    [[18,81,32,3],[82,81,32,3],[33,58,31,1],[50,85,35,4],[67,58,30,1]]
+    [[18,81,32,3],[82,81,32,3],[33,58,31,1],[50,85,36,4],[67,58,31,1]],
+    [[18,82,32,4],[50,60,30,1],[26,59,30,2],[50,86,35,5],[82,82,32,4],[75,59,30,2]]
   ];
   function setScene() {
     const stage = live ? live.i : panel === 'result' ? result.i : -1;
@@ -230,7 +231,7 @@
     return `<span class="state${ok?' ok':''}">${text}</span>`;
   }
   function bandSheet() {
-    return `<p>${s.members} / 5인조 · 영입할 때마다 곡에 새 파트가 더해져요.</p>`+
+    return `<p>${s.members} / ${R.members.length}인조 · 영입할 때마다 곡에 새 파트가 더해져요.</p>`+
       R.members.map((m,i) => {
         const joined = i<s.members, next = i===s.members;
         return `<div class="row ${joined?'done':next?'active':''}">

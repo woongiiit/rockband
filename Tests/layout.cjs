@@ -44,12 +44,12 @@ const url=pathToFileURL(join(__dirname,'../Web/index.html')).href;
     assert.equal((await read()).live.tips,5);
     console.log('Live pause, resume and reload OK');
     const seed=async n=>{
-      const s=R.create({members:n,xp:[0,220,1550,7200,14600][n-1],gold:[0,659,2798,12013,131256][n-1],
-        shows:[4,5,6,8,0].map((c,i)=>i<n-1?c:0),gear:[3,3,3,3],claimed:[0,1,2,3,4,5]});
+      const s=R.create({members:n,xp:[0,220,1550,7200,12000,16500][n-1],gold:[0,659,2798,12013,48000,131256][n-1],
+        shows:[4,5,6,8,0].map((c,i)=>i<Math.min(n-1,4)?c:0),gear:[3,3,3,3],claimed:[0,1,2,3,4,5]});
       await pg.evaluate(s=>{window.dispatchEvent(new Event('pagehide'));localStorage.setItem('one-more-v1',JSON.stringify({at:Date.now(),s,muted:true}))},s);
       await pg.reload();
     };
-    for(let n=2;n<=5;n++){
+    for(let n=2;n<=6;n++){
       await seed(n);await snap(`band${n}`);
     }
     for(const a of ['gear','missions','stages']){

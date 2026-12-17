@@ -77,7 +77,7 @@ test('Shows require the preceding venue, enough members and enough power', () =>
 });
 
 test('Equipment costs, bonuses and limits agree with the shop', () => {
-  const s = R.create({ members: 5, gold: 200000 });
+  const s = R.create({ members: 6, gold: 200000 });
   for (let i = 0; i < R.gear.length; i++) {
     for (let j = 0; j < R.MAX_GEAR; j++) {
       const before = s.gold;
@@ -89,9 +89,9 @@ test('Equipment costs, bonuses and limits agree with the shop', () => {
     assert.equal(R.cost(s, i), Infinity);
     assert.equal(R.buy(s, i), false);
   }
-  assert.equal(R.stats(s).power, Math.floor(170 * 1.25));
-  assert.equal(R.stats(s).tap, 20);
-  assert.equal(R.stats(s).auto, 17);
+  assert.equal(R.stats(s).power, Math.floor(230 * 1.25));
+  assert.equal(R.stats(s).tap, 22);
+  assert.equal(R.stats(s).auto, 19);
   assert.equal(R.reward(s, 4, R.TIP_CAP), 16368);
 });
 
@@ -129,20 +129,21 @@ function simulate(taps, cheers, shop) {
       assert.ok(R.claim(s, m.id));
       wait(2);
     }
-    if (s.members <= target && R.hire(s)) {
+    const neededMembers = R.venues[target].members;
+    if (s.members < neededMembers && R.hire(s)) {
       wait(2);
       joined.push(clock);
       continue;
     }
-    if (shop && s.members > target) {
+    if (shop && s.members >= neededMembers) {
       const order = taps ? [0, 2, 1, 3] : [2, 1, 3];
       if (order.some(i => s.gear[i] < target && R.buy(s, i))) {
         wait(2);
         continue;
       }
     }
-    if (s.members <= target || R.canPlay(s, target)) {
-      const venue = Math.min(target, s.members - 1);
+    if (s.members < neededMembers || R.canPlay(s, target)) {
+      const venue = R.canPlay(s, target) ? target : Math.min(target - 1, s.members - 1);
       wait(2 + R.SHOW_SECONDS);
       assert.ok(R.finish(s, venue, cheers) > 0);
       if (venue === target) first.push(clock);
@@ -152,7 +153,7 @@ function simulate(taps, cheers, shop) {
       for (let i = 0; i < taps; i++) R.practice(s);
     }
   }
-  assert.equal(s.members, 5);
+  assert.equal(s.members, R.members.length);
   assert.ok(R.claim(s, R.missions(s).length - 1));
   if (shop) {
     assert.equal(s.claimed.length, 14);

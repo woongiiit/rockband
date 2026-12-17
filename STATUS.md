@@ -1,22 +1,20 @@
 # RockBand · 락밴드 키우기 Status
 
 - **Path:** `games/RockBand/`
-- **Version:** v0.2.0 (`versionCode=3`, 인앱 OTA 패치 지원)
-- **Summary:** 골목 버스킹에서 스타디움까지 성장하는 세로형 Android/Web 방치·리듬 육성 게임.
+- **Version:** v0.3.0 (B급 1인 인디 손그림 전면 리뉴얼 + 짠내 스토리라인 + 6단계 UI 진화 + 장비 실물 배치)
+- **Summary:** 월세 35만 원 텅 빈 원룸에서 중고 기타 한 대로 시작해 월드 락 페스티벌 헤드라이너까지 성장하는 유쾌한 1인 인디 감성 Android/Web 게임.
 
 ## Current Goal / Active Focus
-- 외부 HTTPS 기반 인앱 차분 패치(OTA 업데이트) 구현 및 검증 완료 (2026-12-17).
-- 다음 단계: 실제 외부 HTTPS 호스팅(Vercel / GitHub Pages 등)에 `Builds/Patch/`를 올려 실기기 1회 설치 → 패치 감지 → 패치 적용 E2E 확인, 또는 게임 콘텐츠 고도화 진행.
+- 사용자가 **시안 A ("힘을 뺀 1인개발 짠내 일상툰/낙서풍")** 콘셉을 최종 선택함 (`Design/ConceptA-Ref.jpg`, `Design/ConceptA-StyleGuide.md` 저장 완료).
+- 다음 즉시 작업: 시안 A 화풍으로 `Web/art/` 22종 리소스 재생성 → 전체 테스트 검증 → `v0.4.0` OTA 패치 배포.
 
 ## Backlog / Next Tasks
-- [x] 외부 HTTPS 차분 OTA 패치 엔진 구현 (`PatchManager.java`, `BandActivity.java`, `AndroidManifest.xml`)
-- [x] 인앱 업데이트 안내·진행률·URL 설정 UI 구현 (`Web/patch.js`, `Web/index.html`, `Web/sheets.css`)
-- [x] PC 패치 번들 빌더(`Tools/build-patch.cjs`, `Build-Patch.cmd`) 및 APK 기준 해시 임베딩(`BuildAndroid.ps1`)
-- [x] OTA 패치 자동화 테스트(`Tests/patch.cjs`) 및 전체 회귀 검증 완료
-- [x] GitHub 저장소(`https://github.com/woongiiit/rockband`) 커밋·푸시 및 `docs/` 패치 번들 배포 준비 완료 (`RockBand.apk`에 기본 URL `https://woongiiit.github.io/rockband` 내장)
-- [x] GitHub Pages (`https://woongiiit.github.io/rockband/manifest.json`) 활성화 및 정상 응답 확인 완료 (2026-12-17)
-- [ ] 실기기 1회 APK 설치(`Builds/RockBand.apk` v0.2.0) → 테스트 패치(v0.2.1)로 인앱 업데이트 실전 확인
-- [ ] 락밴드 키우기 게임 콘텐츠/밸런스 고도화 작업 선정
+- [x] 외부 HTTPS 차분 OTA 패치 엔진 및 GitHub Pages (`https://woongiiit.github.io/rockband`) 배포·실기기 검증 완료
+- [x] 기본 OTA 패치 주소 APK 영구 임베드 완료
+- [x] 모바일 상단 헤더 잘림·오버플로우 수정 및 360px 회귀 테스트 추가 (`v0.3.1` OTA 배포 완료)
+- [x] 짠내/개그 스토리라인 & 밴드 성장 일기, 6단계 UI 진화(`data-tier="0..5"`), 방 안 장비 실물 배치(`#props`) 구현
+- [x] 신규 콘셉 아트 시안 3종 제시 및 **시안 A** 최종 확정 (`Design/ConceptA-Ref.jpg`, `Design/ConceptA-StyleGuide.md`)
+- [ ] **시안 A ("힘 뺀 짠내 일상툰/낙서풍")** 기준으로 `Web/art/` 22종 재생성·교체 및 `v0.4.0` OTA 패치 배포
 
 ## Key Paths
 - `Web/` — 게임 HTML/JS/CSS(`index.html`, `game.js`, `rules.js`, `music.js`, `patch.js`) 및 에셋(`Web/art`)
