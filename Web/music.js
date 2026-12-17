@@ -9,7 +9,7 @@
     Am: [45, 52, 57, 60, 64], B: [47, 54, 59, 63, 66]
   };
   // Chord, bass root, guitar answer, vocal line [start, MIDI pitch, length].
-  const score = [
+  const street = [
     ['Em', 28, [67, 66, 64], [[2,59,3],[6,62,2],[8,64,4]]],
     ['C',  36, [64, 62, 59], [[0,60,5],[6,59,2],[8,55,5]]],
     ['G',  31, [62, 59, 62], [[2,55,2],[4,59,3],[8,62,3],[11,64,2]]],
@@ -28,7 +28,27 @@
     ['B',  35, [66, 63, 59], [[0,66,7],[8,63,5]]]
   ];
 
-  const steps = score.length * 16;
+  // Picked verse, then an eight-bar chorus.
+  const train = [
+    ['Am',33,[69,64,60],[[0,64,3],[3,67,2],[6,69,5],[12,67,3]]],
+    ['C',36,[67,64,60],[[0,64,6],[8,60,3],[11,62,2],[13,64,3]]],
+    ['G',31,[62,67,71],[[0,62,5],[6,59,3],[10,55,4]]],
+    ['D',38,[69,66,62],[[2,57,3],[5,62,3],[8,66,6]]],
+    ['Am',33,[60,64,69],[[0,64,3],[3,67,2],[6,69,5],[12,72,3]]],
+    ['Em',28,[71,67,64],[[0,71,6],[8,67,3],[11,66,2],[13,64,3]]],
+    ['C',36,[60,64,67],[[0,60,4],[4,64,4],[9,67,5]]],
+    ['D',38,[62,66,69],[[0,66,5],[6,62,4],[12,66,2],[14,69,2]]],
+    ['G',31,[71,67,62],[[0,71,6],[6,69,2],[8,67,4],[12,62,4]]],
+    ['Em',28,[64,67,71],[[0,64,3],[3,67,3],[6,71,8]]],
+    ['C',36,[72,67,64],[[0,72,6],[6,71,2],[8,67,4],[12,64,4]]],
+    ['D',38,[62,66,69],[[0,66,3],[3,67,3],[6,69,8]]],
+    ['G',31,[71,67,62],[[0,71,6],[6,69,2],[8,67,4],[12,62,4]]],
+    ['Em',28,[64,67,71],[[0,64,3],[3,67,3],[6,71,6],[12,74,4]]],
+    ['C',36,[72,67,64],[[0,72,5],[6,71,3],[10,67,5]]],
+    ['B',35,[71,66,63],[[0,66,5],[6,63,6]]]
+  ];
+  const steps = street.length * 16;
+  let score = street, combo = 0, finale = false;
   let audio, mix, amp, keys, voice, room;
   let members = 1, live = false, muted = false, paused = false;
   let timer, step = 0, next = 0, pick = 0;
@@ -199,16 +219,36 @@
         guitar(notes[first + string], t + .012*i, length, level * (1 - string*.09));
       }
     }
-    if (beat === 0) stroke(0, chorus ? 5 : 4, chorus ? .425 : .285, .37);
-    if (beat === 2 && !chorus) stroke(0, 2, .09, .21);
-    if (beat === 3) stroke(0, 2, bar % 2 ? .105 : .2, .25);
-    if (beat === 5) guitar(notes[3], t, .175, .32);
-    if (beat === 6) stroke(1, 4, .3, .34);
-    if (beat === 8) stroke(0, 3, .23, .35);
-    if (beat === 10) stroke(chorus ? 0 : 1, chorus ? 5 : 3, .29, .31);
-    if (beat === 12 || beat === 14 || beat === 15) {
-      if (chorus && beat === 12) stroke(0, 3, .38, .32);
-      guitar(riff[beat === 12 ? 0 : beat-13], t, beat === 12 ? .31 : .165, .43);
+    if (score === train && !chorus) {
+      const string = [0,2,4,3,1,2,4,3][beat / 2];
+      if (string != null) guitar(notes[string],t,.34,.36);
+    } else {
+      if (beat === 0) stroke(0, chorus ? 5 : 4, chorus ? .425 : .285, .37);
+      if (beat === 2 && !chorus) stroke(0, 2, .09, .21);
+      if (beat === 3) stroke(0, 2, bar % 2 ? .105 : .2, .25);
+      if (beat === 5) guitar(notes[3], t, .175, .32);
+      if (beat === 6) stroke(1, 4, .3, .34);
+      if (beat === 8) stroke(0, 3, .23, .35);
+      if (beat === 10) stroke(chorus ? 0 : 1, chorus ? 5 : 3, .29, .31);
+      if (beat === 12 || beat === 14 || beat === 15) {
+        if (chorus && beat === 12) stroke(0, 3, .38, .32);
+        guitar(riff[beat === 12 ? 0 : beat-13], t, beat === 12 ? .31 : .165, .43);
+      }
+    }
+    if (finale || combo >= 25) {
+      if (beat % 4 === 1 || ((finale || combo >= 50) && beat % 4 === 3)) {
+        const pitch = riff[Math.floor(beat/2) % 3];
+        guitar(pitch + (beat % 4 === 1 ? 0 : 12),t,.19,.34);
+      }
+      if (finale) {
+        if (members >= 2 && beat === 14) play('bass', t, .24, .23, root-33);
+        if (members >= 3 && [3,5,7].includes(beat)) play('snare', t, .16, .31, -2);
+        if (members >= 4 && beat === 8) play('oh', t, .76, .21, notes[3]+12-69, voice, .23);
+        if (members >= 5 && beat % 4 === 2) guitar(riff[Math.floor(beat/4)%3]+12,t,.19,.29);
+        if (members >= 6 && beat === 12) {
+          for (const pitch of notes.slice(2)) play('piano',t,.5,.15,pitch-64,keys,.14);
+        }
+      }
     }
     if (members >= 2) {
       if ([0, 2, 3, 6, 8, 10, 12, 14].includes(beat)) {
@@ -237,7 +277,7 @@
       // Second guitar (Seohyun): bright upper-octave harmony & answer riff.
       if (beat === 2 || beat === 8 || beat === 12) {
         const idx = beat === 2 ? 0 : beat === 8 ? 1 : 2;
-        play('guitar', t + .006, .34, .11, lead[idx] - 52, amp, .11);
+        play('high', t + .006, .34, .11, riff[idx] - 52, amp, .11);
       }
     }
     if (members >= 6) {
@@ -293,9 +333,13 @@
     sync();
   }
   function set(options) {
+    if (options.combo != null) combo = options.combo;
+    if (options.finale != null) finale = options.finale;
+    if (options.song != null) score = options.song ? train : street;
     if (options.members != null) members = options.members;
     if (options.live != null && live !== options.live) {
       live = options.live;
+      if (live) step = 0;
       if (audio) room.gain.setTargetAtTime(live ? .79 : .46, audio.currentTime, .08);
     }
     if (options.muted != null && muted !== options.muted) {
@@ -309,7 +353,12 @@
     const t = audio.currentTime;
     if (t - (lastHit.get(kind) ?? -1) < .075) return;
     lastHit.set(kind, t);
-    if (kind === 'practice') {
+    if (kind === 'accent') {
+      play('cymbal', t, .68, .19, -3);
+      const bar = Math.floor(((step + steps - 2) % steps) / 16);
+      const notes = chords[score[bar][0]];
+      for (const i of [2,3,4]) play('high',t+.035*(i-2),.36,.22,notes[i]-52,amp,.14);
+    } else if (kind === 'practice') {
       const bar = Math.floor(((step + steps - 2) % steps) / 16);
       const note = chords[score[bar][0]][[2,3,4,3][pick++ % 4]] + 12;
       play('high', t, .19, .15, note-64, mix, .13);

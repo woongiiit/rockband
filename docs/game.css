@@ -43,29 +43,30 @@ header.compact h1 img {display:none}
 .player img {width:100%;height:100%;object-position:center bottom;position:relative;display:block;filter:drop-shadow(0 .3rem .05rem #160a1cba);transform-origin:50% 92%;transition:transform .09s ease-out}
 
 /* Stage 1 (Combo 1-9): Stiff, funny robotic tick-tock movement (minimal body, crisp stepped snap) */
-.player[data-energy="robot"].hit-up img {animation:robotTickUp .14s steps(2,end)}
-.player[data-energy="robot"].hit-down img {animation:robotTickDown .14s steps(2,end)}
+#lineup[data-energy="robot"].hit-up img {animation:robotTickUp .14s steps(2,end)}
+#lineup[data-energy="robot"].hit-down img {animation:robotTickDown .14s steps(2,end)}
 @keyframes robotTickUp {0%{transform:skewX(0) rotate(0)}50%{transform:skewX(-2.5deg) rotate(-2deg) translateY(-1.2%)}100%{transform:skewX(0) rotate(0)}}
 @keyframes robotTickDown {0%{transform:skewX(0) rotate(0)}50%{transform:skewX(2.5deg) rotate(2deg) translateY(1%)}100%{transform:skewX(0) rotate(0)}}
 
 /* Stage 2 (Combo 10-24): Full-body groove per-session alternating up/down animations */
-.player[data-energy="groove"].role-guitar.hit-up img,.player[data-energy="groove"].role-guitar2.hit-up img {animation:strumUp .22s ease-out}
-.player[data-energy="groove"].role-guitar.hit-down img,.player[data-energy="groove"].role-guitar2.hit-down img {animation:strumDown .22s ease-out}
-.player[data-energy="groove"].role-bass.hit-up img {animation:bassGrooveA .22s ease-out}
-.player[data-energy="groove"].role-bass.hit-down img {animation:bassGrooveB .22s ease-out}
-.player[data-energy="groove"].role-drums.hit-up img {animation:drumHitL .2s ease-out}
-.player[data-energy="groove"].role-drums.hit-down img {animation:drumHitR .2s ease-out}
-.player[data-energy="groove"].role-vocal.hit-up img {animation:vocalHop .24s ease-out}
-.player[data-energy="groove"].role-vocal.hit-down img {animation:vocalBelt .24s ease-out}
-.player[data-energy="groove"].role-keys.hit-up img {animation:keysL .22s ease-out}
-.player[data-energy="groove"].role-keys.hit-down img {animation:keysR .22s ease-out}
+#lineup:not([data-energy="robot"]).hit-up .role-guitar img,#lineup:not([data-energy="robot"]).hit-up .role-guitar2 img {animation:strumUp .22s ease-out}
+#lineup:not([data-energy="robot"]).hit-down .role-guitar img,#lineup:not([data-energy="robot"]).hit-down .role-guitar2 img {animation:strumDown .22s ease-out}
+#lineup:not([data-energy="robot"]).hit-up .role-bass img {animation:bassGrooveA .22s ease-out}
+#lineup:not([data-energy="robot"]).hit-down .role-bass img {animation:bassGrooveB .22s ease-out}
+#lineup:not([data-energy="robot"]).hit-up .role-drums img {animation:drumHitL .2s ease-out}
+#lineup:not([data-energy="robot"]).hit-down .role-drums img {animation:drumHitR .2s ease-out}
+#lineup:not([data-energy="robot"]).hit-up .role-vocal img {animation:vocalHop .24s ease-out}
+#lineup:not([data-energy="robot"]).hit-down .role-vocal img {animation:vocalBelt .24s ease-out}
+#lineup:not([data-energy="robot"]).hit-up .role-keys img {animation:keysL .22s ease-out}
+#lineup:not([data-energy="robot"]).hit-down .role-keys img {animation:keysR .22s ease-out}
 
-/* Stage 3 (Combo 25+): ROCK FEVER — amplified full-body performance + golden/pink energy aura */
-.player[data-energy="fever"] img {filter:drop-shadow(0 0 .55rem #ffcf46cc) drop-shadow(0 .3rem .05rem #160a1cba)}
-.player[data-energy="fever"].hit-up img {animation:feverUp .2s cubic-bezier(.22,1.35,.36,1)}
-.player[data-energy="fever"].hit-down img {animation:feverDown .2s cubic-bezier(.22,1.35,.36,1)}
-@keyframes feverUp {0%{transform:translateY(0) rotate(0) scale(1)}40%{transform:translateY(-11%) rotate(-7deg) scale(1.07,.96)}100%{transform:translateY(0) rotate(0) scale(1)}}
-@keyframes feverDown {0%{transform:translateY(0) rotate(0) scale(1)}40%{transform:translateY(4%) rotate(7deg) scale(1.08,.93)}100%{transform:translateY(0) rotate(0) scale(1)}}
+.player img.alternate {position:absolute;inset:0;visibility:hidden}
+#lineup.hit-up .player img:first-child {visibility:hidden}
+#lineup.hit-up .player img.alternate {visibility:visible}
+.fever .player img {filter:drop-shadow(0 0 .55rem #ffcf46cc) drop-shadow(0 .3rem .05rem #160a1cba)}
+.fever #stageFx {background:linear-gradient(103deg,#ff478a77,transparent 40%,transparent 60%,#f5c75777);animation:lights 1s ease-in-out infinite alternate}
+@keyframes lights {from{opacity:.6}to{opacity:1}}
+@media (prefers-reduced-motion:reduce) {.fever #stageFx, #lineup .player img {animation:none!important}}
 
 #comboBadge {position:absolute;z-index:4;top:9.3rem;left:50%;transform:translateX(-50%);pointer-events:none;white-space:nowrap;padding:.32rem .95rem;border-radius:999px;font-size:1.22rem;font-weight:900;letter-spacing:-.02em;background:#141022d9;border:1.5px solid #6b5a82;color:#e6def5;box-shadow:0 .2rem .6rem #08061270}
 #comboBadge[data-energy="groove"] {background:#2e1c4ae8;border-color:var(--gold);color:var(--gold)}

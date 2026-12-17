@@ -32,10 +32,10 @@
       </button>
     </header>
     <button id="storyBar" data-act="story" aria-label="밴드 성장 일기 보기">
-      <b id="storyTag">Ch.1</b><span id="storyText">월세 35, 잔고 0원… 중고 기타 한 대로 시작!</span>
+      <b id="storyTag">Ch.1</b><span id="storyText">원룸에서 연습을 시작했다.</span>
     </button>
     <div class="caption"><i class="equalizer"><i></i><i></i><i></i><i></i><i></i></i>
-      <strong id="location">월세 35만 원 원룸</strong><span id="tempo">120 BPM · v0.4.4</span>
+      <strong id="location">월세 35만 원 원룸</strong><span id="tempo">120 BPM · v0.5.0</span>
     </div>
   </section>
   <section id="console">
@@ -57,7 +57,7 @@
       <div class="payout"><img src="art/coin.png" alt="출연료"><b id="amount"></b><strong id="bonus"></strong></div>
       <div id="crowd"></div>
       <button class="big" data-act="cheer"><img src="art/heart.png" alt=""><span id="cheerLabel">응원하기</span></button>
-      <p>응원 한 번에 출연료 +2% · 최대 +24%</p>
+      <p id="cheerHint">응원 12회 · 출연료 +24%와 엔딩 연주</p>
     </div>
   </section>
   <div id="cover" hidden>
@@ -67,7 +67,7 @@
       <div id="body"></div>
     </aside>
   </div>
-  <div id="titleScreen" role="dialog" aria-modal="true" aria-labelledby="titleLogo" hidden>
+  <div id="titleScreen" role="dialog" aria-modal="true" aria-labelledby="titleLogoImg" hidden>
     <img id="titleBg" alt="" src="art/oneroom.png">
     <div class="title-shade" aria-hidden="true"></div>
     <div class="title-inner">
@@ -81,7 +81,7 @@
         <button class="big title-start" id="enterGame" data-act="enter">기타 집어 들기</button>
         <div class="title-sub">
           <button class="title-link" id="resetGame" data-act="reset" hidden>처음부터 다시하기</button>
-          <span class="title-ver" id="titleVer">v0.4.4</span>
+          <span class="title-ver" id="titleVer">v0.5.0</span>
         </div>
       </div>
     </div>

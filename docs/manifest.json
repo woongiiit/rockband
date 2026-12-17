@@ -1,8 +1,8 @@
 {
-  "version": "0.4.4",
+  "version": "0.5.0",
   "minNativeVersionCode": 3,
-  "notes": "콤보 연동 연주 모션 추가 (1~9콤보 뚝딱 로봇 → 10콤보 몸 풀림 → 25콤보 ROCK FEVER!)",
-  "builtAt": "2026-12-17T08:37:26.678Z",
+  "notes": "개인 장비 60종과 새 곡 '막차'를 추가했습니다. 연습 콤보에 따라 XP가 늘고, 공연에서 12번 응원하면 엔딩 연주가 나옵니다. 5·6인조 연주와 영입 안내 오류를 수정했습니다.",
+  "builtAt": "2026-12-17T09:03:20.825Z",
   "files": {
     "art/amp.png": {
       "sha256": "c348588934123a1aaeef531b5951c6b7eb6efe97c5e04262f8f8a852b4a3d8c9",
@@ -11,6 +11,10 @@
     "art/bass.png": {
       "sha256": "9072cdaa0c02dbc1c3c23bcc9c162d900d5c8387151fd9eb25bdd6a75dbb3332",
       "size": 51027
+    },
+    "art/bom_2.png": {
+      "sha256": "ccd745f8a49ca210a2395e84a7c480e7218eea46318d1c96eb9d1d3800ff3ffc",
+      "size": 296334
     },
     "art/bom.png": {
       "sha256": "fdffc17d792b69e709b567e4100064280a0bc4b92f3e870ee03a6176b04fb8c3",
@@ -23,6 +27,10 @@
     "art/coin.png": {
       "sha256": "f7baca02b6aa17338b4930ea6297ffd3715050693b34b4672126487df21db400",
       "size": 89809
+    },
+    "art/cool.png": {
+      "sha256": "c2421a903f325b3a7854a5ef12367d918f26982c02daf6b86b9f77490179f24f",
+      "size": 620130
     },
     "art/drums.png": {
       "sha256": "2c0d97043b66b8f65ef2d427a49e082fa3269b075dce63fc8163b3b58ad6ae6e",
@@ -64,6 +72,10 @@
       "sha256": "cd4f5bc1cba9ba9c15bf6e38598b8d33b6ea02e4b22e761d953340ad653c94ca",
       "size": 70512
     },
+    "art/na_2.png": {
+      "sha256": "6c2066f6fa5510eeb7f304ccda8fc49bd6c27a2fb294b86aa5b3b874d94e8b91",
+      "size": 264181
+    },
     "art/na.png": {
       "sha256": "7afe327552c4c6e86d05cd1171c655204cf6ea33f7ae798ab9a2023ece829775",
       "size": 106225
@@ -88,6 +100,10 @@
       "sha256": "a315c2dd06b3dbabb44bbab7c6dcbd268f5491eae50e6a9e49f2bad240c16da3",
       "size": 886607
     },
+    "art/seohyun_2.png": {
+      "sha256": "411771df4740f920d27917542fc1772099f5da0d8d8677de394d969f73dae022",
+      "size": 326274
+    },
     "art/seohyun.png": {
       "sha256": "c3c586e0ccbbce39aa9bb03cf240f4bf37e7ad0ae5e789062b5c7af7fa8b6cfb",
       "size": 138431
@@ -104,9 +120,17 @@
       "sha256": "b6f60f424f1b75817225485936e6d450f3529fc35e592546485d8910d680765f",
       "size": 72669
     },
+    "art/sumin_2.png": {
+      "sha256": "db5a9da553bcaa8368e8522bf48688bf78a1febb65ec82d6576d9e938925133d",
+      "size": 283850
+    },
     "art/sumin.png": {
       "sha256": "19ab0f03f1936f5764179dc74762cbba0530e126c0e5d3d41bfaee84da0037bf",
       "size": 123812
+    },
+    "art/taewon_2.png": {
+      "sha256": "3e28e273dad39609c0173dca29b0d0501195e3ebfdeb1e470357e741cf5af37c",
+      "size": 301499
     },
     "art/taewon.png": {
       "sha256": "dee0f731b56f7764b42d18cfdb6d6204161925fe05257551672363b731fe6324",
@@ -116,37 +140,45 @@
       "sha256": "abaac39d0d9aa99f660754571b04b2188ebb6999e78611dac6ff47a3fa1a08f9",
       "size": 49822
     },
+    "art/warm.png": {
+      "sha256": "94938ceaf00ed8eade58a243b4e2bd71f96b9dcf25894c190e9ce7d491df41b2",
+      "size": 589356
+    },
+    "art/yujin_2.png": {
+      "sha256": "8f34117d614b5847f482ccb999e142d6bb289e6043e30c652c5f405b8ed51708",
+      "size": 397594
+    },
     "art/yujin.png": {
       "sha256": "8cac4d967f9918d5e261682f708b7abd8b9030f0550ceaf6ab733d8aa3d6f39e",
       "size": 190211
     },
     "game.css": {
-      "sha256": "4306719e8caea10d74def8588a28a9673841128004e078820567111bac21306c",
-      "size": 22423
+      "sha256": "5ff3c218d0577fac7ca9056099265ea978571c9828a3838f63afd72e194dfe17",
+      "size": 22334
     },
     "game.js": {
-      "sha256": "fb01b87db9872633c7269befe1ad6b9a54f17278835329fca5e6a666ad5c3b64",
-      "size": 26043
+      "sha256": "c5f79bc50d684ae167a65641d69ae8de830baf8cb929acf06dbb7c2bbbd098d3",
+      "size": 28043
     },
     "index.html": {
-      "sha256": "9b1ca16a1d803e1554b5f8f61ddf2ecad4c67f12b12902d2f0dade0be544115f",
-      "size": 5868
+      "sha256": "b39b95ee610f1ff0189ee9b33f41d55bdc706d7b278cb579e803c3bb4429331d",
+      "size": 5865
     },
     "music.js": {
-      "sha256": "b7dc780a3755242b012a0b4d331f428d0dad29d976a5664fe61ff0a6bea9119e",
-      "size": 13809
+      "sha256": "6f8012bba126668eacae5fc4bc359e814cd82e4411b40cb133571c8f8062347f",
+      "size": 16294
     },
     "patch.js": {
       "sha256": "434dc78a502dc7223bfc829c98c89594e2f9516dd4a95a792b6bf3cac8211198",
       "size": 9882
     },
     "rules.js": {
-      "sha256": "fe748a2b987f62c95f5bc651927b2966a3973746e256fc1d246e7e8d4a3d77cf",
-      "size": 7168
+      "sha256": "d5084c879accd314b9237609f429dddb312ebf8a74dad36f18d4ec86442b6cbc",
+      "size": 8680
     },
     "sheets.css": {
-      "sha256": "fbe470cf2b483bff0b6c7a228a135d41d542e1b4e37a79bedb955470d7cb9513",
-      "size": 6128
+      "sha256": "a2952653c8441197a45d38f43cc1f72cd49661f39ce9b73bcb89962a6b4b0b6b",
+      "size": 7915
     }
   }
 }
