@@ -15,7 +15,7 @@
   try { saved = JSON.parse(localStorage.getItem(storage)) || {}; } catch {}
   const s = R.create(saved.s);
   if (R.stats(s).fans < R.SONG_FANS) s.song = 0;
-  let muted = saved.muted === true;
+  let muted = saved.muted === true, numbers = saved.numbers !== false;
   let last = performance.now(), lastSave = last, pausedAt = null;
   let live = null, panel = '', result = null, toastTimer, storageError = false;
   let currentLevel = 0, currentScene = '', currentGoal = '', currentProps = '';
@@ -30,16 +30,6 @@
     '전용 밴드 스튜디오',
     '밴드 스튜디오'
   ];
-  const chapters = [
-    ['첫 연습','원룸에서 연습을 시작했다.', () => true],
-    ['첫 버스킹','기타 케이스에 첫 출연료가 들어왔다.', () => s.shows[0]],
-    ['베이스 합류','수민과 합주실을 구했다.', () => s.members >= 2],
-    ['드럼 합류','유진이 드럼을 맡았다.', () => s.members >= 3],
-    ['보컬 합류','봄이 합류했다.', () => s.members >= 4],
-    ['세컨기타 합류','서현이 합류했다.', () => s.members >= 5],
-    ['건반 합류','태원이 합류했다.', () => s.members >= 6],
-    ['첫 해외 공연','월드 락 페스티벌에서 공연했다.', () => s.shows[4]]
-  ].map(([title,line,unlocked],i) => ({title,line,unlocked,tag:`Ch.${i+1}`}));
   function visualTier() {
     if (s.members >= 6 || s.shows[4] > 0) return 5;
     if (s.members >= 4 || s.shows[3] > 0) return 4;
@@ -48,12 +38,6 @@
     if (s.gear.some(Boolean) || s.shows[0] > 0) return 1;
     return 0;
   }
-  function currentChapter() {
-    let cur = chapters[0];
-    for (const c of chapters) if (c.unlocked()) cur = c;
-    return cur;
-  }
-
   function toast(message, duration=1800) {
     clearTimeout(toastTimer);
     $('toast').textContent = message;
@@ -62,7 +46,7 @@
   }
   function save() {
     // An interrupted show resumes from its remaining on-screen time. Offline time only adds XP.
-    const record = { s, at:pausedAt ?? Date.now(), muted, live };
+    const record = { s, at:pausedAt ?? Date.now(), muted, numbers, live };
     try { localStorage.setItem(storage, JSON.stringify(record)); }
     catch {
       if (!storageError) toast('기기에 저장할 수 없어요. 저장 공간을 확인해 주세요.', 4500);
@@ -77,11 +61,11 @@
     if (seconds >= 15) toast(`쉬는 동안 자동 연습 +${fmt(Math.floor(gain))} XP`, 2900);
   }
   function sound() {
-    $('sound').classList.toggle('off', muted);
-    $('sound').setAttribute('aria-label', muted ? '소리 켜기' : '소리 끄기');
-    audio.set({members:s.members, live:!!live, muted, song:s.song, finale:!!live?.finale});
+    $('sound').setAttribute('aria-checked', String(!muted));
+    audio.set({members:s.members, live:!!live, muted:muted || (!!live && panel === 'settings'), song:s.song, finale:!!live?.finale});
   }
   function spark(tip) {
+    if (!numbers) return;
     const el = document.createElement('span');
     el.className = 'spark';
     el.style.left = `${27 + Math.random() * 46}%`;
@@ -105,11 +89,6 @@
     const stage = live ? live.i : panel === 'result' ? result.i : -1;
     const tier = visualTier();
     $('game').dataset.tier = String(tier);
-
-    const ch = currentChapter();
-    if ($('storyTag')) $('storyTag').textContent = ch.tag;
-    if ($('storyText')) $('storyText').textContent = ch.line;
-    if ($('storyBar')) $('storyBar').hidden = !!live;
 
     const key = `${stage}-${s.members}-${tier}`;
     if (key !== currentScene) {
@@ -162,8 +141,7 @@
     $('money').textContent = short(s.gold);
     $('wallet').textContent = fmt(s.gold);
     $('fans').textContent = short(t.fans);
-    const hasPatchBtn = $('patchBtn') && !$('patchBtn').hidden;
-    $('gold').parentNode.classList.toggle('compact', hasPatchBtn || short(s.gold).length+short(t.fans).length>4);
+    $('gold').parentNode.classList.toggle('compact', short(s.gold).length+short(t.fans).length>4);
     setScene();
     $('home').hidden = !!live;
     $('live').hidden = !live;
@@ -186,8 +164,9 @@
       $('goalInfo').textContent = info;
       const dots = { missions:R.missions(s).some(m => m.ready),
         stages:R.venues.some((_,i) => !s.shows[i] && R.canPlay(s,i)),
-        band:R.members[s.members]?.cost <= s.gold, gear:act === 'gear' };
-      for (const b of document.querySelectorAll('nav button')) b.classList.toggle('dot', dots[b.dataset.act]);
+        band:R.members[s.members]?.cost <= s.gold, gear:act === 'gear',
+        training: [0,2].some(i => R.cost(s,i) <= s.gold) };
+      for (const b of document.querySelectorAll('nav button')) b.classList.toggle('dot', !!dots[b.dataset.act]);
       if (currentLevel && t.level > currentLevel && !panel && !pausedAt && combo < 3) toast(`Lv. ${t.level}   ·   실력 ${fmt(t.power)}`, 1250);
     }
     if (panel && currentLevel !== t.level && ['stages','missions'].includes(panel)) fillSheet(true);
@@ -299,6 +278,24 @@
       }).join('');
   }
   let personal = false, musician = 0, selected = 0;
+  function trainingSheet() {
+    const {tap,auto} = R.stats(s);
+    return [0,2].map(i => {
+      const lv = s.gear[i], price = R.cost(s,i);
+      const max = lv === R.MAX_GEAR;
+      const value = i === 0 ? tap : auto;
+      const next = max ? value : R.stats({...s,gear:s.gear.map((n,k)=>n+(k===i?1:0))})[i===0?'tap':'auto'];
+      const label = i === 0 ? '터치 1회' : '자동 연습';
+      return `<section class="training">
+        <div class="training-head"><img src="${png(items[i])}" alt="">
+          <div><strong>${label}</strong><small>${R.gear[i].name} · ${lv}/${R.MAX_GEAR}</small></div>
+          <div class="training-value">${value}${max?'':` <span>→</span> <b>${next}</b>`} XP${i===2?'/초':''}</div>
+        </div>
+        ${max ? status('최대 강화',true) : `<button class="action" data-act="buy" data-i="${i}" ${price>s.gold?'disabled':''}>
+          강화 · ${fmt(price)}G${price>s.gold ? `<small>${fmt(price-s.gold)}G 부족</small>` : ''}</button>`}
+      </section>`;
+    }).join('') + '<p>콤보 적용 전 수치입니다. 장비 상점과 강화 단계를 공유합니다.</p>';
+  }
   function gearSheet() {
     const count = s.collection.reduce((total,row) => total + row.length,0);
     const tabs = `<div class="tabs">
@@ -364,18 +361,6 @@
         ${m.claimed?status('수령 완료',true):`<button class="buy" data-act="claim" data-i="${m.id}" ${m.ready?'':'disabled'}>${m.ready?'받기':'진행 중'}</button>`}
         </div>`).join('');
   }
-  function storySheet() {
-    const tier = visualTier();
-    return `<p>${homeNames[tier]}</p>` +
-      chapters.map(c => {
-        const open = c.unlocked();
-        return `<div class="row ${open?'done':''}">
-          <div><strong>${c.tag} · ${open ? c.title : '???'}</strong>
-          <small>${open ? c.line : ''}</small></div>
-          ${status(open ? '달성' : '잠김', open)}
-        </div>`;
-      }).join('');
-  }
   function resultSheet() {
     const {i,tips,first,gold} = result;
     const m = R.missions(s).find(m => m.ready);
@@ -393,20 +378,34 @@
   }
   function fillSheet(keep=false) {
     const scroll = keep ? $('body').scrollTop : 0;
-    $('heading').textContent = {stages:'공연장 선택',band:'멤버 영입',gear:'장비 상점',missions:'미션',result:'공연 결과',story:'밴드 성장 일기'}[panel];
-    $('body').innerHTML = {stages:stageSheet,band:bandSheet,gear:gearSheet,missions:missionSheet,result:resultSheet,story:storySheet}[panel]();
+    $('heading').textContent = {stages:'공연장 선택',band:'멤버 영입',gear:'장비 상점',missions:'미션',result:'공연 결과',settings:'설정',training:'연습 강화'}[panel];
+    const settings = panel === 'settings';
+    $('wallet').parentElement.hidden = settings;
+    $('settingsBody').hidden = !settings;
+    $('body').hidden = settings;
+    if (settings) return;
+    $('body').innerHTML = {stages:stageSheet,band:bandSheet,gear:gearSheet,missions:missionSheet,result:resultSheet,training:trainingSheet}[panel]();
     $('body').scrollTop = scroll;
   }
   function openSheet(name) {
     if (name === 'gear') personal = false;
+    if (name === 'settings') {
+      stopHold();
+      $('toast').hidden = true;
+      save();
+    }
     panel = name;
+    if (live && panel === 'settings') sound();
     $('cover').hidden = false;
     $('scene').inert = $('console').inert = true;
     setScene();
     fillSheet();
   }
   function closeSheet() {
+    const resumeShow = panel === 'settings' && live;
+    if (resumeShow) tick();
     panel = '';
+    if (resumeShow) sound();
     $('cover').hidden = true;
     $('scene').inert = $('console').inert = false;
     $('body').replaceChildren();
@@ -456,7 +455,7 @@
   pad.addEventListener('contextmenu',e => e.preventDefault());
   window.addEventListener('blur',stopHold);
   document.addEventListener('click',e => {
-    if (pausedAt!==null) return;
+    if (pausedAt!==null || e.target.closest('#patchCover,#patchBtn')) return;
     if (e.target === $('cover')) return closeSheet();
     if (e.target.closest('#splash')) return finishSplash();
     const button = e.target.closest('button');
@@ -485,6 +484,14 @@
       }
       try { localStorage.removeItem(storage); sessionStorage.removeItem('rb-entered'); } catch {}
       location.reload();
+    } else if (act === 'settings') {
+      openSheet('settings');
+    } else if (act === 'numbers') {
+      numbers = !numbers;
+      $('numbers').setAttribute('aria-checked', String(numbers));
+      save();
+    } else if (act === 'close') {
+      closeSheet();
     } else if (act === 'sound') {
       muted = !muted;
       sound();
@@ -503,8 +510,7 @@
       if (s.taps === 1) toast('길게 누르면 계속 연습합니다.',1800);
       paint();
       save();
-    } else if (act === 'close') closeSheet();
-    else if (act === 'play') start(i);
+    } else if (act === 'play') start(i);
     else if (act === 'song' && (!i || R.stats(s).fans >= R.SONG_FANS)) {
       s.song = i;
       sound();
@@ -516,7 +522,7 @@
       selected = act === 'piece' ? i : Math.max(0,s.equipped[musician]);
       fillSheet();
     } else if (['hire','buy','claim','equip'].includes(act)) transact(act,i);
-    else if (['gear','band','missions','stages','story'].includes(act)) {
+    else if (['gear','band','missions','stages','training'].includes(act)) {
       audio.hit('tap');
       openSheet(act);
     }
@@ -529,9 +535,11 @@
     const old = Math.floor(s.xp);
     R.advance(s,elapsed);
     if (live) {
-      live.left = Math.max(0,live.left-elapsed);
-      if (live.left <= 0) finish();
-      else paintShow();
+      if (panel !== 'settings' && $('patchCover').hidden) {
+        live.left = Math.max(0,live.left-elapsed);
+        if (live.left <= 0) finish();
+        else paintShow();
+      }
     } else if (Math.floor(s.xp)!==old) paint();
     if (now-lastSave >= 3000) save();
   }
@@ -604,12 +612,15 @@
     $('titleCast').innerHTML = previewMembers.map(id => `<img src="${png(id)}" alt="">`).join('');
     $('titleSummary').textContent = hasProgress
       ? `Lv. ${t.level} · ${s.members}인조 밴드 · 팬 ${fmt(t.fans)}명`
-      : '월세 35만 원. 기타 한 대.';
+      : '';
+    $('titleSummary').hidden = !hasProgress;
     $('enterGame').textContent = hasProgress ? '이어하기' : '시작하기';
     $('resetGame').hidden = !hasProgress;
     ts.hidden = false;
     runSplash();
   }
+  $('settingsVersion').textContent = $('titleVer').textContent;
+  $('numbers').setAttribute('aria-checked', String(numbers));
   sound();
   paint();
   setupTitle();

@@ -37,10 +37,33 @@
 .totals b+b {color:#ff84ac}
 .totals img {width:3.7rem; height:3.7rem}
 #toast {position:absolute;top:11%;left:50%;color:#fff3ce;transform:translateX(-50%);max-width:94%;width:max-content;text-align:center;background:#161028f5;border:.17rem solid #b89865;border-radius:1.15rem; padding:1.2rem 1.75rem; z-index:9;box-shadow:0 .42rem 1rem #0a081a88;font-size:1.47rem; pointer-events:none;word-break:keep-all}
-#patchBtn {position:relative;display:flex;align-items:center;justify-content:center;background:#100b21e8;box-shadow:0 2px 0 #0c0819a8;border:1.5px solid #665174;border-radius:1rem;height:3.6rem;width:3.6rem;flex:none}
-#patchBtn svg,#sound svg {width:2.1rem;height:2.1rem}
-#patchBtn:active {transform:translateY(.3rem);filter:brightness(1.25)}
-#patchBtn.dot::after {content:"";position:absolute;top:-.2rem;right:-.2rem;width:1.1rem;height:1.1rem;border-radius:50%;background:#ff486e;border:.2rem solid var(--ink)}
+#settingsBtn {position:relative}
+#settingsBtn svg {width:2.2rem;height:2.2rem;stroke-width:1.9}
+#settingsBtn.dot::after {content:"";position:absolute;top:-.2rem;right:-.2rem;width:1.1rem;height:1.1rem;border-radius:50%;background:#ff486e;border:.2rem solid var(--ink)}
+#settingsBody {padding:1.2rem 2rem 2rem;overflow:auto}
+.preferences {background:#352a4a;border-radius:1.4rem;padding:0 1.65rem}
+.preferences button,.settings-version {display:flex;align-items:center;justify-content:space-between;width:100%;min-height:6.4rem;font-size:1.65rem}
+.preferences button+button {border-top:1px solid #5c4e74}
+.preferences i {width:5rem;padding:.34rem;background:#635878;border-radius:2rem}
+.preferences i::before {content:"";display:block;width:2.24rem;height:2.24rem;border-radius:50%;background:white;transition:transform .14s;box-shadow:0 .12rem .3rem #140d3050}
+.preferences [aria-checked=true] i {background:var(--lime)}
+.preferences [aria-checked=true] i::before {transform:translateX(2.08rem);background:#173537}
+.settings-version {font-size:1.46rem;color:var(--soft);padding:0 1.4rem;min-height:5.6rem}
+#settingsVersion {color:white;letter-spacing:0}
+#patchBtn {margin-top:0}
+#patchStatus:not(:empty) {margin-top:1.3rem;color:var(--lime);text-align:center}
+.training {padding:1.55rem;border:1px solid #5e5075;background:#372c4d;border-radius:1.5rem;margin-bottom:1.3rem}
+.training-head {display:flex;align-items:center;gap:1rem;font-size:1.8rem}
+.training-head img {width:5rem;height:5rem}
+.training-head small {display:block;color:var(--soft);font-size:1.35rem;margin-top:.34rem}
+.training-value {margin-left:auto;font-size:1.75rem;font-variant-numeric:tabular-nums}
+.training-value b {color:var(--lime);font-size:2.1rem}
+.training-value span {color:var(--soft)}
+.training .state {display:block;color:var(--lime);text-align:center;margin-top:1rem}
+.training .action {gap:1rem;margin-top:1.3rem}
+.training small {font-size:1.3rem}
+.action:disabled {background:#231b36;color:#c4b9da;border-color:#201831;box-shadow:inset 0 .15rem #493c61}
+#body>.training+p {font-size:1.25rem;text-align:center;margin:.5rem}
 #patchCover {position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:1.6rem;background:linear-gradient(#0e0a2399,#0a071ad9);z-index:8}
 #patchSheet {width:100%;max-width:34rem;background:linear-gradient(#2c2244,#191528);border-radius:2rem;border:.2rem solid #74648e;box-shadow:0 .8rem 2.6rem #06040fb8;overflow:hidden;animation:up .17s ease-out}
 #patchHead {display:flex;align-items:center;gap:1rem;padding:1.4rem 1.5rem .5rem 1.8rem}
@@ -52,10 +75,6 @@
 .patch-ver strong {color:var(--gold)}
 .patch-notes {margin:.5rem 0;color:#fff4db;font-size:1.36rem;font-weight:600;word-break:keep-all}
 .patch-meta {display:block;color:#c9bedf;font-size:1.2rem;font-weight:600;margin-top:.4rem;word-break:keep-all}
-.patch-label {display:block;font-size:1.25rem;color:#e3daf2;margin:.85rem 0 .45rem}
-.patch-input {width:100%;padding:.9rem 1rem;border-radius:.9rem;border:.16rem solid #6d5c8a;background:#19142b;color:#fff;font:inherit;font-size:1.28rem;user-select:text;-webkit-user-select:text}
-.patch-input:focus {outline:2px solid var(--lime);border-color:var(--lime)}
-.patch-status {margin:.7rem 0 0;color:var(--lime);font-size:1.26rem;font-weight:700;word-break:keep-all}
 @media(max-height:630px){
   #home {padding-top:1.25rem}
   .xp {margin:.95rem 0 1.35rem}

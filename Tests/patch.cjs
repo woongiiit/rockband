@@ -55,6 +55,7 @@ test('in-app OTA UI prompts on update, shows progress, handles retry, and reload
     page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
 
     await page.addInitScript(() => {
+      sessionStorage.setItem('rb-entered','1');
       window.__calls = [];
       let baseUrl = 'https://example.com/rockband-patch';
       window.BandUpdater = {
@@ -84,7 +85,7 @@ test('in-app OTA UI prompts on update, shows progress, handles retry, and reload
     await page.goto(webUrl);
     await page.waitForTimeout(800);
 
-    // Verify narrow-screen (360px) header fits all 5 items (title, gold, fans, sound, patchBtn) without clipping or overflow
+    // Settings is the only control in the header.
     await page.setViewportSize({ width: 360, height: 740 });
     await page.evaluate(() => {
       document.getElementById('money').textContent = '13.1만';
@@ -92,7 +93,7 @@ test('in-app OTA UI prompts on update, shows progress, handles retry, and reload
     });
     const headerCheck = await page.evaluate(() => {
       const gameRect = document.getElementById('game').getBoundingClientRect();
-      const items = ['gold', 'sound', 'patchBtn'].map(id => {
+      const items = ['gold', 'settingsBtn'].map(id => {
         const el = document.getElementById(id);
         const r = el.getBoundingClientRect();
         return { id, right: r.right, overflow: el.scrollWidth > el.clientWidth + 1 };
@@ -105,10 +106,28 @@ test('in-app OTA UI prompts on update, shows progress, handles retry, and reload
     }
     await page.setViewportSize({ width: 390, height: 844 });
 
-    // Patch button visible and auto-check triggered
-    assert.equal(await page.isVisible('#patchBtn'), true);
+    assert.equal(await page.locator('header button').count(),1);
+    assert.equal(await page.isVisible('#patchBtn'),false);
+    assert.equal(await page.locator('#storyBar,#titleBadge,#patchUrlInput').count(),0);
     const autoCalls = await page.evaluate(() => window.__calls);
     assert.ok(autoCalls.some(c => c[0] === 'checkForUpdate' && c[1] === false));
+
+    await page.tap('#settingsBtn');
+    assert.equal(await page.innerText('#heading'),'설정');
+    assert.equal(await page.innerText('#settingsVersion'),await page.textContent('#titleVer'));
+    assert.equal(await page.isVisible('#settingsBody #patchBtn'),true);
+    await page.screenshot({path:join(__dirname,'../.build/shots/settings-apk.png'),animations:'disabled'});
+    await page.tap('#patchBtn');
+    assert.equal(await page.isDisabled('#patchBtn'),true);
+    await page.evaluate(()=>window.__bandPatchEvent({type:'up_to_date',manual:true}));
+    assert.match(await page.innerText('#patchStatus'),/최신 버전/);
+    await page.tap('#patchBtn');
+    await page.evaluate(()=>window.__bandPatchEvent({type:'error',manual:true}));
+    assert.equal(await page.locator('#patchSettingsBtn,input').count(),0);
+    await page.tap('#patchRetryBtn');
+    assert.equal(await page.evaluate(()=>window.__calls.filter(c=>c[0]==='checkForUpdate'&&c[1]).length),3);
+    await page.evaluate(()=>window.__bandPatchEvent({type:'up_to_date',manual:true}));
+    await page.tap('[data-act=close]');
 
     // Simulate update available
     await page.evaluate(() => {
@@ -126,6 +145,11 @@ test('in-app OTA UI prompts on update, shows progress, handles retry, and reload
     assert.match(await page.textContent('#patchBody'), /v0\.2\.1/);
     assert.match(await page.textContent('#patchBody'), /24\.0 KB/);
 
+    await page.tap('#patchLaterBtn');
+    assert.ok(await page.isVisible('#settingsBtn.dot'));
+    await page.tap('#settingsBtn');
+    await page.tap('#patchBtn');
+    assert.ok(await page.isVisible('#patchStartBtn'));
     // Tap "패치 진행"
     await page.click('#patchStartBtn');
     const afterStart = await page.evaluate(() => window.__calls);
@@ -158,6 +182,7 @@ test('in-app OTA UI prompts on update, shows progress, handles retry, and reload
     });
     await page.waitForTimeout(500);
     const finalCalls = await page.evaluate(() => window.__calls);
+    assert.ok(!finalCalls.some(c=>c[0]==='setBaseUrl'));
     assert.ok(finalCalls.some(c => c[0] === 'reloadApp'));
     assert.deepEqual(errors, []);
   } finally {

@@ -5,13 +5,15 @@
 
   const $ = id => document.getElementById(id);
   const btn = $('patchBtn');
+  const indicator = $('settingsBtn');
+  const status = $('patchStatus');
   const cover = $('patchCover');
   const title = $('patchTitle');
   const body = $('patchBody');
   const closeBtn = $('patchClose');
   if (!btn || !cover || !title || !body || !closeBtn) return;
 
-  let mode = 'idle'; // idle | available | progress | ready | apk_required | settings | error
+  let mode = 'idle'; // idle | available | progress | ready | apk_required | error
   let info = safeJson(bridge.getInfo && bridge.getInfo(), {});
   let latest = null;
   let lastAutoCheck = 0;
@@ -54,7 +56,8 @@
   function renderAvailable(evt) {
     mode = 'available';
     latest = evt;
-    btn.classList.add('dot');
+    indicator.classList.add('dot');
+    btn.textContent = '업데이트 보기';
     title.textContent = '새 업데이트가 있습니다';
     setClosable(true);
     const notesHtml = evt.notes ? `<p class="patch-notes">${esc(evt.notes)}</p>` : '';
@@ -107,7 +110,7 @@
 
   function renderReady(evt) {
     mode = 'ready';
-    btn.classList.remove('dot');
+    indicator.classList.remove('dot');
     title.textContent = '패치 완료';
     setClosable(false);
     body.innerHTML = `
@@ -147,63 +150,38 @@
     body.innerHTML = `
       <div class="patch-card">
         <strong>패치를 진행할 수 없습니다</strong>
-        <p class="patch-notes">${esc(message || '네트워크 연결과 패치 주소를 확인해 주세요.')}</p>
+        <p class="patch-notes">${esc(message || '네트워크 연결을 확인해 주세요.')}</p>
         <small class="patch-meta">기존 버전으로 계속 플레이할 수 있습니다.</small>
       </div>
-      ${latest ? '<button class="action" id="patchRetryBtn">다시 시도</button>' : ''}
-      <button class="action alt" id="patchSettingsBtn">패치 주소 설정</button>
+      <button class="action" id="patchRetryBtn">다시 시도</button>
+      <button class="action alt" id="patchOkBtn">닫기</button>
     `;
-    const retry = $('patchRetryBtn');
-    if (retry) {
-      retry.addEventListener('click', () => {
-        renderProgress({ doneFiles: 0, totalFiles: latest.changedCount || 0, downloadedBytes: 0, totalBytes: latest.downloadBytes || 0 });
-        bridge.startPatch();
-      });
-    }
-    $('patchSettingsBtn').addEventListener('click', () => renderSettings());
+    $('patchRetryBtn').addEventListener('click', () => {
+      if (!latest) {
+        closeModal();
+        check();
+        return;
+      }
+      renderProgress({ doneFiles: 0, totalFiles: latest.changedCount || 0, downloadedBytes: 0, totalBytes: latest.downloadBytes || 0 });
+      bridge.startPatch();
+    });
+    $('patchOkBtn').addEventListener('click', closeModal);
     openModal();
   }
 
-  function renderSettings(statusMessage = '') {
-    mode = 'settings';
+  function check() {
+    if (latest) return renderAvailable(latest);
+    status.textContent = '업데이트 확인 중…';
+    btn.disabled = true;
     refreshInfo();
-    title.textContent = '업데이트 · 패치 설정';
-    setClosable(true);
-    const currentUrl = info.patchBaseUrl || '';
-    const statusHtml = statusMessage ? `<p class="patch-status">${esc(statusMessage)}</p>` : '';
-    body.innerHTML = `
-      <div class="patch-card">
-        <div class="patch-ver"><span>현재 버전</span><strong>v${esc(info.currentVersion || '0.2.0')}</strong></div>
-        <label class="patch-label" for="patchUrlInput">외부 HTTPS 패치 서버 주소</label>
-        <input id="patchUrlInput" class="patch-input" type="url" inputmode="url" placeholder="https://your-site.vercel.app/patch" value="${esc(currentUrl)}" autocomplete="off" spellcheck="false">
-        <small class="patch-meta">manifest.json이 위치한 HTTPS 폴더 주소를 입력하세요.</small>
-        ${statusHtml}
-      </div>
-      <button class="action" id="patchSaveCheckBtn">저장 및 업데이트 확인</button>
-      ${latest ? `<button class="action alt" id="patchOpenAvailBtn">발견된 업데이트 보기 (v${esc(latest.latestVersion)})</button>` : ''}
-    `;
-    $('patchSaveCheckBtn').addEventListener('click', () => {
-      const inputVal = $('patchUrlInput').value.trim();
-      const res = safeJson(bridge.setBaseUrl && bridge.setBaseUrl(inputVal), { ok: false, error: '주소 저장 실패' });
-      if (!res.ok) {
-        renderSettings(res.error || 'https:// 주소를 입력해 주세요.');
-        return;
-      }
-      refreshInfo();
-      if (!info.patchBaseUrl) {
-        renderSettings('패치 서버 주소가 비워졌습니다.');
-        return;
-      }
-      renderSettings('업데이트를 확인하는 중...');
-      bridge.checkForUpdate(true);
-    });
-    const availBtn = $('patchOpenAvailBtn');
-    if (availBtn && latest) availBtn.addEventListener('click', () => renderAvailable(latest));
-    openModal();
+    if (!info.busy) bridge.checkForUpdate(true);
   }
 
   window.__bandPatchEvent = evt => {
-    if (!evt || !evt.type) return;
+    if (!evt || !evt.type || evt.type === 'checking') return;
+    const requested = evt.manual || btn.disabled;
+    btn.disabled = false;
+    status.textContent = '';
     if (evt.type === 'available') {
       renderAvailable(evt);
     } else if (evt.type === 'progress') {
@@ -213,19 +191,20 @@
     } else if (evt.type === 'apk_required') {
       renderApkRequired(evt);
     } else if (evt.type === 'up_to_date') {
-      btn.classList.remove('dot');
+      indicator.classList.remove('dot');
       latest = null;
-      if (evt.manual) renderSettings(`최신 버전입니다 (v${evt.currentVersion || info.currentVersion})`);
+      btn.textContent = '업데이트 확인';
+      if (requested) status.textContent = '최신 버전입니다.';
     } else if (evt.type === 'unconfigured') {
-      if (evt.manual) renderSettings('외부 HTTPS 패치 주소를 먼저 입력해 주세요.');
+      if (requested) status.textContent = '업데이트를 확인할 수 없습니다.';
     } else if (evt.type === 'error') {
-      if (evt.manual || mode === 'progress') renderError(evt.message);
+      if (requested || mode === 'progress') renderError(evt.message);
     }
   };
 
   function autoCheck() {
     refreshInfo();
-    if (!info.patchBaseUrl) return;
+    if (!info.patchBaseUrl || info.busy || btn.disabled || !cover.hidden) return;
     const now = Date.now();
     if (now - lastAutoCheck < 30_000) return;
     lastAutoCheck = now;
@@ -243,12 +222,7 @@
   };
 
   btn.hidden = false;
-  const hdr = document.querySelector('header');
-  if (hdr) hdr.classList.add('compact');
-  btn.addEventListener('click', () => {
-    if (latest) renderAvailable(latest);
-    else renderSettings();
-  });
+  btn.addEventListener('click', check);
   closeBtn.addEventListener('click', closeModal);
   cover.addEventListener('click', e => {
     if (e.target === cover) closeModal();

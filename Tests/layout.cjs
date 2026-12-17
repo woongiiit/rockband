@@ -65,6 +65,13 @@ const url=pathToFileURL(join(__dirname,'../Web/index.html')).href;
     }
     await click('stages');await click('play',4);
     for(let i=0;i<12;i++)await click('cheer');
+    await click('settings');
+    const stopped=(await read()).live.left;
+    await pg.waitForTimeout(550);
+    await click('close');
+    await pg.evaluate(()=>window.dispatchEvent(new Event('bandpause')));
+    assert.ok(Math.abs((await read()).live.left-stopped)<0.3);
+    await pg.evaluate(()=>window.dispatchEvent(new Event('bandresume')));
     await pg.waitForTimeout(800);await snap('stadium');
     await pg.waitForSelector('#sheet:not([hidden]) #body .receipt',{timeout:10000});
     await snap('result');
@@ -86,7 +93,7 @@ const url=pathToFileURL(join(__dirname,'../Web/index.html')).href;
     for(const [width,height] of [[320,560],[360,740],[412,915]]){
       await pg.setViewportSize({width,height});
       await snap('home'+width);
-      for(const a of ['band','gear','missions','stages']){
+      for(const a of ['band','gear','missions','stages','settings','training']){
         await click(a);await snap(a+width);await click('close');
       }
     }

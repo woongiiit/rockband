@@ -24,7 +24,7 @@ header {position:absolute;z-index:2;display:flex;align-items:center;top:1.1rem;l
 h1 {flex:1;min-width:0;display:flex;align-items:center;color:var(--gold);font-family:"Gmarket Sans","Pretendard",sans-serif;font-size:1.85rem;letter-spacing:-.07em;transform:skewX(-10deg) rotate(-3deg);white-space:nowrap;paint-order:stroke fill;-webkit-text-stroke:.36rem #140c24;text-shadow:0 .3rem #110b20}
 h1 span {color:#fff9e6;margin-left:.2em}
 h1 img {width:2.55rem;height:2.55rem; margin-right:.28rem; flex:none; transform:skewX(10deg) rotate(8deg)}
-.counter,#sound,.cross {display:flex; align-items:center; justify-content:center; background:#100b21e8;box-shadow:0 2px 0 #0c0819a8; border:1.5px solid #665174; border-radius:1rem; height:3.4rem}
+.counter,#settingsBtn,.cross {display:flex; align-items:center; justify-content:center; background:#100b21e8;box-shadow:0 2px 0 #0c0819a8; border:1.5px solid #665174; border-radius:1rem; height:3.4rem}
 .counter {font-size:1.46rem; padding:0 .68rem 0 .36rem; gap:.38rem; letter-spacing:0; min-width:0; flex:none; justify-content:space-between; font-variant-numeric:tabular-nums; white-space:nowrap}
 .counter img {width:2.25rem; height:2.25rem; flex:none}
 header.compact {gap:.42rem}
@@ -33,11 +33,9 @@ header.compact .counter img {width:2rem;height:2rem}
 header.compact h1 {font-size:1.56rem}
 header.compact h1 img {display:none}
 #gold,#wallet {color:var(--gold)}
-#sound,.cross {height:3.6rem; width:3.6rem; flex:none}
-#sound .speaker {fill:currentColor;stroke-width:1.4}
-#sound .mute,#sound.off .waves {display:none}
-#sound.off .mute {display:block}
-#sound:active,.cross:active,nav button:active {transform:translateY(.3rem);filter:brightness(1.25)}
+#settingsBtn,.cross {height:3.6rem; width:3.6rem; flex:none}
+
+#settingsBtn:active,.cross:active,nav button:active {transform:translateY(.3rem);filter:brightness(1.25)}
 .player {position:absolute;display:block;transform:translateX(-50%);aspect-ratio:1;transform-origin:50% 92%}
 .player::before {content:"";position:absolute; bottom:-2%;left:8%; width:84%;height:11%;border-radius:50%;background:#15091dbf;box-shadow:0 0 .9rem .3rem #1c0b2399}
 .player img {width:100%;height:100%;object-position:center bottom;position:relative;display:block;filter:drop-shadow(0 .3rem .05rem #160a1cba);transform-origin:50% 92%;transition:transform .09s ease-out}
@@ -68,7 +66,7 @@ header.compact h1 img {display:none}
 @keyframes lights {from{opacity:.6}to{opacity:1}}
 @media (prefers-reduced-motion:reduce) {.fever #stageFx, #lineup .player img {animation:none!important}}
 
-#comboBadge {position:absolute;z-index:4;top:9.3rem;left:50%;transform:translateX(-50%);pointer-events:none;white-space:nowrap;padding:.32rem .95rem;border-radius:999px;font-size:1.22rem;font-weight:900;letter-spacing:-.02em;background:#141022d9;border:1.5px solid #6b5a82;color:#e6def5;box-shadow:0 .2rem .6rem #08061270}
+#comboBadge {position:absolute;z-index:4;top:6rem;left:50%;transform:translateX(-50%);pointer-events:none;white-space:nowrap;padding:.32rem .95rem;border-radius:999px;font-size:1.22rem;font-weight:900;letter-spacing:-.02em;background:#141022d9;border:1.5px solid #6b5a82;color:#e6def5;box-shadow:0 .2rem .6rem #08061270}
 #comboBadge[data-energy="groove"] {background:#2e1c4ae8;border-color:var(--gold);color:var(--gold)}
 #comboBadge[data-energy="fever"] {background:linear-gradient(90deg,#ff5988,#ffcf46);border-color:#fff5c2;color:#210c2b;box-shadow:0 0 1rem #ffcf46aa}
 
@@ -138,7 +136,7 @@ nav button.dot:after {content:"";position:absolute;top:-.1rem;right:calc(50% - 2
 #live p {font-size:1.45rem;text-align:center;color:var(--soft)}
 #live .big {margin-bottom:1.5rem}
 
-/* Room gear props, story bar, and 6-tier progressive UI evolution (0: broke oneroom -> 5: world rock festival) */
+/* Room gear props and 6-tier progressive UI evolution (0: broke oneroom -> 5: world rock festival) */
 #props,#stageFx {position:absolute;inset:0;pointer-events:none;overflow:hidden}
 #props {z-index:1}
 .prop {position:absolute;display:block;transform:translateX(-50%);aspect-ratio:1;animation:propIn .28s ease-out}
@@ -148,21 +146,15 @@ nav button.dot:after {content:"";position:absolute;top:-.1rem;right:calc(50% - 2
 .prop[data-lv="5"] img {filter:drop-shadow(0 0 .75rem #ff5988cc) drop-shadow(0 0 .45rem #ffcf46bb)}
 @keyframes propIn {from{transform:translateX(-50%) scale(.6);opacity:0}to{transform:translateX(-50%) scale(1);opacity:1}}
 
-#storyBar {position:absolute;z-index:3;top:5.95rem;left:1.5rem;right:1.5rem;display:flex;align-items:center;gap:.65rem;padding:.45rem .95rem .45rem .55rem;border-radius:.95rem;background:#100c1dc9;border:1.5px solid #594b6e;color:#f3ecff;font-size:1.2rem;font-weight:700;text-align:left;box-shadow:0 .18rem .6rem #09061270}
-#storyBar:active {transform:translateY(.12rem)}
-#storyTag {flex:none;background:var(--gold);color:#241432;font-size:1.08rem;padding:.14rem .55rem;border-radius:.55rem;letter-spacing:0}
-#storyText {flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-
 /* Tier 0: Broke college student empty oneroom — intentionally flat, muted, 1-person indie vibe */
 #game[data-tier="0"] {background:#262629}
 #game[data-tier="0"] #scene::after {background:linear-gradient(#1b1b1e88,transparent 24%,transparent 76%,#1b1b1eb8)}
 #game[data-tier="0"] h1 {color:#e5e2d9;transform:none;-webkit-text-stroke:.22rem #202024;text-shadow:none;letter-spacing:-.04em}
 #game[data-tier="0"] h1 span {color:#c7c3b8}
 #game[data-tier="0"] h1 img {filter:saturate(.25);transform:none}
-#game[data-tier="0"] .counter,#game[data-tier="0"] #sound,#game[data-tier="0"] #patchBtn {background:#232327e0;border-color:#53535b;box-shadow:none}
+#game[data-tier="0"] .counter,#game[data-tier="0"] #settingsBtn {background:#232327e0;border-color:#53535b;box-shadow:none}
 #game[data-tier="0"] #gold {color:#e4dcc3}
-#game[data-tier="0"] #storyBar {background:#222226d9;border-color:#52525a;box-shadow:none;color:#dedad0}
-#game[data-tier="0"] #storyTag {background:#8e8a7f;color:#1d1d20}
+
 #game[data-tier="0"] .equalizer i {background:#9a968c;animation:none;height:30%;opacity:.45}
 #game[data-tier="0"] #console {background:#2a2a2e;border-top-color:#4b4b52;box-shadow:none}
 #game[data-tier="0"] #level {background:#878379;color:#1b1b1e;box-shadow:none}
@@ -185,7 +177,6 @@ nav button.dot:after {content:"";position:absolute;top:-.1rem;right:calc(50% - 2
 
 /* Tier 3: Concert hall — richer violet & glowing accents */
 #game[data-tier="3"] #console {background:linear-gradient(#372452,#1d1436 66%);border-top-color:#8858b0}
-#game[data-tier="3"] #storyBar {border-color:#8a63b3}
 
 /* Tier 4-5: Rock Festival & World Rock Festival — vivid neon & sweeping spotlights */
 #game[data-tier="4"] #console {background:linear-gradient(#442159,#1f1238 66%);border-top-color:#ff5988}
@@ -209,9 +200,8 @@ nav button.dot:after {content:"";position:absolute;top:-.1rem;right:calc(50% - 2
 .title-shade {position:absolute;inset:0;background:linear-gradient(180deg,#120e1dcc 0%,#120e1d44 34%,#120e1d7a 60%,#130f20f2 86%,#130f20 100%)}
 #game[data-tier="0"] .title-shade {background:linear-gradient(180deg,#1c1c1fb8 0%,#1c1c1f24 34%,#1c1c1f66 60%,#1e1e22f0 86%,#1e1e22 100%)}
 .title-inner {position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;padding:3.2rem 2.2rem 2.8rem;height:100%;justify-content:space-between;text-align:center}
-.title-badge {margin-top:1.2rem;padding:.45rem 1.15rem;border-radius:999px;background:#141022d9;border:1.5px solid #6c5a84;color:#f2e8ff;font-size:1.22rem;font-weight:700;letter-spacing:-.02em}
-#game[data-tier="0"] .title-badge {background:#232327e0;border-color:#5b5b63;color:#e5e1d6}
-.title-hero {display:flex;flex-direction:column;align-items:center;margin-top:.4rem}
+
+.title-hero {display:flex;flex-direction:column;align-items:center;margin-top:5vh}
 #titleLogoImg {width:min(76%,26rem);height:auto;opacity:0;transform:translateY(-130%) scale(.94);filter:drop-shadow(0 .38rem 0 #140c20) drop-shadow(0 0 .9rem #0a071488)}
 #titleScreen.reveal #titleLogoImg {animation:logoDrop .62s cubic-bezier(.22,1.28,.36,1) .18s forwards}
 @keyframes logoDrop {

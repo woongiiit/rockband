@@ -69,6 +69,7 @@ async function play(browser) {
   await page.locator('#titleScreen').waitFor({ state: 'hidden' });
   await button('practice').waitFor();
   await closed();
+  assert.equal(await page.locator('[data-act=training].dot').count(),0);
   await images();
   for (let i = 0; i < 5; i++) await tap('practice');
   const start = await saved(d => d.s.taps === 5, 'five practice taps');
@@ -107,13 +108,18 @@ async function play(browser) {
   assert.equal(R.stats(gear.s).tap, 7);
   assert.equal(await page.evaluate(() => window.bandBack()), true);
   await closed();
+  await tap('settings');
+  await tap('numbers');
   await tap('sound');
+  await tap('close');
   const muted = await saved(d => d.muted === true, 'audio muted');
   await page.reload();
   await button('practice').waitFor();
   await tap('practice');
   const restored = await saved(d => d.s.taps === 6, 'reload then practice');
   assert.equal(restored.muted, true);
+  assert.equal(restored.numbers,false);
+  assert.equal(await page.locator('#sparks span').count(),0);
   assert.ok(restored.s.xp >= muted.s.xp + 7);
   for (const field of ['members', 'gear', 'shows', 'claimed', 'gold']) {
     assert.deepEqual(restored.s[field], muted.s[field], field);

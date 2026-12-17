@@ -35,7 +35,6 @@ final class PatchManager {
 
     private static final String PREFS = "rockband_ota";
     private static final String DEFAULT_PATCH_BASE_URL = "https://woongiiit.github.io/rockband";
-    private static final String KEY_BASE_URL = "base_url";
     private static final String KEY_ACTIVE_DIR = "active_dir";
     private static final String KEY_ACTIVE_VERSION = "active_version";
     private static final String KEY_ACTIVE_MANIFEST = "active_manifest";
@@ -89,37 +88,6 @@ final class PatchManager {
         executor.shutdownNow();
     }
 
-    String getBaseUrl() {
-        String custom = prefs.getString(KEY_BASE_URL, null);
-        if (custom != null) return normalizeBaseUrl(custom);
-        return defaultBaseUrl;
-    }
-
-    JSONObject setBaseUrl(String rawUrl) {
-        JSONObject result = new JSONObject();
-        try {
-            String trimmed = rawUrl == null ? "" : rawUrl.trim();
-            if (trimmed.isEmpty()) {
-                prefs.edit().remove(KEY_BASE_URL).apply();
-                pendingRemoteManifest = null;
-                result.put("ok", true);
-                result.put("patchBaseUrl", getBaseUrl());
-                return result;
-            }
-            String normalized = normalizeBaseUrl(trimmed);
-            if (normalized.isEmpty()) {
-                result.put("ok", false);
-                result.put("error", "https:// 로 시작하는 올바른 주소를 입력해 주세요.");
-                return result;
-            }
-            prefs.edit().putString(KEY_BASE_URL, normalized).apply();
-            pendingRemoteManifest = null;
-            result.put("ok", true);
-            result.put("patchBaseUrl", normalized);
-        } catch (JSONException ignored) {}
-        return result;
-    }
-
     String getCurrentVersion() {
         String activeDir = prefs.getString(KEY_ACTIVE_DIR, null);
         if (activeDir != null && new File(patchesRoot, activeDir).isDirectory()) {
@@ -139,7 +107,7 @@ final class PatchManager {
             info.put("currentVersion", getCurrentVersion());
             info.put("nativeVersionCode", nativeVersionCode);
             info.put("nativeVersionName", nativeVersionName);
-            info.put("patchBaseUrl", getBaseUrl());
+            info.put("patchBaseUrl", defaultBaseUrl);
             info.put("busy", busy.get());
         } catch (JSONException ignored) {}
         return info;
@@ -166,7 +134,7 @@ final class PatchManager {
         if (!busy.compareAndSet(false, true)) return;
         executor.execute(() -> {
             try {
-                String baseUrl = getBaseUrl();
+                String baseUrl = defaultBaseUrl;
                 if (baseUrl.isEmpty()) {
                     emit(listener, event("unconfigured").put("manual", manual));
                     return;
@@ -231,7 +199,7 @@ final class PatchManager {
         executor.execute(() -> {
             File stagingDir = null;
             try {
-                String baseUrl = getBaseUrl();
+                String baseUrl = defaultBaseUrl;
                 if (baseUrl.isEmpty()) {
                     throw new IOException("패치 서버 주소가 설정되지 않았습니다.");
                 }

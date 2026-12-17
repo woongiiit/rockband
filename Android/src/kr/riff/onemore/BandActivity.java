@@ -127,10 +127,6 @@ public final class BandActivity extends Activity {
             return patchManager.getInfo().toString();
         }
 
-        @JavascriptInterface public String setBaseUrl(String url) {
-            return patchManager.setBaseUrl(url).toString();
-        }
-
         @JavascriptInterface public void checkForUpdate(boolean manual) {
             patchManager.checkForUpdate(manual, BandActivity.this::dispatchPatchEvent);
         }

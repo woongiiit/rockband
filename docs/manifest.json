@@ -1,8 +1,8 @@
 {
-  "version": "0.5.0",
+  "version": "0.5.1",
   "minNativeVersionCode": 3,
-  "notes": "개인 장비 60종과 새 곡 '막차'를 추가했습니다. 연습 콤보에 따라 XP가 늘고, 공연에서 12번 응원하면 엔딩 연주가 나옵니다. 5·6인조 연주와 영입 안내 오류를 수정했습니다.",
-  "builtAt": "2026-12-17T09:03:20.825Z",
+  "notes": "설정과 연습 강화를 추가했습니다. 업데이트는 설정에서 확인할 수 있습니다. 시작 화면 문구와 성장 일기를 삭제했습니다.",
+  "builtAt": "2026-12-17T23:49:42.965Z",
   "files": {
     "art/amp.png": {
       "sha256": "c348588934123a1aaeef531b5951c6b7eb6efe97c5e04262f8f8a852b4a3d8c9",
@@ -153,32 +153,32 @@
       "size": 190211
     },
     "game.css": {
-      "sha256": "5ff3c218d0577fac7ca9056099265ea978571c9828a3838f63afd72e194dfe17",
-      "size": 22334
+      "sha256": "862822592a604a86ddf031da9adc6ad2633711a286a9ccf7b206dd9488610d64",
+      "size": 21071
     },
     "game.js": {
-      "sha256": "c5f79bc50d684ae167a65641d69ae8de830baf8cb929acf06dbb7c2bbbd098d3",
-      "size": 28043
+      "sha256": "f87995ddc9e50c4695127857db9f60a685061a77c8f25d0843b98e5c4a338f27",
+      "size": 28628
     },
     "index.html": {
-      "sha256": "b39b95ee610f1ff0189ee9b33f41d55bdc706d7b278cb579e803c3bb4429331d",
-      "size": 5865
+      "sha256": "2bbdb073eaa8c88aec8c2c3930d48b975bf7d5ef5bcabd31f4acc6bfda59e9c1",
+      "size": 6057
     },
     "music.js": {
       "sha256": "6f8012bba126668eacae5fc4bc359e814cd82e4411b40cb133571c8f8062347f",
       "size": 16294
     },
     "patch.js": {
-      "sha256": "434dc78a502dc7223bfc829c98c89594e2f9516dd4a95a792b6bf3cac8211198",
-      "size": 9882
+      "sha256": "6c92c983bc4d79f99345c5aa5267f79dd0f290fd31ff5f350373274a47f98bce",
+      "size": 8240
     },
     "rules.js": {
       "sha256": "d5084c879accd314b9237609f429dddb312ebf8a74dad36f18d4ec86442b6cbc",
       "size": 8680
     },
     "sheets.css": {
-      "sha256": "a2952653c8441197a45d38f43cc1f72cd49661f39ce9b73bcb89962a6b4b0b6b",
-      "size": 7915
+      "sha256": "6ec580e37a738d75ffbfb29a2195aaf6e7fbddc69a46b6608ecae4467123dafe",
+      "size": 9051
     }
   }
 }
