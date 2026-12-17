@@ -9,7 +9,7 @@
   const roles = ['guitar','bass','drums','vocal','guitar2','keys'];
   // Add member IDs here once art/<id>_2.png 2nd-frame sprites are added (zero 404 probes).
   const pose2 = new Set([]);
-  let beatFlip = 0, jamTimer = 0;
+  let beatFlip = 0, jamTimer = 0, combo = 0, comboTimer = 0;
   const venues = ['street','club','hall','festival','stadium'];
   const items = ['guitar','amp','pedal','mic'];
   const storage = 'one-more-v1';
@@ -195,16 +195,39 @@
     if (panel && currentLevel !== t.level && ['stages','missions'].includes(panel)) fillSheet(true);
     currentLevel = t.level;
   }
+  function updateComboUI(energy) {
+    const badge = $('comboBadge');
+    if (!badge) return;
+    if (combo < 3) {
+      badge.hidden = true;
+      badge.dataset.energy = '';
+      return;
+    }
+    badge.hidden = false;
+    badge.dataset.energy = energy;
+    badge.textContent = energy === 'fever'
+      ? `⚡ ROCK FEVER · ${combo} COMBO`
+      : energy === 'groove'
+        ? `🔥 몸 풀렸다! · ${combo} COMBO`
+        : `${combo} COMBO · 뚝딱뚝딱`;
+  }
   function animateBand() {
     beatFlip = beatFlip ? 0 : 1;
+    combo++;
+    const energy = combo >= 25 ? 'fever' : combo >= 10 ? 'groove' : 'robot';
     const phase = beatFlip ? 'up' : 'down';
     clearTimeout(jamTimer);
+    clearTimeout(comboTimer);
+    updateComboUI(energy);
+    if (combo === 10 && !live) spark('몸 풀렸다!');
+    else if (combo === 25 && !live) spark('⚡ FEVER!');
     for (const el of $('lineup').children) {
       const id = el.dataset.id;
       const img = el.querySelector('img');
       if (img && pose2.has(id)) {
         img.src = beatFlip ? `art/${id}_2.png` : png(id);
       }
+      el.dataset.energy = energy;
       el.classList.remove('hit-up', 'hit-down');
       void el.offsetWidth;
       el.classList.add(beatFlip ? 'hit-up' : 'hit-down');
@@ -214,7 +237,12 @@
       for (const el of $('lineup').children) {
         el.classList.remove('hit-up', 'hit-down');
       }
-    }, 260);
+    }, energy === 'robot' ? 170 : 250);
+    comboTimer = setTimeout(() => {
+      combo = 0;
+      updateComboUI('');
+      for (const el of $('lineup').children) el.dataset.energy = '';
+    }, 1250);
   }
   function paintShow() {
     const {i,tips,left} = live;
