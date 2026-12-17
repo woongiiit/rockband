@@ -243,6 +243,8 @@
   };
 
   btn.hidden = false;
+  const hdr = document.querySelector('header');
+  if (hdr) hdr.classList.add('compact');
   btn.addEventListener('click', () => {
     if (latest) renderAvailable(latest);
     else renderSettings();

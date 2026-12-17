@@ -158,7 +158,8 @@
     $('money').textContent = short(s.gold);
     $('wallet').textContent = fmt(s.gold);
     $('fans').textContent = short(t.fans);
-    $('gold').parentNode.classList.toggle('compact', short(s.gold).length+short(t.fans).length>5);
+    const hasPatchBtn = $('patchBtn') && !$('patchBtn').hidden;
+    $('gold').parentNode.classList.toggle('compact', hasPatchBtn || short(s.gold).length+short(t.fans).length>4);
     setScene();
     $('home').hidden = !!live;
     $('live').hidden = !live;

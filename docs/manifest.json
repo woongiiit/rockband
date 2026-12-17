@@ -1,8 +1,8 @@
 {
-  "version": "0.3.0",
+  "version": "0.3.1",
   "minNativeVersionCode": 3,
-  "notes": "B급 인디 손그림 전면 리뉴얼 + 짠내 원룸→월드 락페 스토리 + 6단계 UI 진화 & 장비 배치!",
-  "builtAt": "2026-12-17T06:56:24.193Z",
+  "notes": "모바일 상단 헤더(골드 박스·우측 업데이트 버튼) 잘림 수정",
+  "builtAt": "2026-12-17T07:06:02.418Z",
   "files": {
     "art/amp.png": {
       "sha256": "05acee54c542663e069d187fe6d5c3bcaebc31128bce3eadfb7f6a98711dece5",
@@ -93,15 +93,15 @@
       "size": 150683
     },
     "game.css": {
-      "sha256": "5c24691f601fad98b9e13ab2207387a63b38f173d19fee1b0ad79929d1a0b2b0",
-      "size": 14341
+      "sha256": "87c484113c1c99c3130b7a877b8c283af8bd9d969c328fd61000bcee681ca8f9",
+      "size": 14379
     },
     "game.js": {
-      "sha256": "b49fbb96e1eede451a54ef4c6ef034ea945ee72dddfd552e7e442d8b9008734f",
-      "size": 20897
+      "sha256": "b56a2191110f95f0fcc8f3c936db9efedbfa449bdc544df4d171a65062272a7d",
+      "size": 20976
     },
     "index.html": {
-      "sha256": "7db3bcc52502fad0886f43e2d9349407720cebd30a12b301fe746ba4dc2575d3",
+      "sha256": "339d9dd61b24ae6c86b3c50b62b59b5948e21e5ab6b5a9d4a1af97cbd7989da0",
       "size": 4613
     },
     "music.js": {
@@ -109,16 +109,16 @@
       "size": 13444
     },
     "patch.js": {
-      "sha256": "c5e7b50e12f85a2e6815febee5a5c3d672b9a9e891900ae6970cc3833e01c224",
-      "size": 9793
+      "sha256": "434dc78a502dc7223bfc829c98c89594e2f9516dd4a95a792b6bf3cac8211198",
+      "size": 9882
     },
     "rules.js": {
       "sha256": "436536d08f59c79b1ce80e1ca03df8c08d95cb7e17602605b036a4307330f526",
       "size": 6941
     },
     "sheets.css": {
-      "sha256": "39ff533d0ad748bdf6bd412240fceba770509be90177ddbce1e1e3ff86896fe0",
-      "size": 6074
+      "sha256": "fbe470cf2b483bff0b6c7a228a135d41d542e1b4e37a79bedb955470d7cb9513",
+      "size": 6128
     }
   }
 }

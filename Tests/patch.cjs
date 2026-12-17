@@ -84,6 +84,27 @@ test('in-app OTA UI prompts on update, shows progress, handles retry, and reload
     await page.goto(webUrl);
     await page.waitForTimeout(800);
 
+    // Verify narrow-screen (360px) header fits all 5 items (title, gold, fans, sound, patchBtn) without clipping or overflow
+    await page.setViewportSize({ width: 360, height: 740 });
+    await page.evaluate(() => {
+      document.getElementById('money').textContent = '13.1만';
+      document.getElementById('fans').textContent = '6,865';
+    });
+    const headerCheck = await page.evaluate(() => {
+      const gameRect = document.getElementById('game').getBoundingClientRect();
+      const items = ['gold', 'sound', 'patchBtn'].map(id => {
+        const el = document.getElementById(id);
+        const r = el.getBoundingClientRect();
+        return { id, right: r.right, overflow: el.scrollWidth > el.clientWidth + 1 };
+      });
+      return { gameRight: gameRect.right, items };
+    });
+    for (const item of headerCheck.items) {
+      assert.ok(item.right <= headerCheck.gameRight + 1, `${item.id} clipped right edge: ${item.right} > ${headerCheck.gameRight}`);
+      assert.equal(item.overflow, false, `${item.id} text overflowed box`);
+    }
+    await page.setViewportSize({ width: 390, height: 844 });
+
     // Patch button visible and auto-check triggered
     assert.equal(await page.isVisible('#patchBtn'), true);
     const autoCalls = await page.evaluate(() => window.__calls);
