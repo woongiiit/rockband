@@ -19,7 +19,8 @@ b,strong,h1,h2 {font-weight:900}
 #backdrop {position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 40%}
 #scene::after {content:""; position:absolute; inset:0; pointer-events:none; background:linear-gradient(#100920cb,transparent 26%,transparent 72%,#10091e4a 81%,#10091ed9)}
 #jam,#lineup,#sparks {display:block; position:absolute; inset:0; width:100%;height:100%; overflow:hidden}
-#jam {touch-action:none}
+#scene,#console {touch-action:none}
+#touchHint {position:absolute;top:18%;width:100%;pointer-events:none;text-align:center;font-size:1.5rem;color:#fff9e6;text-shadow:0 .14rem .2rem #191425,0 0 .65rem #100e20;paint-order:stroke fill;-webkit-text-stroke:.26rem #231b39}
 header {position:absolute;z-index:2;display:flex;align-items:center;top:1.1rem;left:1.1rem;right:1.1rem;gap:.55rem}
 h1 {flex:1;min-width:0;display:flex;align-items:center;color:var(--gold);font-family:"Gmarket Sans","Pretendard",sans-serif;font-size:1.85rem;letter-spacing:-.07em;transform:skewX(-10deg) rotate(-3deg);white-space:nowrap;paint-order:stroke fill;-webkit-text-stroke:.36rem #140c24;text-shadow:0 .3rem #110b20}
 h1 span {color:#fff9e6;margin-left:.2em}
@@ -81,6 +82,8 @@ header.compact h1 img {display:none}
 @keyframes keysL {0%{transform:translateY(0)}40%{transform:translateY(2%) rotate(-3.5deg)}100%{transform:translateY(0)}}
 @keyframes keysR {0%{transform:translateY(0)}40%{transform:translateY(2%) rotate(3.5deg)}100%{transform:translateY(0)}}
 .caption {position:absolute;z-index:1;pointer-events:none; left:0; right:0;bottom:1.65rem;display:flex;align-items:center;justify-content:center;gap:.85rem;text-shadow:0 .16rem .3rem #0b071b;font-size:1.53rem}
+#rate {font-size:1.4rem;border-left:1px solid #e2d4ed70;padding-left:1rem}
+#tap {color:var(--gold);font-variant-numeric:tabular-nums}
 #tempo {font-size:1.13rem;letter-spacing:.08em;color:#e3d9ed;border-left:1px solid #e2d4ed70; padding-left:1rem;margin-left:.15rem}
 .equalizer {display:flex;align-items:center;height:1.7rem;gap:.25rem}
 .equalizer i {background:var(--gold);height:100%;width:.28rem;animation:bar .5s ease-in-out infinite alternate}
@@ -89,7 +92,13 @@ header.compact h1 img {display:none}
 .equalizer i:nth-child(4) {animation-delay:-.28s}
 .equalizer i:nth-child(5) {animation-delay:-.1s}
 @keyframes bar {0%{height:23%}100%{height:100%}}
-#sparks {overflow:visible;pointer-events:none;z-index:6}
+#sparks {pointer-events:none;z-index:4}
+.spark.at-touch {position:fixed;left:clamp(5.6rem,var(--x),calc(100vw - 5.6rem));top:max(7rem,calc(var(--y) - 2rem));font-size:1.95rem;animation:touchXP .62s ease-out forwards}
+@keyframes touchXP {
+  from {transform:translate(-50%,-50%) scale(.9)}
+  25% {transform:translate(calc(-50% + var(--drift)), -3.6rem) scale(1.08)}
+  to {transform:translate(calc(-50% + var(--drift)), -7rem);opacity:0}
+}
 .spark {position:absolute;left:50%;top:53%;color:var(--gold);font-size:2.2rem;font-weight:1000;white-space:nowrap; paint-order:stroke fill; -webkit-text-stroke:.5rem var(--ink);animation:spark .78s ease-out forwards}
 @keyframes spark {0%{transform:translate(-50%,0) scale(.76)}24%{transform:translate(-50%,-3rem) scale(1.13)}100%{transform:translate(-50%,-10rem);opacity:0}}
 #console {flex:none;position:relative;background:linear-gradient(#302542,#1c162e 66%);border-top:.25rem solid #695275;box-shadow:0 -.32rem 0 #100920}
@@ -103,7 +112,7 @@ header.compact h1 img {display:none}
 .xp {gap:1rem;margin:1.15rem 0 1.65rem;font-size:1.26rem;letter-spacing:.01em; font-variant-numeric:tabular-nums}
 .track {background:#110e20;position:relative;border-radius:1rem;box-shadow:0 .12rem #594d69, inset 0 .27rem #09081794;overflow:hidden;height:1.24rem;flex:1;padding:.2rem}
 .track i {display:block;background:linear-gradient(#a8ffdd 0 25%,#43dfac 26% 73%,#15b592 75%);border-radius:.8rem; height:100%;width:0}
-#goal {display:flex;align-items:center;width:100%;padding:.94rem 1.4rem .94rem 1rem;border:.17rem solid #58476c; background:linear-gradient(110deg,#3a2c52,#2f2547); box-shadow:0 .32rem #110d21; border-radius:1.35rem;gap:1.2rem; text-align:left; height:7.45rem}
+#goal {margin-bottom:1.8rem;display:flex;align-items:center;width:100%;padding:.94rem 1.4rem .94rem 1rem;border:.17rem solid #58476c; background:linear-gradient(110deg,#3a2c52,#2f2547); box-shadow:0 .32rem #110d21; border-radius:1.35rem;gap:1.2rem; text-align:left; height:7.45rem}
 #goal:active {transform:translateY(.2rem)}
 #goalArt {height:5.25rem;width:5.25rem; border-radius:.8rem;flex:none}
 #goal span {flex:1;min-width:0}
@@ -115,7 +124,6 @@ header.compact h1 img {display:none}
 .big,.action,.buy {font-weight:900;display:flex;align-items:center;justify-content:center; background:linear-gradient(#ffdf63,#ffbf32); color:#2a1427; border:solid .25rem var(--ink);box-shadow:inset 0 .32rem #fff2a0,inset 0 -.42rem #e58529,0 .35rem #0f0c20;border-radius:1.5rem}
 .big {position:relative;width:100%;height:7.4rem;font-size:2.35rem;gap:1.1rem; letter-spacing:-.06em;text-shadow:0 .12rem #ffef9a;margin:1.7rem 0 2rem;padding-bottom:.25rem}
 .big img {height:4.7rem;width:4.7rem;transform:rotate(-7deg)}
-.big b {font-size:1.54rem;letter-spacing:0;color:#583316;background:#b8621430;padding:.49rem .95rem;border-radius:.8rem;text-shadow:none}
 .big:active,.action:active,.buy:enabled:active {transform:translateY(.26rem);box-shadow:inset 0 .2rem #fff3a380, inset 0 -.15rem #90451e70}
 nav {display:flex; background:#171327; border-top:.18rem solid #49385b; margin:0 -2rem; padding:1.05rem .6rem 1.25rem}
 nav button {flex:1;position:relative;font-size:1.44rem; font-weight:800; display:grid;justify-items:center;align-items:end;row-gap:.45rem;color:#f2eaff}
@@ -164,7 +172,6 @@ nav button.dot:after {content:"";position:absolute;top:-.1rem;right:calc(50% - 2
 #game[data-tier="0"] #goal {background:#333338;border-color:#4f4f57;box-shadow:0 .16rem #19191c}
 #game[data-tier="0"] #goal small {color:#c8c2b2}
 #game[data-tier="0"] .big {background:#d6ceb5;color:#27241e;border-color:#262420;box-shadow:0 .22rem #171614;text-shadow:none}
-#game[data-tier="0"] .big b {background:#3a352922;color:#3d382c}
 #game[data-tier="0"] nav {background:#222226;border-top-color:#43434a}
 #game[data-tier="0"] nav img {filter:saturate(.55) drop-shadow(0 .15rem .04rem #121215)}
 

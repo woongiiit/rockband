@@ -67,11 +67,11 @@ async function play(browser) {
   await images();
   await tap('enter');
   await page.locator('#titleScreen').waitFor({ state: 'hidden' });
-  await button('practice').waitFor();
+  await button('jam').waitFor();
   await closed();
   assert.equal(await page.locator('[data-act=training].dot').count(),0);
   await images();
-  for (let i = 0; i < 5; i++) await tap('practice');
+  for (let i = 0; i < 5; i++) await tap('jam');
   const start = await saved(d => d.s.taps === 5, 'five practice taps');
   assert.equal(start.s.members, 1);
   assert.ok(R.canPlay(start.s, 0));
@@ -114,8 +114,8 @@ async function play(browser) {
   await tap('close');
   const muted = await saved(d => d.muted === true, 'audio muted');
   await page.reload();
-  await button('practice').waitFor();
-  await tap('practice');
+  await button('jam').waitFor();
+  await tap('jam');
   const restored = await saved(d => d.s.taps === 6, 'reload then practice');
   assert.equal(restored.muted, true);
   assert.equal(restored.numbers,false);

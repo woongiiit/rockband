@@ -1,8 +1,8 @@
 {
-  "version": "0.5.1",
+  "version": "0.5.2",
   "minNativeVersionCode": 3,
-  "notes": "설정과 연습 강화를 추가했습니다. 업데이트는 설정에서 확인할 수 있습니다. 시작 화면 문구와 성장 일기를 삭제했습니다.",
-  "builtAt": "2026-12-17T23:49:42.965Z",
+  "notes": "연습 버튼을 없앴습니다. 홈 화면을 터치하는 즉시 XP가 오릅니다. 여러 손가락으로 동시에 누르거나 길게 눌러도 됩니다.",
+  "builtAt": "2026-12-17T23:58:12.420Z",
   "files": {
     "art/amp.png": {
       "sha256": "c348588934123a1aaeef531b5951c6b7eb6efe97c5e04262f8f8a852b4a3d8c9",
@@ -153,24 +153,24 @@
       "size": 190211
     },
     "game.css": {
-      "sha256": "862822592a604a86ddf031da9adc6ad2633711a286a9ccf7b206dd9488610d64",
-      "size": 21071
+      "sha256": "618367f2b80537421684eb82a40887fc11a4df47e6fa6d2316b7e0e7ad3f5503",
+      "size": 21646
     },
     "game.js": {
-      "sha256": "f87995ddc9e50c4695127857db9f60a685061a77c8f25d0843b98e5c4a338f27",
-      "size": 28628
+      "sha256": "f65b8b3560e01cece0cf766cb879efd4a8862df52aaedffb900da350744d07ec",
+      "size": 30537
     },
     "index.html": {
-      "sha256": "2bbdb073eaa8c88aec8c2c3930d48b975bf7d5ef5bcabd31f4acc6bfda59e9c1",
-      "size": 6057
+      "sha256": "24910440dcdfcc69a242d310747fa9248032016f6f57b8a3e59eab0cb61e9ee0",
+      "size": 6078
     },
     "music.js": {
-      "sha256": "6f8012bba126668eacae5fc4bc359e814cd82e4411b40cb133571c8f8062347f",
-      "size": 16294
+      "sha256": "57162f55e64dd6540dce385330b73727597f211f6a91ca8282d58226761fbfe2",
+      "size": 16392
     },
     "patch.js": {
-      "sha256": "6c92c983bc4d79f99345c5aa5267f79dd0f290fd31ff5f350373274a47f98bce",
-      "size": 8240
+      "sha256": "1bc1c51487d33a857f45a3886f6e58719f9b6a61955156461645681079dfc6b0",
+      "size": 8312
     },
     "rules.js": {
       "sha256": "d5084c879accd314b9237609f429dddb312ebf8a74dad36f18d4ec86442b6cbc",

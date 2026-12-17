@@ -351,7 +351,8 @@
   function hit(kind) {
     if (!audio || muted || paused || document.hidden) return;
     const t = audio.currentTime;
-    if (t - (lastHit.get(kind) ?? -1) < .075) return;
+    // Only limit overlapping audio voices, never the player's XP.
+    if (t - (lastHit.get(kind) ?? -1) < (kind === 'practice' ? .025 : .075)) return;
     lastHit.set(kind, t);
     if (kind === 'accent') {
       play('cymbal', t, .68, .19, -3);

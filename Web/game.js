@@ -3,10 +3,11 @@
   const R = window.Rules, audio = window.bandAudio;
   const $ = id => document.getElementById(id);
   const png = name => `art/${name}.png`;
-  const fmt = n => n.toLocaleString('ko-KR');
+  const fmt = new Intl.NumberFormat('ko-KR').format;
   const short = n => n < 100000 ? fmt(n) : n < 1e8 ? `${Math.floor(n / 1000) / 10}만` : `${Math.floor(n / 1e7) / 10}억`;
   const players = ['na','sumin','yujin','bom','seohyun','taewon'];
   const roles = ['guitar','bass','drums','vocal','guitar2','keys'];
+  let practiceFrame = 0, practiceSave = 0;
   let beatFlip = 0, jamTimer = 0, combo = 0, comboTimer = 0;
   const venues = ['street','club','hall','festival','stadium'];
   const items = ['guitar','amp','pedal','mic'];
@@ -45,6 +46,8 @@
     toastTimer = setTimeout(() => { $('toast').hidden = true; }, duration);
   }
   function save() {
+    clearTimeout(practiceSave);
+    practiceSave = 0;
     // An interrupted show resumes from its remaining on-screen time. Offline time only adds XP.
     const record = { s, at:pausedAt ?? Date.now(), muted, numbers, live };
     try { localStorage.setItem(storage, JSON.stringify(record)); }
@@ -64,12 +67,20 @@
     $('sound').setAttribute('aria-checked', String(!muted));
     audio.set({members:s.members, live:!!live, muted:muted || (!!live && panel === 'settings'), song:s.song, finale:!!live?.finale});
   }
-  function spark(tip) {
+  function spark(tip, point) {
     if (!numbers) return;
     const el = document.createElement('span');
     el.className = 'spark';
-    el.style.left = `${27 + Math.random() * 46}%`;
-    el.style.top = `${34 + Math.random() * 30}%`;
+    if (point) {
+      el.classList.add('at-touch');
+      el.style.setProperty('--x', point.x+'px');
+      el.style.setProperty('--y', point.y+'px');
+      el.style.setProperty('--drift', ((combo % 3) - 1)*1.45+'rem');
+    } else {
+      el.style.left = (30 + Math.random()*40)+'%';
+      el.style.top = (26 + Math.random()*16)+'%';
+    }
+    if ($('sparks').childElementCount >= 32) $('sparks').firstChild.remove();
     el.style.color = live ? '#ff91bc' : '#ffe577';
     el.textContent = tip;
     $('sparks').append(el);
@@ -145,6 +156,9 @@
     setScene();
     $('home').hidden = !!live;
     $('live').hidden = !live;
+    $('rate').hidden = !!live;
+    $('tempo').hidden = !live;
+    $('touchHint').hidden = !!live || s.taps > 0;
     if (live) {
       paintShow();
     } else {
@@ -191,8 +205,14 @@
     audio.set({combo:0,finale:false});
     $('tap').textContent = `+${R.stats(s).tap} XP`;
   }
-  function practice() {
-    combo++;
+  function practice(point) {
+    const gain = R.practice(s, ++combo);
+    // Keep all XP events. Render the latest total once per frame and batch writes.
+    if (!practiceFrame) practiceFrame = requestAnimationFrame(() => {
+      practiceFrame = 0;
+      if (!live && pausedAt === null) paint();
+    });
+    if (!practiceSave) practiceSave = setTimeout(save,120);
     const energy = combo >= 25 ? 'fever' : combo >= 10 ? 'groove' : 'robot';
     const badge = $('comboBadge');
     badge.hidden = combo < 3;
@@ -201,9 +221,10 @@
     badge.textContent = `${combo} 콤보` + (combo >= 10 ? ` · XP ×${R.multiplier(combo)}` : '');
     strike(energy);
     $('scene').classList.toggle('fever',combo >= 25);
+    spark(`+${gain} XP`,point);
+    audio.unlock();
     audio.set({combo});
     audio.hit([25,50,100].includes(combo) ? 'accent' : 'practice');
-    spark(`+${R.practice(s,combo)} XP`);
     if (combo === 100) badge.textContent += ` · +${R.stats(s).tap*5} XP`;
     clearTimeout(comboTimer);
     comboTimer = setTimeout(resetCombo,1250);
@@ -389,8 +410,9 @@
   }
   function openSheet(name) {
     if (name === 'gear') personal = false;
+    stopHold();
+    if (practiceSave) save();
     if (name === 'settings') {
-      stopHold();
       $('toast').hidden = true;
       save();
     }
@@ -435,38 +457,67 @@
     paint();
     fillSheet(act!=='claim');
   }
-  // Hold for a steady quarter-note pulse. A short press remains a single tap.
-  let repeat = 0;
-  function stopHold() {
-    clearInterval(repeat);
-    repeat = 0;
+  // Credit each contact on arrival. A lift only ends that finger's repeat.
+  const holds = new Map();
+  function releaseFinger(id) {
+    clearInterval(holds.get(id));
+    holds.delete(id);
   }
-  const pad = document.querySelector('[data-act="practice"]');
-  pad.addEventListener('pointerdown',e => {
-    if (!e.isPrimary || e.button!==0 || panel || live || pausedAt!==null) return;
-    stopHold();
-    pad.setPointerCapture(e.pointerId);
-    repeat = setInterval(() => {
-      if (panel || live || pausedAt!==null) return stopHold();
-      pad.click();
-    }, 500);
+  function stopHold() {
+    for (const id of holds.keys()) releaseFinger(id);
+  }
+  function canPractice() {
+    return !live && !panel && pausedAt === null && !document.hidden &&
+      $('titleScreen').hidden && $('splash').hidden && $('patchCover').hidden;
+  }
+  function practiceArea(target) {
+    return !target.closest('button:not(#jam),nav,#cover,#titleScreen,#splash,#patchCover');
+  }
+  document.addEventListener('pointerdown', e => {
+    if (e.button !== 0 || !canPractice() || !practiceArea(e.target)) return;
+    const id = e.pointerId;
+    if (holds.has(id)) return;
+    e.preventDefault();
+    const point = { x:e.clientX, y:e.clientY };
+    // Some WebViews drop capture when interrupted. Document listeners still handle the lift.
+    if (e.isTrusted && $('game').setPointerCapture) {
+      try { $('game').setPointerCapture(id); } catch { /* pointer already released */ }
+    }
+    holds.set(id, setInterval(() => {
+      if (!canPractice()) return stopHold();
+      practice(point);
+    }, 500));
+    practice(point);
+  }, {passive:false});
+  for (const type of ['pointerup','pointercancel','lostpointercapture']) {
+    window.addEventListener(type,e => releaseFinger(e.pointerId),true);
+  }
+  document.addEventListener('contextmenu',e => {
+    if (canPractice() && practiceArea(e.target)) e.preventDefault();
   });
-  pad.addEventListener('lostpointercapture',stopHold);
-  pad.addEventListener('contextmenu',e => e.preventDefault());
-  window.addEventListener('blur',stopHold);
+  window.addEventListener('blur',() => {
+    stopHold();
+    if (practiceSave) save();
+  });
+  window.addEventListener('bandpatchopen',stopHold);
   document.addEventListener('click',e => {
     if (pausedAt!==null || e.target.closest('#patchCover,#patchBtn')) return;
     if (e.target === $('cover')) return closeSheet();
     if (e.target.closest('#splash')) return finishSplash();
     const button = e.target.closest('button');
     if (!button || button.disabled) return;
+    // The stage is keyboard accessible. Pointer input was already handled on contact.
+    if (button === $('jam') && !live) {
+      if (e.detail === 0 && !e.pointerType && canPractice()) practice();
+      return;
+    }
     const i = Number(button.dataset.i);
     let act = button.dataset.act;
     const inShow = !!live;
     tick();
     if (inShow && !live) return;
     if (act !== 'sound') audio.unlock();
-    if (act === 'jam') act = live?'cheer':'practice';
+    if (act === 'jam') act = 'cheer';
     if (act === 'enter') {
       const ts = $('titleScreen');
       if (ts && !ts.hidden) {
@@ -505,12 +556,7 @@
       paintShow();
       save();
     } else if (live) return;
-    else if (act === 'practice') {
-      practice();
-      if (s.taps === 1) toast('길게 누르면 계속 연습합니다.',1800);
-      paint();
-      save();
-    } else if (act === 'play') start(i);
+    else if (act === 'play') start(i);
     else if (act === 'song' && (!i || R.stats(s).fans >= R.SONG_FANS)) {
       s.song = i;
       sound();

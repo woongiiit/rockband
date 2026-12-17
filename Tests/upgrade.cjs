@@ -65,7 +65,7 @@ console.log('PASS all 60 purchases, equipment effects, save validation and combo
     await click('close');
     await seed(5,23999);
     assert.equal(await pg.getAttribute('#goal','data-act'),'stages');
-    await click('practice');
+    await click('jam');
     await pg.waitForTimeout(800);
     await seed(5,24000);
     assert.equal(await pg.getAttribute('#goal','data-act'),'band');
@@ -119,22 +119,22 @@ console.log('PASS all 60 purchases, equipment effects, save validation and combo
     assert.deepEqual((await read()).s.collection[0],[0,5]);
     assert.equal((await read()).s.equipped[0],0);
     await pg.setViewportSize({width:390,height:844});
-    await click('practice');
+    await click('jam');
     const press = (act,n) => pg.evaluate(([act,n])=>{
       const pad = document.querySelector(`[data-act="${act}"]`);
       for(let i=0;i<n;i++) pad.click();
       return document.getElementById('comboBadge').innerText;
     },[act,n]);
-    assert.match(await press('practice',8),/^9 /);
-    assert.match(await press('practice',1),/1\.2/);
-    assert.match(await press('practice',15),/1\.5/);
+    assert.match(await press('jam',8),/^9 /);
+    assert.match(await press('jam',1),/1\.2/);
+    assert.match(await press('jam',15),/1\.5/);
     await pg.waitForTimeout(650);
-    await press('practice',2);
+    await press('jam',2);
     assert.equal(await pg.locator('.alternate:visible').count(),6);
     await shot('combo050');
     await pg.waitForTimeout(1300);
     assert.ok(await pg.isHidden('#comboBadge'));
-    await press('practice',25);
+    await press('jam',25);
     await click('stages');
     await click('song',1);
     await click('play',4);

@@ -41,6 +41,7 @@
   }
 
   function openModal() {
+    if (cover.hidden) window.dispatchEvent(new Event('bandpatchopen'));
     cover.hidden = false;
   }
 
