@@ -1,8 +1,8 @@
 {
-  "version": "0.2.0",
+  "version": "0.2.1",
   "minNativeVersionCode": 3,
-  "notes": "초기 OTA 패치 지원 버전",
-  "builtAt": "2026-12-17T06:22:42.940Z",
+  "notes": "OTA 패치 테스트 (화면 버전 표시 추가)",
+  "builtAt": "2026-12-17T06:36:38.680Z",
   "files": {
     "art/amp.png": {
       "sha256": "0d447f09af5a7c9aed4bdf268e629c76723977a62fb98e3d044bce1778738ab8",
@@ -97,8 +97,8 @@
       "size": 16485
     },
     "index.html": {
-      "sha256": "3dafa0c99c583ebea81583f78cb04b9e18829c070a7fb0f1973c9614078a532e",
-      "size": 4264
+      "sha256": "e74a9a3edd37d4bf1fa23400b08c80b0243ab85a3e8845c040052882375fbc16",
+      "size": 4274
     },
     "music.js": {
       "sha256": "bab456521dc6cd80a54bc085fac5ec5262d106410fed1fa49cfa2cd72dbd4ca4",
