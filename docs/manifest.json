@@ -1,8 +1,8 @@
 {
-  "version": "0.4.1",
+  "version": "0.4.2",
   "minNativeVersionCode": 3,
-  "notes": "게임 진입 화면(타이틀 스크린) 및 처음부터 다시하기 기능 추가!",
-  "builtAt": "2026-12-17T07:58:58.076Z",
+  "notes": "터치 시 세션별 업/다운 연주 모션 및 2프레임 스프라이트 전환 엔진 추가!",
+  "builtAt": "2026-12-17T08:03:09.947Z",
   "files": {
     "art/amp.png": {
       "sha256": "c348588934123a1aaeef531b5951c6b7eb6efe97c5e04262f8f8a852b4a3d8c9",
@@ -113,15 +113,15 @@
       "size": 190211
     },
     "game.css": {
-      "sha256": "c26a45c03c2e739b76c1f1163a531998cdc2e70b9d27e39f5fbe286b8ec50371",
-      "size": 17025
+      "sha256": "42d9c6cd9506fb085f08fa487052db638e90d21f67bff41bad1f32cf752d5c85",
+      "size": 19269
     },
     "game.js": {
-      "sha256": "b58039c240fd202031e927c8e76191aadb16ee876f17d34ace60b8286876d146",
-      "size": 22906
+      "sha256": "1592eb06ae743f9192a5c74ae955f6ae3f8010cc8fa8b9360658ab24aa8f9342",
+      "size": 23893
     },
     "index.html": {
-      "sha256": "dd09436bd249b030a81c6c81079119df3dd8a397caec10b0c492b251324de9bd",
+      "sha256": "03d21b09d195fda8bbbbbe6d1a1af2df3f7dc4b61d903b25c2ebb15918dc702e",
       "size": 5571
     },
     "music.js": {

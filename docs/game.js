@@ -6,6 +6,10 @@
   const fmt = n => n.toLocaleString('ko-KR');
   const short = n => n < 100000 ? fmt(n) : n < 1e8 ? `${Math.floor(n / 1000) / 10}만` : `${Math.floor(n / 1e7) / 10}억`;
   const players = ['na','sumin','yujin','bom','seohyun','taewon'];
+  const roles = ['guitar','bass','drums','vocal','guitar2','keys'];
+  // Add member IDs here once art/<id>_2.png 2nd-frame sprites are added (zero 404 probes).
+  const pose2 = new Set([]);
+  let beatFlip = 0, jamTimer = 0;
   const venues = ['street','club','hall','festival','stadium'];
   const items = ['guitar','amp','pedal','mic'];
   const storage = 'one-more-v1';
@@ -118,7 +122,7 @@
       $('location').textContent = stage < 0 ? homeNames[tier] : R.venues[stage].name;
       $('jam').setAttribute('aria-label', live ? '밴드를 눌러 응원하기' : '밴드를 눌러 연습하기');
       $('lineup').innerHTML = positions[s.members-1].map(([x,y,h,z],i) =>
-        `<span class="player" style="left:${x}%;bottom:${100-y}%;height:${h}%;max-width:${h*1.08}%;z-index:${z}"><img src="${png(players[i])}" alt="${R.members[i].role} ${R.members[i].name}"></span>`
+        `<span class="player role-${roles[i]}" data-id="${players[i]}" style="left:${x}%;bottom:${100-y}%;height:${h}%;max-width:${h*1.08}%;z-index:${z}"><img src="${png(players[i])}" alt="${R.members[i].role} ${R.members[i].name}"></span>`
       ).join('');
     }
 
@@ -189,6 +193,27 @@
     }
     if (panel && currentLevel !== t.level && ['stages','missions'].includes(panel)) fillSheet(true);
     currentLevel = t.level;
+  }
+  function animateBand() {
+    beatFlip = beatFlip ? 0 : 1;
+    const phase = beatFlip ? 'up' : 'down';
+    clearTimeout(jamTimer);
+    for (const el of $('lineup').children) {
+      const id = el.dataset.id;
+      const img = el.querySelector('img');
+      if (img && pose2.has(id)) {
+        img.src = beatFlip ? `art/${id}_2.png` : png(id);
+      }
+      el.classList.remove('hit-up', 'hit-down');
+      void el.offsetWidth;
+      el.classList.add(beatFlip ? 'hit-up' : 'hit-down');
+      el.dataset.phase = phase;
+    }
+    jamTimer = setTimeout(() => {
+      for (const el of $('lineup').children) {
+        el.classList.remove('hit-up', 'hit-down');
+      }
+    }, 260);
   }
   function paintShow() {
     const {i,tips,left} = live;
@@ -398,11 +423,13 @@
       save();
     } else if (act === 'cheer' && live) {
       live.tips = Math.min(R.TIP_CAP,live.tips+1);
+      animateBand();
       spark(live.tips===R.TIP_CAP?'MAX!':'+2%');
       audio.hit('tap');
       paintShow();
     } else if (live) return;
     else if (act === 'practice') {
+      animateBand();
       spark(`+${R.practice(s)} XP`);
       if (s.taps === 1) toast('연습하기를 꾹 누르면 초당 2번 연습해요.',2200);
       audio.hit('practice');

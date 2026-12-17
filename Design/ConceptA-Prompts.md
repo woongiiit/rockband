@@ -86,3 +86,19 @@ Art style: exact same relaxed, effortless Korean daily-life comedy webtoon / sol
 - BOTTOM RIGHT (Guitar Pick): a bright yellow triangular guitar pick with a simple black lightning doodle.
 Remember: 100% flat solid #00FF00 green background everywhere outside the 4 icons, NO shadows, NO green on icons!
 ```
+
+## 7. 밴드 멤버 6인조 2번째 프레임(업/액션 포즈) 스프라이트 (`band_pose2`, 비율 3:2 가로형, 3x2 격자)
+> **기존 `conceptA-band.jpg`를 레퍼런스로 첨부**하고 아래 프롬프트를 입력해 주세요! 터치할 때마다 1프레임 ↔ 2프레임이 번갈아 전환됩니다.
+
+```text
+Create a 3:2 landscape 2D sprite sheet with EXACTLY 3 COLUMNS by 2 ROWS (6 separate band characters) on a 100% FLAT UNIFORM SOLID NEON LIME GREEN (#00FF00) background for chroma-keying.
+CRITICAL: Keep the EXACT SAME 6 characters, faces, clothes, colors, instruments, art style, and standing foot positions as the attached reference sprite sheet, EXCEPT change ONLY their strumming/playing pose to Frame 2 (alternating motion pose) so Frame 1 and Frame 2 animate smoothly when toggled on each tap!
+NO borders, NO grid lines, NO ground shadows, NO text, NO green on characters or instruments!
+- TOP LEFT (Male Main Guitarist "Na" — Frame 2): exact same guy & red guitar, EXCEPT his right strumming arm is raised UP high mid-upstroke and his guitar neck tilts slightly higher, slightly more intense tired expression.
+- TOP MIDDLE (Female Bassist "Sumin" — Frame 2): exact same girl & sky-blue bass, EXCEPT her right plucking hand is lifted UP off the strings and knees slightly bent in a subtle groove bounce.
+- TOP RIGHT (Female Drummer "Yujin" — Frame 2): exact same girl & yellow drum kit, EXCEPT both drumsticks are slammed DOWN onto the snare and cymbal with small hand-drawn impact lines.
+- BOTTOM LEFT (Female Vocalist "Bom" — Frame 2): exact same girl & mic stand, EXCEPT she is leaning forward passionately with one hand raised high in the air singing a high note.
+- BOTTOM MIDDLE (Female Second Guitarist "Seohyun" — Frame 2): exact same girl & sunburst guitar, EXCEPT her right strumming arm is swung UP high in a cool energetic power-chord upstroke.
+- BOTTOM RIGHT (Male Keyboardist "Taewon" — Frame 2): exact same guy & blue keyboard, EXCEPT his right hand is raised slightly above the keys mid-riff and his head tilts slightly to the beat.
+Remember: 100% flat solid #00FF00 green background everywhere outside the 6 characters, NO shadows, NO green on subjects!
+```

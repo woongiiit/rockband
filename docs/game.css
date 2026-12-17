@@ -38,9 +38,32 @@ header.compact h1 img {display:none}
 #sound .mute,#sound.off .waves {display:none}
 #sound.off .mute {display:block}
 #sound:active,.cross:active,nav button:active {transform:translateY(.3rem);filter:brightness(1.25)}
-.player {position:absolute;display:block;transform:translateX(-50%);aspect-ratio:1}
+.player {position:absolute;display:block;transform:translateX(-50%);aspect-ratio:1;transform-origin:50% 92%}
 .player::before {content:"";position:absolute; bottom:-2%;left:8%; width:84%;height:11%;border-radius:50%;background:#15091dbf;box-shadow:0 0 .9rem .3rem #1c0b2399}
-.player img {width:100%;height:100%;object-position:center bottom;position:relative;display:block;filter:drop-shadow(0 .3rem .05rem #160a1cba)}
+.player img {width:100%;height:100%;object-position:center bottom;position:relative;display:block;filter:drop-shadow(0 .3rem .05rem #160a1cba);transform-origin:50% 92%;transition:transform .09s ease-out}
+
+/* Per-session alternating up/down tap performance animations */
+.player.role-guitar.hit-up img,.player.role-guitar2.hit-up img {animation:strumUp .22s ease-out}
+.player.role-guitar.hit-down img,.player.role-guitar2.hit-down img {animation:strumDown .22s ease-out}
+.player.role-bass.hit-up img {animation:bassGrooveA .22s ease-out}
+.player.role-bass.hit-down img {animation:bassGrooveB .22s ease-out}
+.player.role-drums.hit-up img {animation:drumHitL .2s ease-out}
+.player.role-drums.hit-down img {animation:drumHitR .2s ease-out}
+.player.role-vocal.hit-up img {animation:vocalHop .24s ease-out}
+.player.role-vocal.hit-down img {animation:vocalBelt .24s ease-out}
+.player.role-keys.hit-up img {animation:keysL .22s ease-out}
+.player.role-keys.hit-down img {animation:keysR .22s ease-out}
+
+@keyframes strumUp {0%{transform:translateY(0) rotate(0)}35%{transform:translateY(-6%) rotate(-5deg) scale(1.04,0.97)}100%{transform:translateY(0) rotate(0)}}
+@keyframes strumDown {0%{transform:translateY(0) rotate(0)}35%{transform:translateY(3%) rotate(5deg) scale(1.05,0.94)}100%{transform:translateY(0) rotate(0)}}
+@keyframes bassGrooveA {0%{transform:translateY(0)}40%{transform:translateY(3%) rotate(-3deg) scale(1.03,0.96)}100%{transform:translateY(0)}}
+@keyframes bassGrooveB {0%{transform:translateY(0)}40%{transform:translateY(-3%) rotate(3deg) scale(0.98,1.03)}100%{transform:translateY(0)}}
+@keyframes drumHitL {0%{transform:scale(1)}35%{transform:translateY(-4%) rotate(-6deg) scale(1.06,0.95)}100%{transform:scale(1)}}
+@keyframes drumHitR {0%{transform:scale(1)}35%{transform:translateY(-4%) rotate(6deg) scale(1.06,0.95)}100%{transform:scale(1)}}
+@keyframes vocalHop {0%{transform:translateY(0)}40%{transform:translateY(-9%) scale(0.97,1.06)}100%{transform:translateY(0)}}
+@keyframes vocalBelt {0%{transform:translateY(0)}40%{transform:translateY(-4%) rotate(-4deg) scale(1.05,0.98)}100%{transform:translateY(0)}}
+@keyframes keysL {0%{transform:translateY(0)}40%{transform:translateY(2%) rotate(-3.5deg)}100%{transform:translateY(0)}}
+@keyframes keysR {0%{transform:translateY(0)}40%{transform:translateY(2%) rotate(3.5deg)}100%{transform:translateY(0)}}
 .caption {position:absolute;z-index:1;pointer-events:none; left:0; right:0;bottom:1.65rem;display:flex;align-items:center;justify-content:center;gap:.85rem;text-shadow:0 .16rem .3rem #0b071b;font-size:1.53rem}
 #tempo {font-size:1.13rem;letter-spacing:.08em;color:#e3d9ed;border-left:1px solid #e2d4ed70; padding-left:1rem;margin-left:.15rem}
 .equalizer {display:flex;align-items:center;height:1.7rem;gap:.25rem}
