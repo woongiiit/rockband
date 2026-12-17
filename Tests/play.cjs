@@ -59,6 +59,10 @@ async function play(browser) {
   }
 
   await page.goto(url);
+  await button('enter').waitFor();
+  await images();
+  await tap('enter');
+  await page.locator('#titleScreen').waitFor({ state: 'hidden' });
   await button('practice').waitFor();
   await closed();
   await images();

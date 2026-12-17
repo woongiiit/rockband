@@ -1,8 +1,8 @@
 {
-  "version": "0.4.0",
+  "version": "0.4.1",
   "minNativeVersionCode": 3,
-  "notes": "힘 뺀 1인개발 일상툰 콘셉 아트 전면 적용 + 6인조 풀밴드(나·수민·유진·봄·서현·태원)!",
-  "builtAt": "2026-12-17T07:51:06.446Z",
+  "notes": "게임 진입 화면(타이틀 스크린) 및 처음부터 다시하기 기능 추가!",
+  "builtAt": "2026-12-17T07:58:58.076Z",
   "files": {
     "art/amp.png": {
       "sha256": "c348588934123a1aaeef531b5951c6b7eb6efe97c5e04262f8f8a852b4a3d8c9",
@@ -113,16 +113,16 @@
       "size": 190211
     },
     "game.css": {
-      "sha256": "87c484113c1c99c3130b7a877b8c283af8bd9d969c328fd61000bcee681ca8f9",
-      "size": 14379
+      "sha256": "c26a45c03c2e739b76c1f1163a531998cdc2e70b9d27e39f5fbe286b8ec50371",
+      "size": 17025
     },
     "game.js": {
-      "sha256": "6221be27785888c5850d6bfc9ce3ef6e89e4580e651de4586e7d3e2453a8057d",
-      "size": 21128
+      "sha256": "b58039c240fd202031e927c8e76191aadb16ee876f17d34ace60b8286876d146",
+      "size": 22906
     },
     "index.html": {
-      "sha256": "eebacd7f1c8bfe488fe4bdcea20726ee55bb5a71211b07ccde91c6b1687c8fda",
-      "size": 4612
+      "sha256": "dd09436bd249b030a81c6c81079119df3dd8a397caec10b0c492b251324de9bd",
+      "size": 5571
     },
     "music.js": {
       "sha256": "b7dc780a3755242b012a0b4d331f428d0dad29d976a5664fe61ff0a6bea9119e",

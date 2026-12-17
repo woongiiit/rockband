@@ -16,7 +16,7 @@
   let last = performance.now(), lastSave = last, pausedAt = null;
   let live = null, panel = '', result = null, toastTimer, storageError = false;
   let currentLevel = 0, currentScene = '', currentGoal = '', currentProps = '', currentTier = -1;
-  let backgrounded = false;
+  let backgrounded = false, resetArmed = false;
 
   const homeNames = [
     '월세 35만 원 원룸',
@@ -375,7 +375,24 @@
     if (inShow && !live) return;
     if (act !== 'sound') audio.unlock();
     if (act === 'jam') act = live?'cheer':'practice';
-    if (act === 'sound') {
+    if (act === 'enter') {
+      const ts = $('titleScreen');
+      if (ts && !ts.hidden) {
+        try { sessionStorage.setItem('rb-entered', '1'); } catch {}
+        ts.classList.add('leaving');
+        audio.hit('go');
+        setTimeout(() => { ts.hidden = true; ts.classList.remove('leaving'); }, 210);
+      }
+    } else if (act === 'reset') {
+      const btn = $('resetGame');
+      if (!resetArmed) {
+        resetArmed = true;
+        if (btn) { btn.textContent = '정말 초기화할까요? 한 번 더 터치'; btn.classList.add('confirm'); }
+        return;
+      }
+      try { localStorage.removeItem(storage); sessionStorage.removeItem('rb-entered'); } catch {}
+      location.reload();
+    } else if (act === 'sound') {
       muted = !muted;
       sound();
       save();
@@ -439,8 +456,28 @@
     live = {i:saved.live.i, left:Math.min(R.SHOW_SECONDS,saved.live.left),
       tips:Number.isInteger(saved.live.tips)?Math.max(0,Math.min(R.TIP_CAP,saved.live.tips)):0};
   }
+  function setupTitle() {
+    const ts = $('titleScreen');
+    if (!ts) return;
+    let entered = false;
+    try { entered = sessionStorage.getItem('rb-entered') === '1'; } catch {}
+    if (entered) { ts.hidden = true; return; }
+    const t = R.stats(s);
+    const tier = visualTier();
+    const hasProgress = s.xp > 0 || s.gold > 0 || s.members > 1 || s.shows.some(Boolean) || s.gear.some(Boolean);
+    $('titleBg').src = png(tier <= 1 ? 'oneroom' : tier >= 5 ? 'stadium' : 'room');
+    const previewMembers = players.slice(0, Math.min(s.members, 3));
+    $('titleCast').innerHTML = previewMembers.map(id => `<img src="${png(id)}" alt="">`).join('');
+    $('titleSummary').textContent = hasProgress
+      ? `Lv. ${t.level} · ${s.members}인조 밴드 · 팬 ${fmt(t.fans)}명`
+      : '보증금 500에 월세 35, 남은 건 낡은 기타 한 대뿐!';
+    $('enterGame').textContent = hasProgress ? `${homeNames[tier]}로 이어하기` : '기타 집어 들기';
+    $('resetGame').hidden = !hasProgress;
+    ts.hidden = false;
+  }
   sound();
   paint();
+  setupTitle();
   save();
   setInterval(tick,100);
 })();
