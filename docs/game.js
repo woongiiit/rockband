@@ -21,6 +21,7 @@
   let live = null, panel = '', result = null, toastTimer, storageError = false;
   let currentLevel = 0, currentScene = '', currentGoal = '', currentProps = '', currentTier = -1;
   let backgrounded = false, resetArmed = false;
+  let splashTimers = [];
 
   const homeNames = [
     '월세 35만 원 원룸',
@@ -391,6 +392,7 @@
   document.addEventListener('click',e => {
     if (pausedAt!==null) return;
     if (e.target === $('cover')) return closeSheet();
+    if (e.target.closest('#splash')) return finishSplash();
     const button = e.target.closest('button');
     if (!button || button.disabled) return;
     const i = Number(button.dataset.i);
@@ -483,6 +485,30 @@
     live = {i:saved.live.i, left:Math.min(R.SHOW_SECONDS,saved.live.left),
       tips:Number.isInteger(saved.live.tips)?Math.max(0,Math.min(R.TIP_CAP,saved.live.tips)):0};
   }
+  function finishSplash() {
+    for (const id of splashTimers) clearTimeout(id);
+    splashTimers = [];
+    const sp = $('splash'), ts = $('titleScreen');
+    if (ts && !ts.hidden) ts.classList.add('reveal');
+    if (!sp || sp.hidden) return;
+    sp.classList.add('leaving');
+    setTimeout(() => { sp.hidden = true; sp.classList.remove('leaving'); }, 320);
+  }
+  function runSplash() {
+    const sp = $('splash'), img = $('splashImg'), sub = $('splashSub'), ts = $('titleScreen');
+    if (!sp || !img || !sub) { if (ts) ts.classList.add('reveal'); return; }
+    if (ts) ts.classList.remove('reveal');
+    sp.hidden = false;
+    sp.classList.remove('leaving');
+    img.classList.remove('show');
+    sub.classList.remove('show');
+    img.src = png('studio-logo');
+    sub.textContent = '뚝앤딱스 컴퍼니';
+    const at = (ms, fn) => splashTimers.push(setTimeout(fn, ms));
+    at(60, () => { img.classList.add('show'); sub.classList.add('show'); });
+    at(1350, () => { img.classList.remove('show'); sub.classList.remove('show'); });
+    at(1850, finishSplash);
+  }
   function setupTitle() {
     const ts = $('titleScreen');
     if (!ts) return;
@@ -501,6 +527,7 @@
     $('enterGame').textContent = hasProgress ? `${homeNames[tier]}로 이어하기` : '기타 집어 들기';
     $('resetGame').hidden = !hasProgress;
     ts.hidden = false;
+    runSplash();
   }
   sound();
   paint();

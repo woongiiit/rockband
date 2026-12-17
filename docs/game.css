@@ -193,14 +193,20 @@ nav button.dot:after {content:"";position:absolute;top:-.1rem;right:calc(50% - 2
 .title-inner {position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;padding:3.2rem 2.2rem 2.8rem;height:100%;justify-content:space-between;text-align:center}
 .title-badge {margin-top:1.2rem;padding:.45rem 1.15rem;border-radius:999px;background:#141022d9;border:1.5px solid #6c5a84;color:#f2e8ff;font-size:1.22rem;font-weight:700;letter-spacing:-.02em}
 #game[data-tier="0"] .title-badge {background:#232327e0;border-color:#5b5b63;color:#e5e1d6}
-.title-hero {display:flex;flex-direction:column;align-items:center;gap:.6rem;margin-top:.6rem}
-.title-pick {width:5.4rem;height:5.4rem;filter:drop-shadow(0 .3rem .08rem #110b1eaa)}
-#titleLogo {font-family:"Gmarket Sans","Pretendard",sans-serif;font-size:3.55rem;line-height:1.08;letter-spacing:-.07em;color:var(--gold);transform:skewX(-8deg) rotate(-2deg);paint-order:stroke fill;-webkit-text-stroke:.55rem #140c24;text-shadow:0 .45rem #10091e}
-#titleLogo span {color:#fff9eb}
-#game[data-tier="0"] #titleLogo {color:#f0ead8;transform:none;-webkit-text-stroke:.36rem #1f1f24;text-shadow:0 .22rem #17171a}
+.title-hero {display:flex;flex-direction:column;align-items:center;margin-top:.4rem}
+#titleLogoImg {width:min(76%,26rem);height:auto;opacity:0;transform:translateY(-130%) scale(.94);filter:drop-shadow(0 .38rem 0 #140c20) drop-shadow(0 0 .9rem #0a071488)}
+#titleScreen.reveal #titleLogoImg {animation:logoDrop .62s cubic-bezier(.22,1.28,.36,1) .18s forwards}
+@keyframes logoDrop {
+  0%{opacity:0;transform:translateY(-130%) scale(.94)}
+  60%{opacity:1;transform:translateY(8%) scale(1.03,.96)}
+  82%{opacity:1;transform:translateY(-3%) scale(.99,1.02)}
+  100%{opacity:1;transform:translateY(0) scale(1)}
+}
 .title-cast {flex:1;display:flex;align-items:flex-end;justify-content:center;width:100%;min-height:10rem;padding-bottom:.4rem}
 .title-cast img {height:clamp(11rem,23vh,17rem);width:auto;margin:0 -.8rem;filter:drop-shadow(0 .35rem .06rem #110a1caa)}
 .title-cast img:nth-child(2),.title-cast img:nth-child(3) {height:clamp(9.5rem,19.5vh,14.5rem)}
+.title-menu {width:100%;display:flex;flex-direction:column;align-items:center;opacity:0;transform:translateY(1.8rem);pointer-events:none;transition:opacity .4s ease-out .62s,transform .4s ease-out .62s}
+#titleScreen.reveal .title-menu {opacity:1;transform:translateY(0);pointer-events:auto}
 .title-summary {margin:.3rem 0 .8rem;font-size:1.36rem;color:#e4dcf2;font-weight:700;min-height:1.9rem}
 #game[data-tier="0"] .title-summary {color:#dcd7ca}
 .title-start {margin:.4rem 0 .9rem;height:6.6rem;font-size:2.15rem}
@@ -208,3 +214,11 @@ nav button.dot:after {content:"";position:absolute;top:-.1rem;right:calc(50% - 2
 .title-link {color:#d4cae8;text-decoration:underline;text-underline-offset:.25rem;font-weight:700;padding:.3rem .4rem}
 .title-link.confirm {color:#ff84a6;text-decoration:none}
 .title-ver {opacity:.75;font-variant-numeric:tabular-nums}
+
+/* Dual Splash Intro (Studio Logo -> Game Logo fade in/out on pure black) */
+#splash {position:absolute;inset:0;z-index:9;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.2rem;cursor:pointer;transition:opacity .35s ease-out}
+#splash.leaving {opacity:0;pointer-events:none}
+#splashImg {width:min(62%,24rem);height:auto;opacity:0;transform:scale(.96);transition:opacity .45s ease-in-out,transform .45s ease-out}
+#splashImg.show {opacity:1;transform:scale(1)}
+.splash-sub {font-size:1.25rem;letter-spacing:.14em;color:#bdbdbd;font-weight:700;opacity:0;transition:opacity .45s ease-in-out}
+.splash-sub.show {opacity:.85}

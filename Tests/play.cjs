@@ -59,6 +59,10 @@ async function play(browser) {
   }
 
   await page.goto(url);
+  await page.locator('#splash').waitFor();
+  await page.locator('#splash').tap();
+  await page.locator('#splash').waitFor({ state: 'hidden' });
+  await page.waitForTimeout(800);
   await button('enter').waitFor();
   await images();
   await tap('enter');

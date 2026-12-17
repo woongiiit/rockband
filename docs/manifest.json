@@ -1,8 +1,8 @@
 {
-  "version": "0.4.2",
+  "version": "0.4.3",
   "minNativeVersionCode": 3,
-  "notes": "터치 시 세션별 업/다운 연주 모션 및 2프레임 스프라이트 전환 엔진 추가!",
-  "builtAt": "2026-12-17T08:03:09.947Z",
+  "notes": "뚝앤딱스 컴퍼니 스플래시 로고 + 하늘에서 떨어지는 락스타 키우기 타이틀 연출 추가!",
+  "builtAt": "2026-12-17T08:33:21.382Z",
   "files": {
     "art/amp.png": {
       "sha256": "c348588934123a1aaeef531b5951c6b7eb6efe97c5e04262f8f8a852b4a3d8c9",
@@ -31,6 +31,10 @@
     "art/festival.png": {
       "sha256": "eec12a1cddc01970e14ee1e714332a1c8a42072b61e9fb82727f3bc974684d63",
       "size": 689016
+    },
+    "art/game-logo.png": {
+      "sha256": "405fcf6af64e8e692e10c932fbe9b0d4c4f49c3b64dfcbdc8bd0ed4a6ea80b0e",
+      "size": 181152
     },
     "art/guitar.png": {
       "sha256": "a1d3094733496181c59c009ff90834936cba88cac1426224b071bb317b0a79b2",
@@ -96,6 +100,10 @@
       "sha256": "1e0e51b7706745837dc3a5267854d879154663d38e0439564d6fc69748c132e5",
       "size": 706114
     },
+    "art/studio-logo.png": {
+      "sha256": "b6f60f424f1b75817225485936e6d450f3529fc35e592546485d8910d680765f",
+      "size": 72669
+    },
     "art/sumin.png": {
       "sha256": "19ab0f03f1936f5764179dc74762cbba0530e126c0e5d3d41bfaee84da0037bf",
       "size": 123812
@@ -113,16 +121,16 @@
       "size": 190211
     },
     "game.css": {
-      "sha256": "42d9c6cd9506fb085f08fa487052db638e90d21f67bff41bad1f32cf752d5c85",
-      "size": 19269
+      "sha256": "49dff36d895d539d3ab90a058262ddb3211a7f0ba5abd2423ba16f7b3a3fc00e",
+      "size": 20229
     },
     "game.js": {
-      "sha256": "1592eb06ae743f9192a5c74ae955f6ae3f8010cc8fa8b9360658ab24aa8f9342",
-      "size": 23893
+      "sha256": "ef5965f25634c0b37e451e2198f83b0fd279fa838c76fb2836ec7fa71e2f39c0",
+      "size": 25066
     },
     "index.html": {
-      "sha256": "03d21b09d195fda8bbbbbe6d1a1af2df3f7dc4b61d903b25c2ebb15918dc702e",
-      "size": 5571
+      "sha256": "035bd31726eb8bc04fa2a4bb7b3346be384e70a7c672506dd1ab395d4d262e96",
+      "size": 5810
     },
     "music.js": {
       "sha256": "b7dc780a3755242b012a0b4d331f428d0dad29d976a5664fe61ff0a6bea9119e",
