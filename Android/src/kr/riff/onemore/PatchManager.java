@@ -34,6 +34,7 @@ final class PatchManager {
     }
 
     private static final String PREFS = "rockband_ota";
+    private static final String DEFAULT_PATCH_BASE_URL = "https://woongiiit.github.io/rockband";
     private static final String KEY_BASE_URL = "base_url";
     private static final String KEY_ACTIVE_DIR = "active_dir";
     private static final String KEY_ACTIVE_VERSION = "active_version";
@@ -75,7 +76,7 @@ final class PatchManager {
             JSONObject cfg = new JSONObject(readAssetText("patch-config.json"));
             configured = normalizeBaseUrl(cfg.optString("patchBaseUrl", ""));
         } catch (Exception ignored) {}
-        this.defaultBaseUrl = configured;
+        this.defaultBaseUrl = configured.isEmpty() ? DEFAULT_PATCH_BASE_URL : configured;
 
         JSONObject meta = null;
         try {

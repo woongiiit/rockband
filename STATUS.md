@@ -13,7 +13,9 @@
 - [x] 인앱 업데이트 안내·진행률·URL 설정 UI 구현 (`Web/patch.js`, `Web/index.html`, `Web/sheets.css`)
 - [x] PC 패치 번들 빌더(`Tools/build-patch.cjs`, `Build-Patch.cmd`) 및 APK 기준 해시 임베딩(`BuildAndroid.ps1`)
 - [x] OTA 패치 자동화 테스트(`Tests/patch.cjs`) 및 전체 회귀 검증 완료
-- [ ] 외부 HTTPS 호스팅 URL 확정 후 실기기에서 1회 APK 설치 → 인앱 패치 실전 검증
+- [x] GitHub 저장소(`https://github.com/woongiiit/rockband`) 커밋·푸시 및 `docs/` 패치 번들 배포 준비 완료 (`RockBand.apk`에 기본 URL `https://woongiiit.github.io/rockband` 내장)
+- [x] GitHub Pages (`https://woongiiit.github.io/rockband/manifest.json`) 활성화 및 정상 응답 확인 완료 (2026-12-17)
+- [ ] 실기기 1회 APK 설치(`Builds/RockBand.apk` v0.2.0) → 테스트 패치(v0.2.1)로 인앱 업데이트 실전 확인
 - [ ] 락밴드 키우기 게임 콘텐츠/밸런스 고도화 작업 선정
 
 ## Key Paths

@@ -6,7 +6,7 @@ param(
     [string]$BuildTools = '36.0.0',
     [string]$WebRoot = (Join-Path $PSScriptRoot 'Web'),
     [string]$OutputDirectory = (Join-Path $PSScriptRoot 'Builds'),
-    [string]$PatchBaseUrl = $env:ROCKBAND_PATCH_URL,
+    [string]$PatchBaseUrl = $(if ($env:ROCKBAND_PATCH_URL) { $env:ROCKBAND_PATCH_URL } else { 'https://woongiiit.github.io/rockband' }),
     [string]$PatchVersion = ''
 )
 
