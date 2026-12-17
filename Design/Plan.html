@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>락밴드 키우기 | Android 게임 기획서</title>
+<link rel="stylesheet" href="Plan.css">
+</head>
+<body>
+<section class="page cover">
+  <div class="topline"><span>ANDROID　 /　 GAME DESIGN</span><b>PROTOTYPE　 0.1.1</b></div>
+  <div class="logo"><h1>락밴드 <span>키우기</span></h1></div>
+  <div class="poster">
+    <img class="drummer" src="../Web/art/taeo.png" alt="드럼 태오"><img class="keys" src="../Web/art/sion.png" alt="키보드 시온">
+    <img class="guitar" src="../Web/art/jin.png" alt="기타 진"><img class="bass" src="../Web/art/yuna.png" alt="베이스 유나">
+    <img class="vocal" src="../Web/art/ruby.png" alt="보컬 루비">
+  </div>
+  <div class="pitch"><strong>첫 소절은 기타 혼자, 마지막 후렴은 다섯이 함께.</strong>
+    <p>지하 합주실에서 만든 짧은 리프에 한 명씩 소리를 더한다.<br>골목에서 시작한 첫 투어의 마지막 무대는 스타디움이다.</p></div>
+  <footer><span>세로형 방치·터치 육성 게임</span><span>싱글 플레이　 /　 오프라인　 /　 APK</span></footer>
+</section>
+<section class="page">
+  <header><div>01　 /　첫 플레이</div><span>PLAY LOOP</span></header>
+  <h2>첫 공연 한 번이면 듀오가 된다</h2>
+  <p class="lead">연습은 실력을 높이고 공연은 골드를 번다. 첫 영입 직후 같은 곡에 베이스가 들리면서<br>플레이어는 다음 파트를 모을 이유를 발견한다.</p>
+  <div class="walk">
+    <figure><img src="Screens/home.png" alt="합주실 첫 화면"><figcaption>기타 솔로로 시작하는 합주실</figcaption></figure>
+    <div>
+      <article><em>01　연습</em><h3>기타로 첫 리프를 익힌다</h3><p>진은 초당 1 XP를 얻는다. 캐릭터나 연습 버튼을 누르면 4 XP가 더해진다. 20초를 기다리거나 다섯 번 터치하면 실력이 10에서 20으로 오른다.</p></article>
+      <article><em>02　공연</em><h3>골목에서 첫 60G를 번다</h3><p>공연 메뉴에서 골목 버스킹을 선택한다. 연주는 8초 뒤에 끝난다. 응원은 선택 사항이며 출연료를 늘려 준다. 팬 5명도 생긴다.</p></article>
+      <article><em>03　영입</em><h3>100G로 유나를 만난다</h3><p>첫 버스킹 미션에서 40G를 받는다. 멤버 메뉴에서 유나를 영입하면 베이스가 합류한다. 초당 연습량은 2 XP가 된다.</p></article>
+      <article><em>04　장비</em><h3>다음 무대는 라이브 클럽</h3><p>2인조 미션으로 받은 80G로 기타를 산다. 터치당 연습량이 5에서 7 XP로 오른다. 다음 목표는 클럽 입장 조건인 실력 75다.</p></article>
+    </div>
+  </div>
+  <aside><strong>한 손 조작</strong><p>엄지가 닿는 하단에 연습 버튼과 메뉴를 둔다. 길게 누르면 초당 두 번 연습한다. 다음 목표를 누르면 보상 수령, 영입, 공연 중 지금 필요한 화면으로 이동한다.</p></aside>
+  <footer></footer>
+</section>
+<section class="page">
+  <header><div>02　 /　밴드 결성</div><span>LINEUP</span></header>
+  <h2>멤버를 영입할 때마다 곡이 바뀐다</h2>
+  <p class="lead">멤버 전원이 하나의 레벨을 공유한다. 새 멤버는 연습량과 실력을 즉시 높이고,<br>기존 연주 위에 자기 파트를 얹는다. 연주가 처음부터 다시 시작되지 않는다.</p>
+  <div class="roster">
+    <article><img src="../Web/art/jin.png" alt="진"><div><h3>진 <span>기타</span></h3><p>붉은 헤드밴드를 맨 리더. 짧은 기타 리프로 박자를 잡는다.</p><b>자동 +1　 터치 +4　 실력 +0</b></div><strong>시작 멤버</strong></article>
+    <article><img src="../Web/art/yuna.png" alt="유나"><div><h3>유나 <span>베이스</span></h3><p>기타의 빈틈을 낮은 음으로 채워 첫 합주를 완성한다.</p><b>자동 +1　 터치 +1　 실력 +15</b></div><strong>100G</strong></article>
+    <article><img src="../Web/art/taeo.png" alt="태오"><div><h3>태오 <span>드럼</span></h3><p>킥과 스네어가 더해져 손끝으로 박자를 따라가기 쉬워진다.</p><b>자동 +2　 터치 +1　 실력 +30</b></div><strong>720G</strong></article>
+    <article><img src="../Web/art/ruby.png" alt="루비"><div><h3>루비 <span>보컬</span></h3><p>가사 없는 합성 보컬로 관객이 흥얼거릴 후렴을 들려준다.</p><b>자동 +1　 터치 +2　 실력 +45</b></div><strong>4,800G</strong></article>
+    <article><img src="../Web/art/sion.png" alt="시온"><div><h3>시온 <span>키보드</span></h3><p>전자피아노 화음과 짧은 고음 장식으로 5인조 편곡을 완성한다.</p><b>자동 +2　 터치 +2　 실력 +70</b></div><strong>30,000G</strong></article>
+  </div>
+  <p class="note">자동은 초당 XP, 터치는 1회당 XP다. 전원을 모으면 장비 효과를 제외하고 초당 7 XP, 터치당 10 XP, 실력 보너스 160을 얻는다. 총 영입비는 35,620G다.</p>
+  <aside class="audio"><img src="../Web/art/phones.png" alt=""><div><strong>첫 곡의 작곡 방향</strong><p>120 BPM, 4분의 4박자, 16마디를 32초 동안 연주한다. E단조로 시작해 후반 8마디는 G장조로 밝아진다. 공연에서는 기타 소리를 겹치고 잔향을 키운다.</p></div></aside>
+  <footer></footer>
+</section>
+<section class="page">
+  <header><div>03　 /　첫 투어</div><span>VENUES</span></header>
+  <h2>골목 버스킹부터 스타디움까지</h2>
+  <p class="lead">바로 앞 무대를 한 번 마치고 인원과 실력 조건을 갖추면 다음 무대가 열린다.<br>이미 열린 무대는 언제든 무료로 다시 공연할 수 있다.</p>
+  <div class="venues">
+    <div><img src="../Web/art/street.png" alt="버스킹"><img src="../Web/art/club.png" alt="클럽"><img src="../Web/art/hall.png" alt="콘서트홀"><img src="../Web/art/festival.png" alt="페스티벌"><img src="../Web/art/stadium.png" alt="스타디움"></div>
+    <table>
+      <thead><tr><th>공연장</th><th>조건</th><th>출연료</th><th>팬 증가</th><th>첫 미션</th></tr></thead>
+      <tbody>
+      <tr><td>골목 버스킹</td><td>1인 · 실력 20</td><td>60G</td><td>5명</td><td>40G</td></tr>
+      <tr><td>지하 라이브 클럽</td><td>2인 · 실력 75</td><td>180G</td><td>25명</td><td>160G</td></tr>
+      <tr><td>콘서트홀</td><td>3인 · 실력 215</td><td>620G</td><td>120명</td><td>500G</td></tr>
+      <tr><td>록 페스티벌</td><td>4인 · 실력 445</td><td>2,300G</td><td>750명</td><td>2,000G</td></tr>
+      <tr><td>스타디움</td><td>5인 · 실력 790</td><td>8,800G</td><td>5,000명</td><td>12,000G</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="liveview">
+    <figure><img src="Screens/stadium.png" alt="스타디움 공연 화면"></figure>
+    <div>
+      <em>LIVE　 /　8초</em><h3>응원은 짧게, 보상은 바로</h3>
+      <p>공연을 시작하면 연습 버튼이 응원 버튼으로 바뀐다. 기본 출연료와 팬은 보장된다. 응원할 때마다 출연료가 2%씩 올라 12회에 최대 24%를 받는다.</p>
+      <h3>마이크와 응원을 함께 쓴다면</h3>
+      <p>콘서트홀에서 마이크 1단계로 6회 응원하면 620G × 1.10 × 1.12 = 763.84G다. 맨 마지막에 소수점을 버리고 <b>763G</b>를 지급한다. 팬은 120명이 늘어난다.</p>
+      <h3>같은 무대에서 다시 공연</h3>
+      <p>결과 창에서 같은 무대에 바로 다시 설 수 있다. 첫 스타디움 공연을 마치면 투어 완주를 알리고, 이후에도 팬과 남은 미션을 모을 수 있다.</p>
+    </div>
+  </div>
+  <footer></footer>
+</section>
+<section class="page">
+  <header><div>04　 /　성장과 경제</div><span>PROGRESSION</span></header>
+  <h2>영입비를 모을까, 장비부터 살까?</h2>
+  <p class="lead">골드는 공연과 미션에서만 얻는다. 영입비를 모으면 다음 무대의 인원 조건을 채우고,<br>장비를 먼저 사면 현재 무대에서 연습이나 수입을 늘릴 수 있다.</p>
+  <table class="shop">
+    <thead><tr><th>장비</th><th>단계당 효과</th><th>첫 구매</th><th>추천하는 순간</th></tr></thead>
+    <tbody>
+      <tr><td><img src="../Web/art/guitar.png" alt="">기타</td><td>터치당 +2 XP</td><td>80G</td><td>직접 연습할 때</td></tr>
+      <tr><td><img src="../Web/art/amp.png" alt="">앰프</td><td>실력 +5%</td><td>140G</td><td>입장 실력이 조금 모자랄 때</td></tr>
+      <tr><td><img src="../Web/art/pedal.png" alt="">페달</td><td>초당 +2 XP</td><td>100G</td><td>앱을 자주 꺼 둘 때</td></tr>
+      <tr><td><img src="../Web/art/mic.png" alt="">마이크</td><td>출연료 +10%</td><td>120G</td><td>같은 공연을 반복할 때</td></tr>
+    </tbody>
+  </table>
+  <p class="note">모든 장비는 0단계에서 시작한다. 1단계 구매 후 5단계까지 강화하며 가격은 매번 4배가 된다. 기타의 단계별 가격은 80G, 320G, 1,280G, 5,120G, 20,480G다.</p>
+  <div class="pair">
+    <article><em>XP　 /　레벨</em><h3>기다린 시간도 연습이 된다</h3><p>다음 레벨까지 필요한 XP는 현재 레벨에 1을 더한 값의 10배다. 남는 XP는 이월한다. 공연 중에도 자동 연습은 계속된다.</p><p>앱을 닫으면 한 번에 최대 4시간까지 자동 연습량의 50%를 적립한다. 자리를 비운 동안에는 골드와 팬이 늘지 않는다.</p></article>
+    <article><em>POWER　 /　실력</em><h3>무대가 열리는 기준</h3><p>레벨 × 10에 멤버의 실력 보너스를 더한다. 앰프 1단계마다 이 합계의 5%가 더해진다. 최종값에서 소수점 이하는 버린다.</p><p>예를 들어 5인조가 레벨 53이고 앰프가 3단계면 (530 + 160) × 1.15로 실력 793이 된다. 페스티벌을 마쳤다면 스타디움이 열린다.</p></article>
+  </div>
+  <aside><strong>미션 14개로 총 26,440G</strong><p>공연장별 첫 공연 5개에 멤버 영입 3개, 장비 강화 2개, 밴드 레벨 2개, 누적 공연과 팬 수 각 1개를 더한다. 달성한 미션부터 한 번씩 받을 수 있다. 예를 들어 팬 1,000명은 1,500G, 5인조 완성은 5,000G를 준다.</p></aside>
+  <footer></footer>
+</section>
+<section class="page">
+  <header><div>05　 /　검증과 다음 기획</div><span>PLAYTEST</span></header>
+  <h2>첫 투어의 길이를 어떻게 잡을까?</h2>
+  <p class="lead">테스트판은 한 번에 스타디움까지 가 볼 수 있도록 시간을 압축했다.<br>아래 값은 규칙을 실행한 모의 플레이 결과다. 실제 플레이 시간은 구매 순서에 따라 달라진다.</p>
+  <div class="timing">
+    <h3>첫 스타디움 공연을 마칠 때까지</h3>
+    <div><span>연습 초당 2회</span><i style="width:80px"></i><b>10분 14초</b></div>
+    <div><span>연습 초당 1회</span><i style="width:106px"></i><b>13분 33초</b></div>
+    <div><span>자동 연습</span><i style="width:204px"></i><b>26분 08초</b></div>
+    <div><span>자동 · 장비 없음</span><i style="width:454px"></i><b>58분 09초</b></div>
+  </div>
+  <p class="note">앱을 켠 상태에서 메뉴 조작당 2초로 계산했다. 직접 연습은 공연마다 12회 응원했고 자동 연습은 응원하지 않았다. 네 경우 모두 공연과 영입은 직접 선택한다. 미션을 먼저 받고, 다음 멤버를 확보한 뒤 남은 돈으로 장비를 샀다.</p>
+  <div class="decisions">
+    <h3>다음 테스트에서 확인할 세 가지</h3>
+    <article><b>01</b><p><strong>첫 영입</strong>　설명 없이 첫 공연 후 100G를 모아 유나를 만나는지, 합류 직후 새로 들리는 악기를 알아차리는지 본다. 첫 미션을 놓치면 결과 창에서 바로 받도록 바꾼다.</p></article>
+    <article><b>02</b><p><strong>후반 대기</strong>　자동 연습 경로에서 시온 영입 후 스타디움까지 약 9분이 남는다. 이 구간에서 할 일이 없다는 반응이 많다면, 앰프 강화 효과를 미리 보여 주고 공연 보상을 조정한다.</p></article>
+    <article><b>03</b><p><strong>반복 공연</strong>　초당 2회 경로에서는 총 20회 중 9회가 페스티벌이다. 같은 곡에 지치는 시점과 앙코르 선택 횟수를 기록해 두 번째 곡을 언제 열지 결정한다.</p></article>
+  </div>
+  <aside><strong>확장안　 /　첫 투어 이후</strong><p>다음 버전에서는 멤버가 가져온 자작곡을 해금하고 두 곡짜리 세트리스트를 편성한다. 팬 수에 따라 지역 투어와 기념 의상이 열린다. 현재 테스트판은 한 곡과 첫 투어 5개 무대까지 담았다.</p></aside>
+  <footer></footer>
+</section>
+<script>
+  document.querySelectorAll('.page:not(.cover) footer').forEach((foot,i)=>{
+    foot.innerHTML='<span>락밴드 키우기</span><span>GAME DESIGN　 0.1.1　　　 0'+(i+2)+'　 /　 06</span>';
+  });
+</script>
+</body>
+</html>

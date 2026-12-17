@@ -1,0 +1,87 @@
+@page {size:800px 1132px; margin:0}
+:root {--ink:#1b162b;--purple:#6744a3;--red:#bd3057;--paper:#fffaf1;--gold:#ffcf39}
+* {box-sizing:border-box}
+body {margin:0;font:500 17.5px/1.52 "Pretendard","Malgun Gothic",sans-serif;color:var(--ink);background:#232033;letter-spacing:-.026em;word-break:keep-all;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page {width:800px;height:1132px;background:var(--paper); padding:43px 52px 0; position:relative; margin:20px auto;break-after:page; overflow:hidden}
+.page:last-of-type {break-after:auto}
+strong,b {font-weight:800}
+h1,h2,h3,p,figure {margin:0}
+header,footer,.topline {display:flex;align-items:center;justify-content:space-between}
+header {font-size:17px;font-weight:900;border-bottom:2.5px solid var(--ink);padding-bottom:12px}
+header span,.topline,footer {font-size:13px;letter-spacing:.1em;font-weight:800}
+header span {color:var(--red)}
+footer {position:absolute;bottom:30px;left:52px;right:52px;padding-top:14px;border-top:1px solid #c8c0b8; font-size:12px; letter-spacing:.04em;color:#615c6b}
+h2 {font-weight:900;font-size:40px; line-height:1.21; margin:25px 0 12px; letter-spacing:-.054em}
+.lead {color:#4c485b;font-size:18.5px;line-height:1.53;margin-bottom:24px}
+h3 {font-size:23px;line-height:1.35;font-weight:850;letter-spacing:-.047em;margin:0 0 6px}
+p {color:#453f53}
+em {display:block;font-size:14px;font-style:normal;color:var(--red);letter-spacing:.065em;font-weight:900;margin:0 0 5px}
+.note {font-size:15.8px; line-height:1.52;margin-top:15px;color:#675f72}
+aside {background:#251c39;color:var(--gold);padding:18px 26px;margin-top:24px;border-left:7px solid var(--gold);font-size:21px}
+aside p {font-size:17px;color:#fcf8ff;margin-top:4px;line-height:1.5}
+.cover {background:#161025;color:var(--paper);isolation:isolate}
+.cover::before {position:absolute;content:"";inset:0;z-index:-1;background:linear-gradient(#0c0a20 0%,#1b103c9c 17%,#15112a05 47%,transparent 68%,#171028 82%),url(../Web/art/stadium.png) 50% 69px/100% auto no-repeat}
+.topline {color:#fff3d5;border-bottom:1px solid #ffffff8c;padding-bottom:14px}
+.logo {display:flex;justify-content:center;position:absolute;left:30px;right:30px;top:148px;transform:skewX(-10deg) rotate(-4deg);z-index:2}
+h1 {font-size:115px;font-family:"Gmarket Sans","Pretendard",sans-serif;font-weight:900;line-height:1.25;letter-spacing:-.075em;color:var(--gold);paint-order:stroke fill;-webkit-text-stroke:16px #190e29;text-shadow:0 11px #160b2b}
+h1 span {color:white}
+.poster img {width:268px;position:absolute;filter:drop-shadow(0 7px 3px #0d082563)}
+.poster .drummer {width:234px;left:179px;top:373px}
+.poster .keys {width:237px;right:161px;top:369px}
+.poster .guitar {left:21px;top:510px}
+.poster .bass {right:17px;top:505px}
+.poster .vocal {left:244px;top:508px;width:312px}
+.pitch {position:absolute;top:875px;left:52px;right:48px}
+.pitch strong {font-weight:900;font-size:32px;letter-spacing:-.045em;line-height:1.32;color:var(--gold)}
+.pitch p {color:#fff7f7;font-size:21.5px;line-height:1.55;margin-top:16px}
+.cover footer {border-color:#675778;color:#d5cae2;font-size:14px;bottom:37px}
+.walk {display:grid;grid-template-columns:270px auto;gap:35px;align-items:start}
+figure img {display:block;width:100%;border:5px solid #201833;border-radius:25px}
+figcaption {text-align:center;font-size:14px;margin-top:11px;color:#696175}
+.walk>div {display:grid; gap:19px}
+.walk article+article {border-top:1.5px solid #d6ced4;padding-top:16px}
+.walk p {font-size:17px;line-height:1.5}
+.roster {border-top:2px solid var(--ink)}
+.roster article {display:flex;align-items:center; gap:18px;padding:7px 0;border-bottom:1.4px solid #d2cbd3}
+.roster img {width:100px}
+.roster h3 {margin:0 0 5px}
+.roster h3 span {font-size:17px; color:var(--purple);margin-left:8px}
+.roster p {font-size:16.3px}
+.roster b {display:block;font-size:15px;color:#574f69;margin-top:7px}
+.roster strong {margin-left:auto;font-size:20px;letter-spacing:-.015em;white-space:nowrap}
+.audio {display:flex;align-items:center;gap:23px}
+.audio img {width:69px}
+.venues>div {display:flex;gap:6.5px;margin-bottom:19px}
+.venues img {width:134px}
+table {width:100%; border-collapse:collapse; font-size:17px; text-align:right; font-variant-numeric:tabular-nums}
+th,td {padding:9px 12px;border-bottom:1px solid #d7cfce}
+th {background:var(--ink);color:white;font-size:15px;padding-top:10px;padding-bottom:10px}
+th:first-child,td:first-child {text-align:left;font-weight:800}
+.venues tbody tr:last-child {background:#ffe9a0}
+.venues td {padding-block:7px}
+.liveview {display:grid;grid-template-columns:174px 1fr;gap:28px;align-items:center;margin-top:22px}
+.liveview p {font-size:16.6px}
+.liveview h3 {font-size:21.5px}
+.liveview p+h3 {margin-top:17px}
+.liveview figure img {border-width:4px;border-radius:17px}
+.shop {text-align:left}
+.shop td {padding-block:6px}
+.shop img {display:inline-block;vertical-align:middle;width:45px;height:45px;object-fit:contain;margin-right:12px}
+.shop tbody tr td:nth-child(3) {font-weight:800;color:var(--purple)}
+.pair {display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:29px}
+.pair article {border-top:2px solid var(--ink);padding-top:17px}
+.pair p {margin-top:10px;line-height:1.52; font-size:17px}
+.timing {padding:18px 22px 20px;background:#f1e9ef}
+.timing h3 {margin-bottom:12px}
+.timing div {display:flex;align-items:center;gap:12px;margin-top:10px;font-size:16px}
+.timing div span {width:104px;font-weight:700}
+.timing div i {height:24px;background:var(--purple)}
+.timing div:nth-child(2) i {background:var(--red)}
+.timing div b {white-space:nowrap;font-variant-numeric:tabular-nums}
+.decisions {margin-top:30px}
+.decisions h3 {margin-bottom:12px}
+.decisions article {display:flex;border-top:1px solid #c6c1c7;align-items:start;gap:20px;padding:14px 0}
+.decisions p {font-size:17px}
+.decisions b {font-size:26px;line-height:1.08;color:var(--red)}
+.decisions+aside {margin-top:12px}
+@media print {body {background:white;font-family:"Pretendard Variable","Pretendard","Malgun Gothic",sans-serif}.page{margin:0}}

@@ -1,0 +1,120 @@
+{
+  "version": "0.2.0",
+  "minNativeVersionCode": 3,
+  "notes": "초기 OTA 패치 지원 버전",
+  "builtAt": "2026-12-17T06:22:42.940Z",
+  "files": {
+    "art/amp.png": {
+      "sha256": "0d447f09af5a7c9aed4bdf268e629c76723977a62fb98e3d044bce1778738ab8",
+      "size": 549011
+    },
+    "art/club.png": {
+      "sha256": "2972334a639245cb59403c901b0d84cbad3a719bc90c9ed711b53f5d8804e606",
+      "size": 920083
+    },
+    "art/coin.png": {
+      "sha256": "ff309dd6ce9ddbb9479636d13657335f42cff77061a47afcacd68456140c9479",
+      "size": 209040
+    },
+    "art/festival.png": {
+      "sha256": "c005233608bf82da764fb0c344551abfaae21548b090e9f434d9a83a5c690cfd",
+      "size": 962289
+    },
+    "art/guitar.png": {
+      "sha256": "d2579cd86c3c768c1dc59770c8ae60ae598e44cdaba2c541e14d25701cb158fa",
+      "size": 191252
+    },
+    "art/hall.png": {
+      "sha256": "91c9dcc4e4dfc954d6da70aaa51ec86cca156a485ae13b535104bfa357a7c07e",
+      "size": 1007037
+    },
+    "art/heart.png": {
+      "sha256": "e05b32743deb851ec9d6fedf4f86d76b9fbcab9dd469f3acce076b43c95df38c",
+      "size": 162332
+    },
+    "art/jin.png": {
+      "sha256": "4b597547085453a039754a7bf9364be151882102d04ca56da85dd346ed76bdf4",
+      "size": 600494
+    },
+    "art/mic.png": {
+      "sha256": "d9da8aa33386c3e5a5f4889e10e8a5ac00919741ac09005f866ae506e6811822",
+      "size": 163545
+    },
+    "art/mission.png": {
+      "sha256": "8239a31ad4ebbb84b33a2a85bb8cf6fb8ee54af6a5197879892155c892b6f163",
+      "size": 206734
+    },
+    "art/pedal.png": {
+      "sha256": "29cfbcf962848eba04a9779126a170629474b09faff67f1daf37f6f56dff5870",
+      "size": 210961
+    },
+    "art/phones.png": {
+      "sha256": "8610de1998aa210a9fdfb10628e5ee586a929e3dbc844e4bf9494241947a21c3",
+      "size": 234063
+    },
+    "art/pick.png": {
+      "sha256": "10c6bcce4e5146335f94fc4cb5609656d35406251cd3aa430c5bdde764e9a593",
+      "size": 160257
+    },
+    "art/room.png": {
+      "sha256": "1f2993a1190000606c559ea8904750541c24741de9d354b8b88fb9bf11b0fc04",
+      "size": 2682493
+    },
+    "art/ruby.png": {
+      "sha256": "2456ff0b14bc1111bb1fba6e1b0cbc532b014e875bfe0499ee51c99a8987bed8",
+      "size": 639271
+    },
+    "art/sion.png": {
+      "sha256": "f3ed5de8bdba692699b7200f6711a787e623d1e736b9765fc5e3a02b3995e7eb",
+      "size": 587923
+    },
+    "art/stadium.png": {
+      "sha256": "aa9264476f949e55515d1dd492fc0974d7aa16efc3375386b200b062aaa95d9c",
+      "size": 2826237
+    },
+    "art/street.png": {
+      "sha256": "6f5c562d3cbd0f95e5f19f048dcd5f7dcb60bb698a44f06a6ecc3d7120d44fa9",
+      "size": 1055057
+    },
+    "art/taeo.png": {
+      "sha256": "2b233f430efa1d36af7fa157dfd4b5667976561d70e3c3d2e298af87e7fbfb7e",
+      "size": 706231
+    },
+    "art/ticket.png": {
+      "sha256": "15a1b85c989ea8def2f954e7264a6eea4b30e1979b9a504a272afe660325cd3c",
+      "size": 192211
+    },
+    "art/yuna.png": {
+      "sha256": "67a0ff61fcf9996753ec2fcea9cc1cd415ece0be9dfb1ead78cab57840125255",
+      "size": 618120
+    },
+    "game.css": {
+      "sha256": "893650114e3991435e7232cebc5658fc1c908244657cef0a961c2abc19fe4091",
+      "size": 8896
+    },
+    "game.js": {
+      "sha256": "542dba14e417095d5cddfdbed01de6ff6939af51f5c5b67b537d876bd97af103",
+      "size": 16485
+    },
+    "index.html": {
+      "sha256": "3dafa0c99c583ebea81583f78cb04b9e18829c070a7fb0f1973c9614078a532e",
+      "size": 4264
+    },
+    "music.js": {
+      "sha256": "bab456521dc6cd80a54bc085fac5ec5262d106410fed1fa49cfa2cd72dbd4ca4",
+      "size": 13444
+    },
+    "patch.js": {
+      "sha256": "c5e7b50e12f85a2e6815febee5a5c3d672b9a9e891900ae6970cc3833e01c224",
+      "size": 9793
+    },
+    "rules.js": {
+      "sha256": "747743be3ac00b9a7d33ef3c5f669d83dbc84675fed5a1c34671fe2878173586",
+      "size": 5905
+    },
+    "sheets.css": {
+      "sha256": "73d41ef801ece63318b3b86a2771a959e4ba66967dcf45832c34fcf372c17699",
+      "size": 5906
+    }
+  }
+}

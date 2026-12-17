@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="72dp" android:height="72dp"
+    android:viewportWidth="72" android:viewportHeight="72">
+    <!-- Lower edge of the plectrum. -->
+    <path android:fillColor="#F2762A" android:pathData="M6,22 Q6,7 35,7 Q66,7 66,22 C66,36 48,67 36,67 C24,67 6,36 6,22 Z" />
+    <path android:fillColor="#FFD034" android:pathData="M6,20 Q6,5 36,5 Q66,5 66,20 C66,34 48,63 36,63 C24,63 6,34 6,20 Z" />
+    <path android:fillColor="#FFE779" android:pathData="M6,21 Q4,5 36,5 Q61,5 65,16 Q47,1 16,15 Q11,18 7,27 Z" />
+    <path android:fillColor="#FFAE22" android:pathData="M17,44 L59,24 Q53,48 36,60 Q27,58 17,44 Z" />
+    <path android:fillColor="#FFF4B0" android:pathData="M11,22 Q11,14 25,12 Q15,17 15,23 Q13,26 11,22 Z" />
+    <!-- Deliberately oversized zigzag for small launcher sizes. -->
+    <path android:fillColor="#FFF09C" android:pathData="M34,16 H51 L38,30 H54 L27,57 L33,39 H19 Z" />
+    <path android:fillColor="#161025" android:pathData="M33,14 H51 L38,28 H54 L26,55 L33,37 H18 Z" />
+</vector>
