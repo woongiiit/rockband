@@ -28,6 +28,14 @@
 
 첫 화면에서 **처음부터 다시하기**를 누르면 확인 창이 열린다. **예**를 선택하면 합주 기록을 포함한 게임 진행도가 초기화된다. **아니요** 또는 뒤로 가기를 누르면 기록이 유지된다.
 
+## 카카오 로그인과 밴드 랭킹
+
+홈 왼쪽 위의 **랭킹**에서 닉네임을 저장하고 내 밴드를 확인한다. 팬 수, 실력, 합주 총점으로 각각 상위 30팀 또는 내 주변을 볼 수 있다. 다른 팀을 누르면 두 밴드를 비교한다. 로그인과 등록은 선택 사항이다. 등록한 기록은 **기록 갱신**을 누르면 바뀐다.
+
+기본 배포는 서버 설정이 비어 있다. **랭킹 미리보기**는 내 기기와 예시 밴드만 사용한다. 실시간 서비스 연결에는 [카카오·Supabase 설정](Server/Setup.md)과 네이티브 버전 코드 4 APK가 필요하다. 기존 앱을 삭제하지 말고 업데이트 설치한다. 게임 진행도는 로그인과 별도로 이 기기에 저장한다. 게임 초기화는 공개 순위를 삭제하지 않는다.
+
+[기획서](Design/Ranking.md) · [데이터베이스 SQL](Server/ranking.sql)
+
 ## 공연장 입장 조건
 
 첫 무대부터 차례로 공연한다. 두 번째 무대부터는 바로 앞 무대를 한 번 이상 완료해야 한다. 재공연 때도 현재 멤버 수와 장비를 반영한 실력을 확인한다. 인원에는 주인공이 포함된다.
@@ -44,7 +52,7 @@
 
 APK를 최초 1회 설치한 뒤에는 앱을 다시 설치하지 않고 외부 HTTPS 주소에서 웹 리소스 변경분만 받아 바로 패치할 수 있다.
 
-1. **패치 번들 생성:** [Build-Patch.cmd](Build-Patch.cmd)를 실행하거나 `node Tools/build-patch.cjs --version 0.5.4 --notes "밸런스 조정"`을 실행하면 `Builds/Patch/`에 `manifest.json`과 웹 파일이 생성된다.
+1. **패치 번들 생성:** [Build-Patch.cmd](Build-Patch.cmd)를 실행하거나 `node Tools/build-patch.cjs --version 0.6.0 --notes "밸런스 조정"`을 실행하면 `Builds/Patch/`에 `manifest.json`과 웹 파일이 생성된다.
 2. **외부 HTTPS 배포:** `Builds/Patch/` 폴더 내용을 Vercel, GitHub Pages 등 정적 HTTPS 호스팅에 업로드한다.
 3. **앱에서 패치 확인**
    - 우측 상단 **설정 → 업데이트 확인**에서 수동으로 확인한다. 서버 주소는 APK 빌드 시 고정하며 앱에서 편집할 수 없다.
@@ -62,7 +70,7 @@ PC에서 [Update-Phone.cmd](Update-Phone.cmd)를 더블클릭한다. 처음에�
 
 ## 설치와 범위
 
-Android 8.0 이상과 최신 Android 시스템 WebView를 전제로 만든 로컬 테스트 APK다. 패키지 이름은 `kr.riff.onemore`다. 안드로이드 스마트폰에 APK를 옮겨 열면 설치를 진행할 수 있다. PC에서는 Web/index.html을 브라우저에서 직접 연다. 서버, 계정, 인터넷 연결 없이 동작한다. 기록은 앱 또는 브라우저에 따로 저장된다. 앱 삭제나 데이터 초기화 시 진행도도 삭제된다.
+Android 8.0 이상과 최신 Android 시스템 WebView를 전제로 만든 로컬 테스트 APK다. 패키지 이름은 `kr.riff.onemore`다. 안드로이드 스마트폰에 APK를 옮겨 열면 설치를 진행할 수 있다. PC에서는 Web/index.html을 브라우저에서 직접 연다. 기본 게임과 닉네임은 오프라인에서도 동작한다. 기록은 앱 또는 브라우저에 따로 저장된다. 앱 삭제나 데이터 초기화 시 진행도도 삭제된다.
 
 6명의 멤버와 각 2프레임 연주 모션, 공연장 5곳, 공용 장비 4종, 개인 장비 60종, 미션 14개가 있다. 곡은 ‘골목길’과 팬 1,000명에 열리는 ‘막차’ 두 곡으로, Web Audio로 합성한다. 저장 기록은 기기에 보관한다.
 
@@ -72,6 +80,7 @@ Windows PowerShell에서 이 폴더(`games/RockBand`)를 기준으로 실행한�
 
 - `node --test Tests/economy.cjs`로 성장, 보상, 저장값 복구와 네 가지 플레이 경로를 검사한다.
 - `node --test Tests/update-phone.cjs`로 실제 폰에 연결하지 않고 기기 선택, 페어링과 업데이트 명령, 설치 실패 처리를 모의 테스트한다.
+- `npm.cmd install --prefix .build/pgtest --ignore-scripts --no-audit --no-fund @electric-sql/pglite@0.3.14`를 최초 1회 실행한다. `node Tests/ranking-db.cjs`와 `node Tests/ranking.cjs`로 로컬 PostgreSQL 권한, 순위 및 모바일 화면을 검사한다. 카카오 로그인 응답은 모의 처리한다.
 - `node Tests/play.cjs`로 모바일 터치, 첫 영입, 첫 구매, 설정, 오프라인 보상, 저장 복원과 초기화를 확인한다.
 - `node Tests/rhythm.cjs`로 두 곡과 여섯 파트의 판정, 일시정지, 보상과 최고 기록을 검사한다.
 - `node Tests/touch.cjs`로 연타, 동시 입력, 길게 누르기와 터치 취소를 검사한다.

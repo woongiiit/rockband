@@ -80,6 +80,7 @@
       ? [...new Set(src.collection[i].filter(j => Number.isInteger(j) && row[j]))] : []);
     const equipped = collection.map((owned,i) => owned.includes(src.equipped?.[i]) ? src.equipped[i] : -1);
     return {
+      nickname: typeof src.nickname === 'string' && /^[가-힣A-Za-z0-9]{2,10}$/.test(src.nickname) ? src.nickname : '',
       xp: Number.isFinite(src.xp) ? Math.min(Number.MAX_SAFE_INTEGER, Math.max(0, src.xp)) : 0,
       gold: integer(src.gold), members: count, collection, equipped,
       rhythmBest: songs.map((_,k) => members.map((_,i) => integer(src.rhythmBest?.[k]?.[i],100))),

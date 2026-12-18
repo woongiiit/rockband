@@ -53,12 +53,16 @@
     practiceSave = 0;
     // An interrupted show resumes from its remaining on-screen time. Offline time only adds XP.
     const record = { s, at:pausedAt ?? Date.now(), muted, numbers, live };
-    try { localStorage.setItem(storage, JSON.stringify(record)); }
+    try {
+      localStorage.setItem(storage, JSON.stringify(record));
+      storageError = false;
+    }
     catch {
       if (!storageError) toast('기기에 저장할 수 없어요. 저장 공간을 확인해 주세요.', 4500);
       storageError = true;
     }
     lastSave = performance.now();
+    return !storageError;
   }
   function offline(at) {
     if (!Number.isFinite(at)) return;
@@ -163,6 +167,7 @@
     $('gold').parentNode.classList.toggle('compact', short(s.gold).length+short(t.fans).length>4);
     setScene();
     $('home').hidden = !!live;
+    $('rankingBtn').hidden = !!live;
     $('live').hidden = !live;
     $('rate').hidden = !!live;
     $('tempo').hidden = !live;
@@ -189,7 +194,7 @@
         band:R.members[s.members]?.cost <= s.gold, gear:act === 'gear',
         training: [0,2].some(i => R.cost(s,i) <= s.gold) };
       for (const b of document.querySelectorAll('nav button')) b.classList.toggle('dot', !!dots[b.dataset.act]);
-      if (currentLevel && t.level > currentLevel && !rhythm.active() && !panel && !pausedAt && combo < 3) toast(`Lv. ${t.level}   ·   실력 ${fmt(t.power)}`, 1250);
+      if (currentLevel && t.level > currentLevel && !rhythm.active() && !$('ranking').open && !panel && !pausedAt && combo < 3) toast(`Lv. ${t.level}   ·   실력 ${fmt(t.power)}`, 1250);
     }
     if (panel && currentLevel !== t.level && ['stages','missions'].includes(panel)) fillSheet(true);
     currentLevel = t.level;
@@ -453,7 +458,9 @@
     save();
     paint();
   });
+  const ranking = window.createRanking(s,players,save);
   window.bandBack = () => {
+    if ($('ranking').open) return ranking.back();
     if (resetDialog.open) {
       resetDialog.close();
       return true;
@@ -463,7 +470,7 @@
     closeSheet();
     return true;
   };
-  window.addEventListener('keydown', e => { if (e.key === 'Escape') window.bandBack(); });
+  window.addEventListener('keydown', e => { if (e.key === 'Escape' && window.bandBack()) e.preventDefault(); });
   function transact(act,i) {
     let text = '';
     if (act === 'hire' && s.members===i && R.hire(s)) {
@@ -492,7 +499,7 @@
     for (const id of holds.keys()) releaseFinger(id);
   }
   function canPractice() {
-    return !live && !panel && !rhythm.active() && pausedAt === null && !document.hidden &&
+    return !live && !panel && !rhythm.active() && !$('ranking').open && pausedAt === null && !document.hidden &&
       $('titleScreen').hidden && $('splash').hidden && $('patchCover').hidden;
   }
   function practiceArea(target) {
@@ -527,6 +534,7 @@
   window.addEventListener('bandpatchopen',() => {
     stopHold();
     if (resetDialog.open) resetDialog.close();
+    if ($('ranking').open) $('ranking').close();
   });
   document.addEventListener('click',e => {
     if (resetting || pausedAt!==null || rhythm.active() || e.target.closest('#patchCover,#patchBtn,#rhythm')) return;
@@ -570,6 +578,11 @@
         return;
       }
       location.reload();
+    } else if (act === 'ranking' && !live && !panel) {
+      stopHold();
+      resetCombo();
+      save();
+      ranking.open();
     } else if (act === 'rhythm' && !live && !panel) {
       stopHold();
       resetCombo();
@@ -695,6 +708,7 @@
     const t = R.stats(s);
     const tier = visualTier();
     const hasProgress = s.xp > 0 || s.gold > 0 || s.members > 1 || s.shows.some(Boolean) || s.gear.some(Boolean);
+    if (s.nickname) $('resetWarning').textContent = '이 기기의 닉네임과 진행 기록이 삭제됩니다. 공개한 랭킹 기록은 유지됩니다.';
     $('titleBg').src = png(tier <= 1 ? 'oneroom' : s.shows[4] ? 'stadium' : 'room');
     const previewMembers = players.slice(0, Math.min(s.members, 3));
     $('titleCast').innerHTML = previewMembers.map(id => `<img src="${png(id)}" alt="">`).join('');

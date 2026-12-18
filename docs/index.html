@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="game.css">
   <link rel="stylesheet" href="sheets.css">
   <link rel="stylesheet" href="rhythm.css">
+  <link rel="stylesheet" href="ranking.css">
 </head>
 <body>
 <main id="game" data-tier="0">
@@ -29,6 +30,9 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2h4l.7 2.6 1.8 1 2.6-.7 2 3.5-1.9 1.9v3.4l1.9 1.9-2 3.5-2.6-.7-1.8 1L14 22h-4l-.7-2.6-1.8-1-2.6.7-2-3.5 1.9-1.9v-3.4L2.9 8.4l2-3.5 2.6.7 1.8-1Z"/><circle cx="12" cy="12" r="3.2"/></svg>
       </button>
     </header>
+    <button id="rankingBtn" data-act="ranking" aria-haspopup="dialog">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v6a5 5 0 0 1-10 0zM7 5H3v2q0 5 5 5m9-7h4v2q0 5-5 5m-4 2v5m-5 2h10"/></svg>랭킹
+    </button>
     <div class="caption"><i class="equalizer"><i></i><i></i><i></i><i></i><i></i></i>
       <strong id="location">월세 35만 원 원룸</strong><span id="rate">터치 <b id="tap">+4 XP</b></span><span id="tempo" hidden>120 BPM</span>
     </div>
@@ -87,7 +91,7 @@
         <button class="big title-start" id="enterGame" data-act="enter">시작하기</button>
         <div class="title-sub">
           <button class="title-link" id="resetGame" data-act="reset" aria-haspopup="dialog" aria-controls="resetDialog" hidden>처음부터 다시하기</button>
-          <span class="title-ver" id="titleVer">v0.5.4</span>
+          <span class="title-ver" id="titleVer">v0.6.0</span>
         </div>
       </div>
     </div>
@@ -100,6 +104,7 @@
       <button class="action" data-act="resetConfirm">예</button>
     </div>
   </dialog>
+  <dialog id="ranking" aria-labelledby="rankingTitle"></dialog>
   <div id="splash" data-act="skipSplash" role="presentation" hidden>
     <img id="splashImg" alt="" src="art/studio-logo.png">
     <span class="splash-sub" id="splashSub">뚝앤딱스 컴퍼니</span>
@@ -118,6 +123,7 @@
 <script src="rules.js"></script>
 <script src="music.js"></script>
 <script src="rhythm.js"></script>
+<script src="ranking.js"></script>
 <script src="game.js"></script>
 <script src="patch.js"></script>
 </body>

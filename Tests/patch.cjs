@@ -14,6 +14,17 @@ const exe = process.env.CHROME_PATH || join(
 );
 const webUrl = pathToFileURL(join(__dirname, '../Web/index.html')).href;
 
+test('only public account configuration may ship in a patch', () => {
+  const {validAccountConfig}=require('../Tools/build-patch.cjs');
+  const url='https://abcdefghijklmnopqrst.supabase.co';
+  const publishableKey='sb_publishable_abcdefghijklmnopqrst';
+  assert.ok(validAccountConfig({url,publishableKey}));
+  assert.ok(validAccountConfig({url:'',publishableKey:''}));
+  assert.ok(!validAccountConfig({url,publishableKey,secret:'secret'}));
+  assert.ok(!validAccountConfig({url,publishableKey:'sb_secret_abcdefghijklmnopqrst'}));
+  assert.ok(!validAccountConfig({url:url+'.example.com',publishableKey}));
+});
+
 test('build-patch generates valid SHA-256 manifest and differential diff', () => {
   const dir = mkdtempSync(join(tmpdir(), 'rockband-patch-'));
   try {
@@ -24,7 +35,7 @@ test('build-patch generates valid SHA-256 manifest and differential diff', () =>
     });
     assert.equal(manifest.version, '0.2.1');
     assert.equal(manifest.notes, '밸런스 조정');
-    assert.ok(manifest.minNativeVersionCode >= 3);
+    assert.equal(manifest.minNativeVersionCode,3);
     assert.ok(existsSync(manifestPath));
     assert.ok(manifest.files['index.html']);
     assert.ok(manifest.files['patch.js']);

@@ -1,9 +1,13 @@
 {
-  "version": "0.5.4",
+  "version": "0.6.0",
   "minNativeVersionCode": 3,
-  "notes": "처음부터 다시하기를 누르면 예, 아니요로 선택할 수 있는 확인 창이 열립니다.",
-  "builtAt": "2026-12-18T01:48:46.896Z",
+  "notes": "홈에 랭킹을 추가했습니다. 닉네임을 설정하고 내 기록과 예시 밴드를 비교해 보세요. 온라인 랭킹은 준비 중입니다.",
+  "builtAt": "2026-12-18T02:06:12.319Z",
   "files": {
+    "account.json": {
+      "sha256": "a670497b46734991c580191477de3fa97c0745af08f2d4d850a37f26c29fa5ba",
+      "size": 31
+    },
     "art/amp.png": {
       "sha256": "c348588934123a1aaeef531b5951c6b7eb6efe97c5e04262f8f8a852b4a3d8c9",
       "size": 82004
@@ -157,12 +161,12 @@
       "size": 22199
     },
     "game.js": {
-      "sha256": "916c8593374a5e989214e6b74f88a69407055458145adc3e9d5f4a7123c3c167",
-      "size": 32055
+      "sha256": "f91d8cdf5c5a310a418d977b46fd80e1ba9e3d25a02821c0f6d60e9167c938af",
+      "size": 32666
     },
     "index.html": {
-      "sha256": "e2d5fe7862d85f6ad09579bbda9c485a98c5afc8a338c2738f0989ae52a83c5c",
-      "size": 6788
+      "sha256": "3f8c94140f0e91f66e66ad9e50efca02905cf55134a7abf03ae3c5926f227b5b",
+      "size": 7164
     },
     "music.js": {
       "sha256": "e9fcd7f6108abe60c3b6fd4f1014de482b47433d7934e04a2244e69a926a364a",
@@ -171,6 +175,14 @@
     "patch.js": {
       "sha256": "1bc1c51487d33a857f45a3886f6e58719f9b6a61955156461645681079dfc6b0",
       "size": 8312
+    },
+    "ranking.css": {
+      "sha256": "7c27fcc9df22aed58457633d46565bf30e8ce35ff2044ae7d87a29c5dd519a8f",
+      "size": 4735
+    },
+    "ranking.js": {
+      "sha256": "c120983bc1312926a317fc33e94e0f2176555381e6c1eb1f317962356a00f4de",
+      "size": 11968
     },
     "rhythm.css": {
       "sha256": "ecdb9df89bdcdc56e5c89edae09c7d1750e7935331f1ca30f615867b94bdf13e",
@@ -181,8 +193,8 @@
       "size": 12759
     },
     "rules.js": {
-      "sha256": "ec08afa84d9c3a2bbb4ff883edc855be3be5befc88c3c8744b91946905c33bcd",
-      "size": 9111
+      "sha256": "bfd690376ca47cdaf40cf56fd612eee87e41acdc49d37d1b93e07d3c18a670f3",
+      "size": 9232
     },
     "sheets.css": {
       "sha256": "e78db8c9a37202a0ef0cd1e0b3a518cfddf040fbb88720951753dd1b234a8083",

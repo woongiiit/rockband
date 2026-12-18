@@ -1,6 +1,7 @@
 package kr.riff.onemore;
 
 import android.app.Activity;
+import android.content.Intent;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
@@ -27,6 +28,7 @@ public final class BandActivity extends Activity {
     private WebView game;
     private FrameLayout frame;
     private PatchManager patchManager;
+    private BandAccount account;
 
     @SuppressWarnings("deprecation")
     @Override protected void onCreate(Bundle state) {
@@ -46,6 +48,12 @@ public final class BandActivity extends Activity {
         settings.setCacheMode(WebSettings.LOAD_NO_CACHE);
         game.setWebViewClient(new GameAssets(patchManager));
         game.addJavascriptInterface(new PatchBridge(), "BandUpdater");
+        account = new BandAccount(this, patchManager, payload -> runOnUiThread(() -> {
+            if (!isDestroyed()) game.evaluateJavascript(
+                "window.dispatchEvent(new CustomEvent('bandaccount',{detail:" + payload + "}))", null);
+        }));
+        game.addJavascriptInterface(account, "BandAccount");
+        account.receive(getIntent());
 
         // Lay out the entire viewport inside the safe area. WebView padding alone
         // does not reliably move fixed-position CSS on cutout displays.
@@ -65,6 +73,11 @@ public final class BandActivity extends Activity {
                     OnBackInvokedDispatcher.PRIORITY_DEFAULT, this::gameBack);
         }
         game.loadUrl("https://" + HOST + "/index.html");
+    }
+
+    @Override protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        account.receive(intent);
     }
 
     @SuppressWarnings("deprecation")
@@ -116,6 +129,7 @@ public final class BandActivity extends Activity {
     }
 
     @Override protected void onDestroy() {
+        account.shutdown();
         if (patchManager != null) patchManager.shutdown();
         frame.removeView(game);
         game.destroy();

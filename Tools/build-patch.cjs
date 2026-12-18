@@ -41,6 +41,10 @@ function buildManifest({ webDir = DEFAULT_WEB, version, minNativeVersionCode, no
   const native = readNativeMeta();
   const files = {};
   for (const { rel, full } of collectFiles(webDir)) {
+    if (rel === 'account.json') {
+      const cfg = JSON.parse(readFileSync(full,'utf8'));
+      if (!validAccountConfig(cfg)) throw Error('account.json accepts only a Supabase URL and sb_publishable_ key');
+    }
     files[rel] = {
       sha256: sha256File(full),
       size: statSync(full).size,
@@ -48,7 +52,8 @@ function buildManifest({ webDir = DEFAULT_WEB, version, minNativeVersionCode, no
   }
   return {
     version: version || native.versionName,
-    minNativeVersionCode: Number.isInteger(minNativeVersionCode) ? minNativeVersionCode : native.versionCode,
+    // Shell 3 still plays offline. Only the optional account bridge needs shell 4.
+    minNativeVersionCode: Number.isInteger(minNativeVersionCode) ? minNativeVersionCode : 3,
     notes,
     builtAt: new Date().toISOString(),
     files,
@@ -118,4 +123,11 @@ if (require.main === module) {
   }
 }
 
-module.exports = { buildManifest, diffManifests, readNativeMeta, writePatchBundle };
+function validAccountConfig(cfg) {
+  return cfg && Object.keys(cfg).sort().join(',')==='publishableKey,url' &&
+    typeof cfg.url==='string' && typeof cfg.publishableKey==='string' &&
+    ((!cfg.url && !cfg.publishableKey) ||
+      (/^https:\/\/[a-z0-9]{20}\.supabase\.co$/.test(cfg.url) &&
+       /^sb_publishable_[A-Za-z0-9_-]{16,150}$/.test(cfg.publishableKey)));
+}
+module.exports = { buildManifest, diffManifests, readNativeMeta, writePatchBundle, validAccountConfig };
