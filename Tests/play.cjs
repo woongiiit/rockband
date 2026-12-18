@@ -167,8 +167,31 @@ async function play(browser) {
   await page.tap('#splash');
   await tap('reset');
   assert.equal((await read()).s.members,2);
-  assert.match(await page.innerText('#resetGame'),/한 번 더/);
-  await Promise.all([page.waitForEvent('load'),tap('reset')]);
+  const dialog = page.getByRole('dialog',{name:'정말 초기화할까요?'});
+  assert.ok(await dialog.isVisible());
+  assert.equal(await page.innerText('#resetGame'),'처음부터 다시하기');
+  assert.deepEqual(await dialog.locator('button').allTextContents(),['아니요','예']);
+  assert.equal(await page.evaluate(()=>document.activeElement.dataset.act),'resetCancel');
+  await page.screenshot({path:join(__dirname,'../.build/shots/reset-dialog.png'),animations:'disabled'});
+  // Tapping the old reset link's location again must not confirm.
+  const link = await page.locator('#resetGame').boundingBox();
+  await page.touchscreen.tap(link.x+link.width/2,link.y+link.height/2);
+  assert.ok(await dialog.isVisible());
+  await tap('resetCancel');
+  assert.ok(await dialog.isHidden());
+  assert.equal((await read()).s.members,2);
+  assert.equal(await page.innerText('#enterGame'),'이어하기');
+  await tap('reset');
+  assert.equal(await page.evaluate(()=>window.bandBack()),true);
+  assert.ok(await dialog.isHidden());
+  await tap('reset');
+  await page.evaluate(()=>window.dispatchEvent(new Event('bandpatchopen')));
+  assert.ok(await dialog.isHidden());
+  assert.equal((await read()).s.members,2);
+  await page.setViewportSize({width:320,height:560});
+  await tap('reset');
+  await page.screenshot({path:join(__dirname,'../.build/shots/reset-dialog320.png'),animations:'disabled'});
+  await Promise.all([page.waitForEvent('load'),tap('resetConfirm')]);
   const fresh = await read();
   assert.deepEqual({...fresh.s,xp:0},R.create());
   assert.ok(fresh.s.xp < 20);
@@ -180,7 +203,7 @@ async function play(browser) {
   assert.equal((await read()).s.members,1);
   assert.equal((await read()).s.gold,0);
   assert.deepEqual(errors,[]);
-  console.log('PASS two-step title reset survives pagehide and a second reload');
+  console.log('PASS reset dialog, cancel, back, patch interruption, confirmation and second reload');
 }
 
 (async () => {

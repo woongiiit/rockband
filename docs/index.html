@@ -86,12 +86,20 @@
         <p class="title-summary" id="titleSummary"></p>
         <button class="big title-start" id="enterGame" data-act="enter">시작하기</button>
         <div class="title-sub">
-          <button class="title-link" id="resetGame" data-act="reset" hidden>처음부터 다시하기</button>
-          <span class="title-ver" id="titleVer">v0.5.3</span>
+          <button class="title-link" id="resetGame" data-act="reset" aria-haspopup="dialog" aria-controls="resetDialog" hidden>처음부터 다시하기</button>
+          <span class="title-ver" id="titleVer">v0.5.4</span>
         </div>
       </div>
     </div>
   </div>
+  <dialog id="resetDialog" aria-labelledby="resetTitle" aria-describedby="resetWarning">
+    <h2 id="resetTitle">정말 초기화할까요?</h2>
+    <p id="resetWarning">모든 진행 기록이 삭제됩니다.</p>
+    <div>
+      <button class="action alt" data-act="resetCancel" autofocus>아니요</button>
+      <button class="action" data-act="resetConfirm">예</button>
+    </div>
+  </dialog>
   <div id="splash" data-act="skipSplash" role="presentation" hidden>
     <img id="splashImg" alt="" src="art/studio-logo.png">
     <span class="splash-sub" id="splashSub">뚝앤딱스 컴퍼니</span>

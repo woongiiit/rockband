@@ -1,8 +1,8 @@
 {
-  "version": "0.5.3",
+  "version": "0.5.4",
   "minNativeVersionCode": 3,
-  "notes": "리듬 합주를 추가했습니다. 공연장별 입장 조건을 표시하고 처음부터 다시하기 오류를 수정했습니다.",
-  "builtAt": "2026-12-18T00:27:54.349Z",
+  "notes": "처음부터 다시하기를 누르면 예, 아니요로 선택할 수 있는 확인 창이 열립니다.",
+  "builtAt": "2026-12-18T01:48:46.896Z",
   "files": {
     "art/amp.png": {
       "sha256": "c348588934123a1aaeef531b5951c6b7eb6efe97c5e04262f8f8a852b4a3d8c9",
@@ -153,16 +153,16 @@
       "size": 190211
     },
     "game.css": {
-      "sha256": "618367f2b80537421684eb82a40887fc11a4df47e6fa6d2316b7e0e7ad3f5503",
-      "size": 21646
+      "sha256": "07b620b4ead0d07e18b9a0139f45e62763f4196508ebc703dabafa54cf8398f6",
+      "size": 22199
     },
     "game.js": {
-      "sha256": "c47521c4ad5b614b2b9dcd4ec294efd4041bc914b7806b600f85dc42744d3655",
-      "size": 31977
+      "sha256": "916c8593374a5e989214e6b74f88a69407055458145adc3e9d5f4a7123c3c167",
+      "size": 32055
     },
     "index.html": {
-      "sha256": "1a939bdb22fd19505556c38855bce4bffa2dd58968430357cc9235d7bd6367d1",
-      "size": 6338
+      "sha256": "e2d5fe7862d85f6ad09579bbda9c485a98c5afc8a338c2738f0989ae52a83c5c",
+      "size": 6788
     },
     "music.js": {
       "sha256": "e9fcd7f6108abe60c3b6fd4f1014de482b47433d7934e04a2244e69a926a364a",

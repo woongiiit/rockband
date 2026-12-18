@@ -20,7 +20,8 @@
   let last = performance.now(), lastSave = last, pausedAt = null;
   let live = null, panel = '', result = null, toastTimer, storageError = false;
   let currentLevel = 0, currentScene = '', currentGoal = '', currentProps = '';
-  let backgrounded = false, resetArmed = false, resetting = false;
+  let backgrounded = false, resetting = false;
+  const resetDialog = $('resetDialog');
   let splashTimers = [];
 
   const homeNames = [
@@ -453,6 +454,10 @@
     paint();
   });
   window.bandBack = () => {
+    if (resetDialog.open) {
+      resetDialog.close();
+      return true;
+    }
     if (rhythm.active()) return rhythm.back();
     if (!panel) return false;
     closeSheet();
@@ -519,7 +524,10 @@
     stopHold();
     if (practiceSave) save();
   });
-  window.addEventListener('bandpatchopen',stopHold);
+  window.addEventListener('bandpatchopen',() => {
+    stopHold();
+    if (resetDialog.open) resetDialog.close();
+  });
   document.addEventListener('click',e => {
     if (resetting || pausedAt!==null || rhythm.active() || e.target.closest('#patchCover,#patchBtn,#rhythm')) return;
     if (e.target === $('cover')) return closeSheet();
@@ -547,21 +555,17 @@
         setTimeout(() => { ts.hidden = true; ts.classList.remove('leaving'); }, 210);
       }
     } else if (act === 'reset') {
-      const btn = $('resetGame');
-      if (!resetArmed) {
-        resetArmed = true;
-        btn.textContent = '정말 초기화할까요? 한 번 더 터치';
-        btn.classList.add('confirm');
-        return;
-      }
+      if (!$('titleScreen').hidden && !$('resetGame').hidden) resetDialog.showModal();
+    } else if (act === 'resetCancel') {
+      resetDialog.close();
+    } else if (act === 'resetConfirm' && resetDialog.open) {
       resetting = true;
       try {
         sessionStorage.removeItem('rb-entered');
         localStorage.removeItem(storage);
       } catch {
-        resetting = resetArmed = false;
-        btn.textContent = '처음부터 다시하기';
-        btn.classList.remove('confirm');
+        resetting = false;
+        resetDialog.close();
         toast('초기화하지 못했습니다. 다시 시도해 주세요.',3000);
         return;
       }
