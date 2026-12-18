@@ -8,6 +8,7 @@
   <link rel="icon" href="art/pick.png">
   <link rel="stylesheet" href="game.css">
   <link rel="stylesheet" href="sheets.css">
+  <link rel="stylesheet" href="rhythm.css">
 </head>
 <body>
 <main id="game" data-tier="0">
@@ -41,6 +42,7 @@
         <button data-act="band"><img src="art/na.png" alt="">멤버</button>
         <button data-act="training"><img src="art/phones.png" alt="">연습 강화</button>
         <button data-act="gear"><img src="art/pedal.png" alt="">장비</button>
+        <button data-act="rhythm"><img src="art/drums.png" alt="">합주</button>
         <button data-act="stages"><img src="art/ticket.png" alt="">공연</button>
         <button data-act="missions"><img src="art/mission.png" alt="">미션</button>
       </nav>
@@ -71,6 +73,7 @@
       </div>
     </aside>
   </div>
+  <section id="rhythm" role="dialog" aria-modal="true" aria-label="리듬 합주" hidden></section>
   <div id="titleScreen" role="dialog" aria-modal="true" aria-labelledby="titleLogoImg" hidden>
     <img id="titleBg" alt="" src="art/oneroom.png">
     <div class="title-shade" aria-hidden="true"></div>
@@ -84,7 +87,7 @@
         <button class="big title-start" id="enterGame" data-act="enter">시작하기</button>
         <div class="title-sub">
           <button class="title-link" id="resetGame" data-act="reset" hidden>처음부터 다시하기</button>
-          <span class="title-ver" id="titleVer">v0.5.2</span>
+          <span class="title-ver" id="titleVer">v0.5.3</span>
         </div>
       </div>
     </div>
@@ -106,6 +109,7 @@
 </main>
 <script src="rules.js"></script>
 <script src="music.js"></script>
+<script src="rhythm.js"></script>
 <script src="game.js"></script>
 <script src="patch.js"></script>
 </body>

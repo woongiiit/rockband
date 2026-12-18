@@ -1,8 +1,8 @@
 {
-  "version": "0.5.2",
+  "version": "0.5.3",
   "minNativeVersionCode": 3,
-  "notes": "연습 버튼을 없앴습니다. 홈 화면을 터치하는 즉시 XP가 오릅니다. 여러 손가락으로 동시에 누르거나 길게 눌러도 됩니다.",
-  "builtAt": "2026-12-17T23:58:12.420Z",
+  "notes": "리듬 합주를 추가했습니다. 공연장별 입장 조건을 표시하고 처음부터 다시하기 오류를 수정했습니다.",
+  "builtAt": "2026-12-18T00:27:54.349Z",
   "files": {
     "art/amp.png": {
       "sha256": "c348588934123a1aaeef531b5951c6b7eb6efe97c5e04262f8f8a852b4a3d8c9",
@@ -157,28 +157,36 @@
       "size": 21646
     },
     "game.js": {
-      "sha256": "f65b8b3560e01cece0cf766cb879efd4a8862df52aaedffb900da350744d07ec",
-      "size": 30537
+      "sha256": "c47521c4ad5b614b2b9dcd4ec294efd4041bc914b7806b600f85dc42744d3655",
+      "size": 31977
     },
     "index.html": {
-      "sha256": "24910440dcdfcc69a242d310747fa9248032016f6f57b8a3e59eab0cb61e9ee0",
-      "size": 6078
+      "sha256": "1a939bdb22fd19505556c38855bce4bffa2dd58968430357cc9235d7bd6367d1",
+      "size": 6338
     },
     "music.js": {
-      "sha256": "57162f55e64dd6540dce385330b73727597f211f6a91ca8282d58226761fbfe2",
-      "size": 16392
+      "sha256": "e9fcd7f6108abe60c3b6fd4f1014de482b47433d7934e04a2244e69a926a364a",
+      "size": 18730
     },
     "patch.js": {
       "sha256": "1bc1c51487d33a857f45a3886f6e58719f9b6a61955156461645681079dfc6b0",
       "size": 8312
     },
+    "rhythm.css": {
+      "sha256": "ecdb9df89bdcdc56e5c89edae09c7d1750e7935331f1ca30f615867b94bdf13e",
+      "size": 6784
+    },
+    "rhythm.js": {
+      "sha256": "ab288c2c550ef575aea6aad5f470d134ebb958e2a64799d31e3c019e566d4e19",
+      "size": 12759
+    },
     "rules.js": {
-      "sha256": "d5084c879accd314b9237609f429dddb312ebf8a74dad36f18d4ec86442b6cbc",
-      "size": 8680
+      "sha256": "ec08afa84d9c3a2bbb4ff883edc855be3be5befc88c3c8744b91946905c33bcd",
+      "size": 9111
     },
     "sheets.css": {
-      "sha256": "6ec580e37a738d75ffbfb29a2195aaf6e7fbddc69a46b6608ecae4467123dafe",
-      "size": 9051
+      "sha256": "e78db8c9a37202a0ef0cd1e0b3a518cfddf040fbb88720951753dd1b234a8083",
+      "size": 9827
     }
   }
 }

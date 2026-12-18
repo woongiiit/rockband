@@ -76,6 +76,49 @@ test('Shows require the preceding venue, enough members and enough power', () =>
   assert.equal(R.stats(rich).fans, 5 + 25 + 120 * 4);
 });
 
+test('Every stage checks the previous clear, minimum lineup and power independently', () => {
+  const minLevels = [2,6,17,36,64];
+  const xpAt = lv => 5 * (lv - 1) * (lv + 2);
+  for (const [i,v] of R.venues.entries()) {
+    const shows = R.venues.map((_,j) => Number(j < i));
+    const s = R.create({members:v.members,shows,xp:xpAt(minLevels[i])-1});
+    assert.deepEqual(R.stageRequirements(s,i),{previous:true,lineup:true,skill:false,ready:false});
+    assert.equal(R.finish(s,i,12),0);
+    assert.equal(s.gold,0);
+    s.xp++;
+    assert.ok(R.canPlay(s,i));
+    if (i) {
+      const short = R.create({members:v.members-1,shows,xp:100000});
+      assert.deepEqual(R.stageRequirements(short,i),{previous:true,lineup:false,skill:true,ready:false});
+      assert.equal(R.finish(short,i,12),0);
+      s.shows[i-1]=0;
+      assert.deepEqual(R.stageRequirements(s,i),{previous:false,lineup:true,skill:true,ready:false});
+      assert.equal(R.finish(s,i,12),0);
+      s.shows[i-1]=1;
+    }
+    assert.equal(R.finish(s,i),v.gold);
+  }
+  const domestic = R.create({members:5,xp:5*29*32,shows:[1,1,1]});
+  assert.equal(R.stats(domestic).power,445);
+  assert.ok(R.canPlay(domestic,3));
+});
+
+test('A previous clear does not bypass a lower skill after switching gear', () => {
+  const s = R.create({members:6,xp:5*62*65,shows:[1,1,1,1],gold:5000});
+  assert.equal(R.stats(s).power,850);
+  assert.ok(R.equip(s,1,1));
+  assert.equal(R.stats(s).power,866);
+  assert.equal(R.finish(s,4),8800);
+  assert.ok(R.equip(s,1,5));
+  const snapshot = R.create(s);
+  assert.equal(R.canPlay(s,4),false);
+  assert.equal(R.finish(s,4,12),0);
+  assert.deepEqual(s,snapshot);
+  assert.ok(R.equip(s,1,1));
+  assert.ok(R.canPlay(s,4));
+});
+
+
 test('Equipment costs, bonuses and limits agree with the shop', () => {
   const s = R.create({ members: 6, gold: 200000 });
   for (let i = 0; i < R.gear.length; i++) {

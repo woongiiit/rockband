@@ -201,16 +201,18 @@
     channel.gain.linearRampToValueAtTime(0, at + duration);
     source.start(at);
     source.stop(at + duration);
+    return source;
   }
 
   function schedule(index, t) {
     const bar = Math.floor(index / 16), beat = index % 16;
+    const solo = session?.role;
     const [name, root, riff, line] = score[bar];
     const notes = chords[name], chorus = bar >= 8, fill = bar % 4 === 3;
     const guitar = (pitch, at, length, level) => {
       const upper = pitch >= 55;
       const id = upper ? 'high' : 'low', shift = pitch - (upper ? 64 : 45);
-      play(id, at, length, level, shift, amp, .067);
+      play(id, at, length, solo===0 || solo===4 ? level*.48 : level, shift, amp, .067);
       if (live) play(id, at + .017, length, level*.44, shift - .085, amp, .075);
     };
     function stroke(first, count, length, level) {
@@ -230,7 +232,7 @@
       if (beat === 6) stroke(1, 4, .3, .34);
       if (beat === 8) stroke(0, 3, .23, .35);
       if (beat === 10) stroke(chorus ? 0 : 1, chorus ? 5 : 3, .29, .31);
-      if (beat === 12 || beat === 14 || beat === 15) {
+      if (solo !== 0 && (beat === 12 || beat === 14 || beat === 15)) {
         if (chorus && beat === 12) stroke(0, 3, .38, .32);
         guitar(riff[beat === 12 ? 0 : beat-13], t, beat === 12 ? .31 : .165, .43);
       }
@@ -250,13 +252,13 @@
         }
       }
     }
-    if (members >= 2) {
+    if (members >= 2 && solo !== 1) {
       if ([0, 2, 3, 6, 8, 10, 12, 14].includes(beat)) {
         const bass = root + (beat === 10 ? 7 : beat === 14 ? 12 : 0);
         play('bass', t, beat === 2 ? .1 : beat === 3 ? .32 : .23, beat === 2 ? .14 : .21, bass-33);
       }
     }
-    if (members >= 3) {
+    if (members >= 3 && solo !== 2) {
       if ([0, 6, 8, 10].includes(beat) || (bar % 2 && beat === 3)) play('kick', t, .36, .41);
       if (beat === 4 || beat === 12) play('snare', t + .008, .32, .51);
       if (fill && beat >= 14) play('snare', t, .2, beat === 14 ? .26 : .36, -2);
@@ -266,21 +268,21 @@
         play('cymbal', t, open ? .24 : .074, beat % 4 ? .115 : .078, 0, mix, .08);
       }
     }
-    if (members >= 4) {
+    if (members >= 4 && solo !== 3) {
       for (const [start, note, length] of line) {
         if (start !== beat) continue;
         const high = note >= 66;
         play(high ? 'oh' : 'ah', t + .012, length*stepTime + .03, .19, note-(high ? 69 : 60), voice, .1);
       }
     }
-    if (members >= 5) {
+    if (members >= 5 && solo !== 4) {
       // Second guitar (Seohyun): bright upper-octave harmony & answer riff.
       if (beat === 2 || beat === 8 || beat === 12) {
         const idx = beat === 2 ? 0 : beat === 8 ? 1 : 2;
         play('high', t + .006, .34, .11, riff[idx] - 52, amp, .11);
       }
     }
-    if (members >= 6) {
+    if (members >= 6 && solo !== 5) {
       // Keyboard (Taewon): lush synth/piano chords and high shimmer.
       if (beat === 0 || beat === 6 || beat === 10) {
         for (const pitch of notes.slice(2)) play('piano', t, .48, .092, pitch - 64, keys, .14);
@@ -292,7 +294,63 @@
     }
   }
 
+  // Eight bars: two passes of the four-bar verse. Both playback and input
+  // use this clock, including silent mode when no AudioContext exists.
+  let session = null;
+  const rhythm = {
+    bars: song => (song ? train : street).slice(0,4),
+    start(role,song) {
+      unlock();
+      session = {role, origin:performance.now()+2050, paused:null, index:-16, previous:score};
+      score = song ? train : street;
+    },
+    time() {
+      return ((session.paused ?? performance.now()) - session.origin)/1000;
+    },
+    pause() {
+      if (session && session.paused === null) session.paused = performance.now();
+    },
+    resume() {
+      if (!session || session.paused === null) return;
+      session.origin += performance.now()-session.paused;
+      session.paused = null;
+      unlock();
+    },
+    stop() {
+      if (!session) return;
+      score = session.previous;
+      session = null;
+      if (audio) next = audio.currentTime+.13;
+    },
+    note(role,n) {
+      if (!audio || muted || paused || !session || session.paused !== null) return;
+      const t = audio.currentTime;
+      if (role === 0) play('high',t,.38,.48,n.pitch-64,amp,.09);
+      if (role === 1) play('bass',t,.42,.35,n.pitch-33);
+      if (role === 2) play(n.lane ? 'snare':'kick',t,.36,.58);
+      if (role === 3) return play(n.pitch>=66?'oh':'ah',t,n.length,.31,n.pitch-(n.pitch>=66?69:60),voice,.11);
+      if (role === 4) chords[n.name].forEach((pitch,i)=>{
+        const high = pitch>=55;
+        play(high?'high':'low',t+.012*i,.48,.36,pitch-(high?64:45),amp,.09);
+      });
+      if (role === 5) play('piano',t,.5,.27,n.pitch-64,keys,.15);
+    }
+  };
+  window.rhythmAudio = rhythm;
+
+  function tickSession(now) {
+    if (session.paused !== null) return;
+    const elapsed = rhythm.time();
+    while (session.index < 128 && session.index*stepTime < elapsed+.12) {
+      const i = session.index++, offset = i*stepTime-elapsed;
+      if (offset < -.045) continue;
+      const at = now + Math.max(0,offset);
+      if (i%4 === 0) play('cymbal',at,.065,i < 0 ? .23 : .09,i%16 ? 0 : 4);
+      if (i>=0) schedule(i%64,at);
+    }
+  }
   function tick() {
+    if (session) return tickSession(audio.currentTime);
     const now = audio.currentTime;
     if (next < now) next = now + .018; // Avoid catching up in a burst after a stall.
     while (next < now + .16) {

@@ -20,7 +20,7 @@
   let last = performance.now(), lastSave = last, pausedAt = null;
   let live = null, panel = '', result = null, toastTimer, storageError = false;
   let currentLevel = 0, currentScene = '', currentGoal = '', currentProps = '';
-  let backgrounded = false, resetArmed = false;
+  let backgrounded = false, resetArmed = false, resetting = false;
   let splashTimers = [];
 
   const homeNames = [
@@ -46,6 +46,8 @@
     toastTimer = setTimeout(() => { $('toast').hidden = true; }, duration);
   }
   function save() {
+    // A reload fires pagehide and visibilitychange on the outgoing game.
+    if (resetting) return;
     clearTimeout(practiceSave);
     practiceSave = 0;
     // An interrupted show resumes from its remaining on-screen time. Offline time only adds XP.
@@ -136,7 +138,12 @@
     const next = s.shows.findIndex(n => n === 0);
     const hire = R.members[s.members];
     if (ready) return ['missions','mission','미션 완료', ready.title, `+${fmt(ready.gold)}G 받기`,true];
-    if (next === -1) return ['stages','stadium','다시 공연','월드 락 페스티벌','공연 가능',true];
+    if (next === -1) {
+      const last = R.venues.length - 1;
+      const ok = R.canPlay(s,last);
+      return ['stages',venues[last],'다시 공연',R.venues[last].name,
+        ok ? '공연 가능' : `실력 ${R.stats(s).power} / ${R.venues[last].power}`,ok];
+    }
     if (hire && s.gold >= hire.cost && s.members < R.venues[next].members)
       return ['band',players[s.members],'새 멤버',`${hire.role} ${hire.name}`,`${fmt(hire.cost)}G 영입`,true];
     if (s.members === 5 && next === 4 && !s.fivePlayed && R.canPlay(s,3))
@@ -181,7 +188,7 @@
         band:R.members[s.members]?.cost <= s.gold, gear:act === 'gear',
         training: [0,2].some(i => R.cost(s,i) <= s.gold) };
       for (const b of document.querySelectorAll('nav button')) b.classList.toggle('dot', !!dots[b.dataset.act]);
-      if (currentLevel && t.level > currentLevel && !panel && !pausedAt && combo < 3) toast(`Lv. ${t.level}   ·   실력 ${fmt(t.power)}`, 1250);
+      if (currentLevel && t.level > currentLevel && !rhythm.active() && !panel && !pausedAt && combo < 3) toast(`Lv. ${t.level}   ·   실력 ${fmt(t.power)}`, 1250);
     }
     if (panel && currentLevel !== t.level && ['stages','missions'].includes(panel)) fillSheet(true);
     currentLevel = t.level;
@@ -351,24 +358,32 @@
         <div><strong>${item.name}</strong><small>${item.desc}</small></div>${control}</div>
       <p>멤버당 한 개만 착용할 수 있어요.</p>`;
   }
+  function condition(met, label) {
+    return `<span class="condition${met?' met':''}">
+      <i aria-hidden="true">${met?'✓':'○'}</i><span class="sr-only">${met?'충족':'미충족'} </span>${label}</span>`;
+  }
   function stageSheet() {
     const {power,fans} = R.stats(s);
-    return `<p>실력 ${fmt(power)} · ${s.members}인조 · ${R.SHOW_SECONDS}초</p>
+    return `<p>현재 ${s.members}인조 · 실력 ${fmt(power)} · 공연 ${R.SHOW_SECONDS}초</p>
       <div class="tabs">${R.songs.map((name,i) => {
         const locked = i > 0 && fans < R.SONG_FANS;
         return `<button data-act="song" data-i="${i}" aria-pressed="${s.song===i}" ${locked?'disabled':''}>
           ${name}${locked?' · 팬 1,000명':''}</button>`;
       }).join('')}</div>`+
       R.venues.map((v,i) => {
-        const ok = R.canPlay(s,i);
-        const req = [s.members<v.members?`${v.members}명`:'',power<v.power?`실력 ${v.power}`:''].filter(Boolean).join(' · ');
-        const hint = i && !s.shows[i-1] ? '이전 무대 완료 후' : `${req} 필요`;
-        const played = i===3 && s.members===5 && !s.fivePlayed ? '5인조 첫 공연' : `공연 ${fmt(s.shows[i])}회`;
-        return `<div class="row ${ok&&!s.shows[i]?'active':''}">
-          <img class="venue ${ok?'':'dim'}" alt="" src="${png(venues[i])}">
-          <div><strong>${v.name}</strong>
-          <small>${fmt(R.reward(s,i))}G · 팬 +${fmt(v.fans)}명<br><em>${ok?(s.shows[i]?played:'첫 공연 가능'):hint}</em></small></div>
-          ${ok?`<button class="buy" data-act="play" data-i="${i}">공연</button>`:status('잠김')}</div>`;
+        const {previous,lineup,skill,ready} = R.stageRequirements(s,i);
+        const five = i===3 && s.members===5 && !s.fivePlayed && s.shows[i]>0;
+        const label = five ? '5인조 첫 공연' : `누적 ${short(s.shows[i])}회`;
+        return `<section class="row stage${ready&&!s.shows[i]?' active':''}" data-stage="${i}">
+          <img class="venue ${ready?'':'dim'}" alt="" src="${png(venues[i])}">
+          <div><strong>${v.name}</strong><small>${fmt(R.reward(s,i))}G · 팬 +${fmt(v.fans)}명</small></div>
+          ${ready?`<button class="buy" data-act="play" data-i="${i}">${s.shows[i]?`공연<b>${label}</b>`:'첫 공연'}</button>`:status('잠김')}
+          <div class="requirements">
+            ${i ? condition(previous,previous?'이전 무대 완료':'이전 무대 미완료') : ''}
+            ${condition(lineup,lineup ? `${v.members}명 이상` : `멤버 ${s.members}/${v.members}명`)}
+            ${condition(skill,skill ? `실력 ${v.power} 이상` : `실력 ${power}/${v.power}`)}
+          </div>
+        </section>`;
       }).join('');
   }
   function missionSheet() {
@@ -433,7 +448,12 @@
     $('body').replaceChildren();
     paint();
   }
+  const rhythm = window.createRhythm(s,players,() => {
+    save();
+    paint();
+  });
   window.bandBack = () => {
+    if (rhythm.active()) return rhythm.back();
     if (!panel) return false;
     closeSheet();
     return true;
@@ -467,7 +487,7 @@
     for (const id of holds.keys()) releaseFinger(id);
   }
   function canPractice() {
-    return !live && !panel && pausedAt === null && !document.hidden &&
+    return !live && !panel && !rhythm.active() && pausedAt === null && !document.hidden &&
       $('titleScreen').hidden && $('splash').hidden && $('patchCover').hidden;
   }
   function practiceArea(target) {
@@ -501,7 +521,7 @@
   });
   window.addEventListener('bandpatchopen',stopHold);
   document.addEventListener('click',e => {
-    if (pausedAt!==null || e.target.closest('#patchCover,#patchBtn')) return;
+    if (resetting || pausedAt!==null || rhythm.active() || e.target.closest('#patchCover,#patchBtn,#rhythm')) return;
     if (e.target === $('cover')) return closeSheet();
     if (e.target.closest('#splash')) return finishSplash();
     const button = e.target.closest('button');
@@ -530,11 +550,28 @@
       const btn = $('resetGame');
       if (!resetArmed) {
         resetArmed = true;
-        if (btn) { btn.textContent = '정말 초기화할까요? 한 번 더 터치'; btn.classList.add('confirm'); }
+        btn.textContent = '정말 초기화할까요? 한 번 더 터치';
+        btn.classList.add('confirm');
         return;
       }
-      try { localStorage.removeItem(storage); sessionStorage.removeItem('rb-entered'); } catch {}
+      resetting = true;
+      try {
+        sessionStorage.removeItem('rb-entered');
+        localStorage.removeItem(storage);
+      } catch {
+        resetting = resetArmed = false;
+        btn.textContent = '처음부터 다시하기';
+        btn.classList.remove('confirm');
+        toast('초기화하지 못했습니다. 다시 시도해 주세요.',3000);
+        return;
+      }
       location.reload();
+    } else if (act === 'rhythm' && !live && !panel) {
+      stopHold();
+      resetCombo();
+      save();
+      $('toast').hidden = true;
+      rhythm.open();
     } else if (act === 'settings') {
       openSheet('settings');
     } else if (act === 'numbers') {
@@ -575,7 +612,7 @@
   });
 
   function tick() {
-    if (pausedAt !== null) return;
+    if (resetting || pausedAt !== null) return;
     const now = performance.now(), elapsed = (now-last)/1000;
     last = now;
     const old = Math.floor(s.xp);
@@ -592,6 +629,7 @@
   function pause() {
     if (pausedAt!==null) return;
     stopHold();
+    rhythm.pause();
     if (!live) resetCombo();
     tick();
     pausedAt = Date.now();

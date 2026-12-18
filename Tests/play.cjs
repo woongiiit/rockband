@@ -158,6 +158,29 @@ async function play(browser) {
   })), files);
   assert.deepEqual(errors, []);
   console.log('PASS four-hour offline cap, no duplicate rewards, no network, image or JS errors');
+
+  await page.evaluate(()=>{
+    sessionStorage.removeItem('rb-entered');
+    localStorage.setItem('unrelated','keep');
+  });
+  await page.reload();
+  await page.tap('#splash');
+  await tap('reset');
+  assert.equal((await read()).s.members,2);
+  assert.match(await page.innerText('#resetGame'),/한 번 더/);
+  await Promise.all([page.waitForEvent('load'),tap('reset')]);
+  const fresh = await read();
+  assert.deepEqual({...fresh.s,xp:0},R.create());
+  assert.ok(fresh.s.xp < 20);
+  assert.equal(fresh.live,null);
+  assert.ok(await page.isHidden('#resetGame'));
+  assert.equal(await page.innerText('#enterGame'),'시작하기');
+  assert.equal(await page.evaluate(()=>localStorage.getItem('unrelated')),'keep');
+  await page.reload();
+  assert.equal((await read()).s.members,1);
+  assert.equal((await read()).s.gold,0);
+  assert.deepEqual(errors,[]);
+  console.log('PASS two-step title reset survives pagehide and a second reload');
 }
 
 (async () => {

@@ -82,6 +82,7 @@
     return {
       xp: Number.isFinite(src.xp) ? Math.min(Number.MAX_SAFE_INTEGER, Math.max(0, src.xp)) : 0,
       gold: integer(src.gold), members: count, collection, equipped,
+      rhythmBest: songs.map((_,k) => members.map((_,i) => integer(src.rhythmBest?.[k]?.[i],100))),
       song: integer(src.song, songs.length-1), fivePlayed: src.fivePlayed === true,
       gear: gear.map((_, i) => integer(src.gear && src.gear[i], MAX_GEAR)),
       shows: venues.map((_, i) => integer(src.shows && src.shows[i])),
@@ -114,10 +115,17 @@
       ? gear[i].base * (4 ** s.gear[i]) : Infinity;
   }
 
+  // Admission is checked on every performance, including after switching equipment.
+  function stageRequirements(s, i) {
+    if (!Number.isInteger(i) || !venues[i]) return null;
+    const previous = i === 0 || s.shows[i - 1] > 0;
+    const lineup = s.members >= venues[i].members;
+    const skill = stats(s).power >= venues[i].power;
+    return { previous, lineup, skill, ready: previous && lineup && skill };
+  }
+
   function canPlay(s, i) {
-    const v = venues[i];
-    return Number.isInteger(i) && !!v && v.members <= s.members &&
-      (!i || s.shows[i - 1] > 0) && stats(s).power >= v.power;
+    return stageRequirements(s, i)?.ready === true;
   }
 
   function reward(s, i, tips = 0) {
@@ -202,7 +210,7 @@
   const R = {
     catalog, equip, multiplier, songs, SONG_FANS,
     MAX_GEAR, SHOW_SECONDS, TIP_CAP, OFFLINE_CAP, members, gear, venues,
-    create, stats, cost, canPlay, reward, missions, advance, practice, buy, hire, claim, finish
+    create, stats, cost, stageRequirements, canPlay, reward, missions, advance, practice, buy, hire, claim, finish
   };
   if (typeof module === 'object' && module.exports) module.exports = R;
   else root.Rules = R;
